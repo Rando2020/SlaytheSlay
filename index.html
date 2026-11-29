@@ -621,7 +621,7 @@ const D=(b,m=1)=>{if(!C)return b;let d=b+S()*m+(C.bl||(C.p.st.blust>0?blB():0));
 const K={
 strike:{n:'Sidearm',c:1,t:'atk',r:0,tg:1,d:u=>`Deal ${D(u?9:6)} damage.`,f:(u,e)=>atk(e,u?9:6)},
 defend:{n:'Take Cover',c:1,t:'skl',r:0,d:u=>`Gain ${u?8:5} Block.`,f:u=>blk(u?8:5)},
-bash:{n:'Vent Shot',c:1,t:'atk',r:0,tg:1,ch:discardShotChoices,d:u=>`Deal ${D(u?9:6)} damage. You may discard another card for 4 more damage.`,f:(u,e,c)=>fireCartridge(c,e,u?9:6,4)},
+bash:{n:'Vent Shot',c:1,t:'atk',r:0,tg:1,ch:()=>discardShotChoices('Discard for +4 damage, or skip for Block'),d:u=>`Deal ${D(u?9:6)} damage. Gain ${B(3)} Block, or discard another card for 4 more base damage instead.`,f:(u,e,c)=>fireCartridge(c,e,u?9:6,4,0,3)},
 cleave:{n:'Scatterglass',c:1,t:'atk',r:1,tg:1,d:u=>`Deal ${D(u?9:6)} damage. Deal ${D(3)} damage to the next living enemy in formation, wrapping around.`,f:(u,e)=>{const line=alive(),next=line[(line.indexOf(e)+1)%line.length];atk(e,u?9:6);if(next!==e)atk(next,3)}},
 iron:{n:'Covering Shot',c:1,t:'atk',r:1,tg:1,d:u=>`Deal ${D(u?9:6)} damage. If the target intends to attack, gain ${B(5)} Block.`,f:(u,e)=>{const covering=intendsAttack(e);atk(e,u?9:6);if(covering)blk(5)}},
 pommel:{n:'Cycle the Breech',c:1,t:'atk',r:1,tg:1,d:u=>`Deal ${D(u?10:7)} damage. If you discarded during an Attack this turn, draw ${u?2:1}.`,f:(u,e)=>{atk(e,u?10:7);if(C.dischargeTurn===C.turn)draw(u?2:1)}},
@@ -748,11 +748,11 @@ const safeDiscards=()=>C.disc.filter(c=>c.id!=='recover'&&safeOrdinary(c));
 function neutralToHand(c){if(C.hand.length<10){c.dt=performance.now();C.hand.push(c)}else discardNeutral(c)}
 function retrieveNeutral(id,to,allowReturn=false){const i=C.disc.findIndex(c=>c.u===id&&safeOrdinary(c)&&(allowReturn||c.id!=='recover'));if(i<0)return;const c=C.disc.splice(i,1)[0];if(to==='draw')C.draw.push(c);else neutralToHand(c)}
 function stoneBonus(e){return Math.min(8,C.absorbedByFoe?.[e.i]||0)}
-function discardShotChoices(){return [{k:'hand',q:'Discard a card to empower the shot, or skip'},{k:'breechTarget'}]}
-function fireCartridge(c,e,damage,extra,vulnerable=0){
+function discardShotChoices(prompt){return [{k:'hand',q:typeof prompt==='string'?prompt:'Discard a card to empower the shot, or skip'},{k:'breechTarget'}]}
+function fireCartridge(c,e,damage,extra,vulnerable=0,steadyBlock=0){
  const spent=moveChosen(c,'discard');
  atk(e,damage+(spent?extra:0));
- if(!spent)return;
+ if(!spent){if(steadyBlock)blk(steadyBlock);return}
  if(vulnerable)debuff(e,'vuln',vulnerable);
  if(C.dischargeTurn===C.turn)return;
  C.dischargeTurn=C.turn;

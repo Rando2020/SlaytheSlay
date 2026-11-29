@@ -309,3 +309,19 @@ test('Gauge draw is banked only when played before the first Attack',()=>{
   g.run('startTurn()');assert.equal(g.run('C.hand.length'),attacked?6:7);
  }
 });
+
+test('Vent Shot grants its brace only when no cartridge is discarded',()=>{
+ for(const up of [0,1]){
+  const g=game();g.run("C.p.st.dex=2;C.hand=[mk('defend')]");
+  resolve(g,'bash',up,[]);
+  assert.equal(g.run('C.p.block'),5);
+  assert.equal(g.run('C.hand.length'),1);
+  assert.equal(g.run('9999-C.foes[0].hp'),up?9:6);
+  resolve(g,'bash',up,[g.run('C.hand[0].u')]);
+  assert.equal(g.run('C.p.block'),5);
+  assert.equal(g.run('C.hand.length'),0);
+  assert.equal(g.run('9999-C.foes[0].hp'),up?22:16);
+  resolve(g,'catalyst',up,[]);
+  assert.equal(g.run('C.p.block'),5);
+ }
+});
