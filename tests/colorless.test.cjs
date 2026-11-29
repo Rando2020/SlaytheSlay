@@ -246,3 +246,30 @@ test('Rivet Punch strips armor before ordinary attack damage and gets no bonus o
   assert.equal(g.run('C.foes[0].block'),Math.max(0,remaining-(up?15:12)));
  }
 });
+
+test('Folding Bulwark deploys its second plate once on the following turn',()=>{
+ for(const up of [0,1]){
+  const g=game();resolve(g,'imperv',up,[],false);
+  assert.equal(g.run('C.p.block'),up?19:15);
+  g.run('startTurn()');assert.equal(g.run('C.p.block'),up?14:11);
+  g.run('startTurn()');assert.equal(g.run('C.p.block'),0);
+ }
+});
+test('Pressure Lance uses only the chosen extra Energy after the base cost',()=>{
+ for(const up of [0,1])for(const remaining of [0,1,2,5])for(const spend of [false,true]){
+  const g=game();g.run('C.energy='+remaining);
+  resolve(g,'bludgeon',up,[spend]);
+  const extra=spend?Math.min(2,remaining):0;
+  assert.equal(g.run('9999-C.foes[0].hp'),(up?21:17)+extra*(up?11:9));
+  assert.equal(g.run('C.energy'),remaining-extra);
+ }
+});
+test('Reserve Seal resolves exactly one mode and delivers stored Energy once',()=>{
+ for(const up of [0,1])for(const mode of [0,1]){
+  const g=game();stock(g);resolve(g,'adren',up,[mode],false);
+  const amount=up?3:2;
+  assert.equal(g.run('C.hand.length'),mode===0?amount:0);
+  g.run('startTurn()');assert.equal(g.run('C.energy'),3+(mode===1?amount:0));
+  g.run('startTurn()');assert.equal(g.run('C.energy'),3);
+ }
+});
