@@ -1,0 +1,207 @@
+{
+  "hero": "bellfounder",
+  "screen": "reward",
+  "hp": 74,
+  "actions": [
+    {
+      "action": {
+        "type": "play",
+        "uid": 7,
+        "target": null
+      },
+      "screen": "combat",
+      "turn": 1,
+      "hp": 74,
+      "energy": 2,
+      "block": 4,
+      "enemyHp": [
+        11,
+        14
+      ]
+    },
+    {
+      "action": {
+        "type": "play",
+        "uid": 9,
+        "target": null
+      },
+      "screen": "combat",
+      "turn": 1,
+      "hp": 74,
+      "energy": 2,
+      "block": 4,
+      "enemyHp": [
+        11,
+        14
+      ]
+    },
+    {
+      "action": {
+        "type": "play",
+        "uid": 3,
+        "target": 0
+      },
+      "screen": "combat",
+      "turn": 1,
+      "hp": 74,
+      "energy": 1,
+      "block": 4,
+      "enemyHp": [
+        5,
+        14
+      ]
+    },
+    {
+      "action": {
+        "type": "play",
+        "uid": 10,
+        "target": 0
+      },
+      "screen": "combat",
+      "turn": 1,
+      "hp": 74,
+      "energy": 0,
+      "block": 4,
+      "enemyHp": [
+        0,
+        14
+      ]
+    },
+    {
+      "action": {
+        "type": "endTurn"
+      },
+      "screen": "combat",
+      "turn": 2,
+      "hp": 74,
+      "energy": 3,
+      "block": 0,
+      "enemyHp": [
+        0,
+        14
+      ]
+    },
+    {
+      "action": {
+        "type": "play",
+        "uid": 6,
+        "target": null
+      },
+      "screen": "combat",
+      "turn": 2,
+      "hp": 74,
+      "energy": 2,
+      "block": 6,
+      "enemyHp": [
+        0,
+        14
+      ]
+    },
+    {
+      "action": {
+        "type": "play",
+        "uid": 2,
+        "target": 1
+      },
+      "screen": "combat",
+      "turn": 2,
+      "hp": 74,
+      "energy": 1,
+      "block": 6,
+      "enemyHp": [
+        0,
+        12
+      ]
+    },
+    {
+      "action": {
+        "type": "play",
+        "uid": 5,
+        "target": null
+      },
+      "screen": "combat",
+      "turn": 2,
+      "hp": 74,
+      "energy": 0,
+      "block": 12,
+      "enemyHp": [
+        0,
+        12
+      ]
+    },
+    {
+      "action": {
+        "type": "endTurn"
+      },
+      "screen": "combat",
+      "turn": 3,
+      "hp": 74,
+      "energy": 3,
+      "block": 0,
+      "enemyHp": [
+        0,
+        12
+      ]
+    },
+    {
+      "action": {
+        "type": "play",
+        "uid": 10,
+        "target": 1
+      },
+      "screen": "combat",
+      "turn": 3,
+      "hp": 74,
+      "energy": 2,
+      "block": 0,
+      "enemyHp": [
+        0,
+        7
+      ]
+    },
+    {
+      "action": {
+        "type": "play",
+        "uid": 6,
+        "target": null
+      },
+      "screen": "combat",
+      "turn": 3,
+      "hp": 74,
+      "energy": 1,
+      "block": 6,
+      "enemyHp": [
+        0,
+        7
+      ]
+    },
+    {
+      "action": {
+        "type": "play",
+        "uid": 9,
+        "target": null
+      },
+      "screen": "combat",
+      "turn": 3,
+      "hp": 74,
+      "energy": 1,
+      "block": 6,
+      "enemyHp": [
+        0,
+        7
+      ]
+    },
+    {
+      "action": {
+        "type": "play",
+        "uid": 3,
+        "target": 1
+      },
+      "screen": "reward",
+      "turn": null,
+      "hp": 74,
+      "enemyHp": []
+    }
+  ],
+  "errors": []
+}
