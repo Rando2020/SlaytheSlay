@@ -1,4 +1,4 @@
-# Bellfounder animation first pass
+# Bellfounder articulated animation preview
 
 Open `bellfounder-lab.html` or use **Bellfounder Animation Lab** on the title screen. This is a character art preview, not a playable class or combat integration.
 
@@ -17,7 +17,9 @@ Open `bellfounder-lab.html` or use **Bellfounder Animation Lab** on the title sc
 | Block | 720 ms | Raise shield, absorb contact, lower; contact at 302 ms |
 | Hit | 300 ms | Brief backward recoil and recovery |
 
-Equipment inherits the entire arm transform, so the grips remain connected. Head and arms inherit the torso. Legs remain outside the torso hierarchy. Attack lifts the hammer and hammer arm above the shield in draw order for readability. Single shots return to idle. Reduced-motion mode holds the rest pose while still issuing contact callbacks.
+The eight source sprites render as twelve layers: both arms split into upper arms and forearms, the coat separates below the waist, and the rear hair moves independently. These are local rendering subdivisions of the original painting, not replacement artwork. Overlapping cuts cover elbow and waist joints. Equipment inherits the forearm transform, so grips remain connected through elbow bends. Head and arms inherit the torso. Legs remain outside the torso hierarchy. Attack lifts the hammer and hammer arm above the shield for readability and extends the hammer beyond the shield at contact. The viewport accommodates the full backswing.
+
+Coat and hair lag behind attack and hit motion, then settle into the rest pose. Single shots return to idle. Reduced-motion mode holds the rest pose while still issuing contact callbacks. Interrupted attacks cancel their pending contact cue. Destroyed renderers cannot restart playback.
 
 ## Renderer API
 
@@ -34,8 +36,8 @@ Load `bellfounder-data.js` before `bellfounder.js`. Paths default to the reposit
 
 Run `node --test tests/bellfounder-rig.test.cjs tests/enemy-rigs.test.cjs`.
 
-The browser check requires `playwright-core`, with `NODE_PATH` pointing at its containing `node_modules` directory and `CHROME_PATH` pointing at Chromium. Run `node tools/rigs/bellfounder-check.cjs`. It exports the eight PNGs locally, captures four poses, verifies contact callbacks and idle recovery, tests scrubbing and mobile width, and checks browser errors. Set `BELLFOUNDER_FRAMES` to a scratch directory to capture frames for animated previews. Re-export sprites after editing the silhouette masks.
+The browser check requires `playwright-core`, with `NODE_PATH` pointing at its containing `node_modules` directory and `CHROME_PATH` pointing at Chromium. Run `node tools/rigs/bellfounder-check.cjs`. It verifies eight source sprites and twelve layers, captures four poses, verifies contact callbacks, idle recovery, interruption, reduced motion and destruction, tests scrubbing and mobile width, and checks browser errors. Set `BELLFOUNDER_FRAMES` to a scratch directory to capture frames for animated previews. Set `BELLFOUNDER_EXPORT=1` only to re-export the PNGs after editing the silhouette masks. Routine checks leave source sprites untouched.
 
 ## Remaining art work
 
-This is a reviewable first pass, not a production-approved rig. Hand-authored masks have simplified flyaway hair and some hard clothing edges. The eight-piece sheet supports rigid shoulder and hip pivots only; separate elbow, wrist, knee, hair, and coat pieces are needed for more expressive animation. The portrait is three-quarter right-facing, suitable for the player's side of combat. Combat integration and final in-game validation remain separate work once the Bellfounder class exists.
+This is a reviewable articulated preview, not a production-approved rig. Hand-authored masks have simplified flyaway hair and some hard clothing edges. Overlapping source cuts support modest elbow bends, but a final art pass should paint dedicated joint caps and hidden cloth surfaces for stronger articulation. Wrist and knee articulation are still absent. The portrait is three-quarter right-facing, suitable for the player's side of combat. Combat integration and final in-game validation remain separate work once the Bellfounder class exists.

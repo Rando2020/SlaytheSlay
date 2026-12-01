@@ -15,6 +15,41 @@ test('all clips recover to rest, idle is seamless and feet stay planted',()=>{
   for(let i=0;i<=100;i++){const p=rig.pose(state,i/100);assert.ok(Object.values(p).every(Number.isFinite));assert.equal(p.leftLeg,undefined);assert.equal(p.rightLeg,undefined);}
   const start=rig.pose(state,0),end=rig.pose(state,1);for(const key in start)assert.ok(Math.abs(start[key]-end[key])<1e-8);
  }
- assert.ok(rig.pose('attack',.56).hammerArm<-70);assert.ok(rig.pose('block',.42).shieldArm<-25);
+ assert.ok(rig.pose('attack',.56).hammerArm<-70);assert.ok(rig.pose('block',.42).shieldForearm<-15);
  assert.ok(rig.pose('hit',.18).torso<0);
+});
+test('equipment grips follow articulated forearms through every clip',()=>{
+ for(const state of Object.keys(data.clips))for(let i=0;i<=100;i++){
+  const m=rig.matrices(rig.pose(state,i/100));
+  for(const [equipment,arm,grip]of [['hammer','hammerForearm',[243,597]],['shield','shieldForearm',[665,602]]]){
+   const a=rig.point(m[equipment],grip),b=rig.point(m[arm],grip);
+   assert.ok(Math.hypot(a[0]-b[0],a[1]-b[1])<1e-8);
+  }
+  for(const leg of ['leftLeg','rightLeg'])assert.deepEqual(Array.from(m[leg]),[1,0,-0,1,0,0]);
+  assert.ok(Object.values(m).flat().every(Number.isFinite));
+ }
+});
+test('elbow pivots remain connected and secondary motion settles at clip boundaries',()=>{
+ for(const state of Object.keys(data.clips))for(let i=0;i<=100;i++){
+  const m=rig.matrices(rig.pose(state,i/100));
+  for(const key of ['hammerForearm','shieldForearm']){
+   const b=rig.bones[key],a=rig.point(m[key],b.pivot),parent=rig.point(m[b.parent],b.pivot);
+   assert.ok(Math.hypot(a[0]-parent[0],a[1]-parent[1])<1e-8);
+  }
+ }
+ for(const key of ['coat','hair'])assert.notEqual(rig.pose('idle',.25)[key],0);
+ assert.equal(new Set(rig.layers.map(l=>l.sprite)).size,8);
+ for(const l of rig.layers)assert.ok(fs.existsSync(path.join(root,'assets/characters/bellfounder',l.sprite+'.png')));
+});
+test('hammer and shield silhouettes stay inside the viewport throughout all clips',()=>{
+ for(const state of Object.keys(data.clips))for(let i=0;i<=100;i++){
+  const m=rig.matrices(rig.pose(state,i/100));
+  for(const key of ['hammer','shield']){
+   const part=data.parts[key];
+   for(const [x,y]of part.path){
+    const q=rig.point(m[key],[part.at[0]+(x-part.box[0])*part.scale,part.at[1]+(y-part.box[1])*part.scale]);
+    assert.ok(q[0]>-270&&q[0]<1210&&q[1]>-50&&q[1]<1190,key+' clipped in '+state+' at '+i);
+   }
+  }
+ }
 });

@@ -11,9 +11,10 @@ const {pathToFileURL}=require('node:url');
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.join(root,'bellfounder-lab.html')).href);
  await page.evaluate(async()=>{const im=new Image();im.src=BellfounderData.source;await im.decode();});
- assert.equal(await page.locator('[data-part]').count(),8);
+ assert.equal(await page.locator('[data-part]').count(),12);
+ await page.evaluate(async()=>{await Promise.all(Object.keys(BellfounderData.parts).map(async key=>{const im=new Image();im.src='assets/characters/bellfounder/'+key+'.png';await im.decode();}));});
  // Export individually masked sprites from the original painting, no regeneration.
- const sprites=await page.evaluate(async()=>{
+ if(process.env.BELLFOUNDER_EXPORT){const sprites=await page.evaluate(async()=>{
   const im=new Image();im.src=BellfounderData.source;await im.decode();const result={};
   for(const [key,part]of Object.entries(BellfounderData.parts)){
    const c=document.createElement('canvas');c.width=part.box[2];c.height=part.box[3];const ctx=c.getContext('2d');
@@ -22,7 +23,7 @@ const {pathToFileURL}=require('node:url');
   }return result;
  });
  const spriteDir=path.join(root,'assets/characters/bellfounder');fs.mkdirSync(spriteDir,{recursive:true});
- for(const [key,data]of Object.entries(sprites))fs.writeFileSync(path.join(spriteDir,key+'.png'),Buffer.from(data,'base64'));
+ for(const [key,data]of Object.entries(sprites))fs.writeFileSync(path.join(spriteDir,key+'.png'),Buffer.from(data,'base64'));}
  for(const [state,progress]of Object.entries({idle:0,attack:.56,block:.42,hit:.18})){
   await page.evaluate(([s,p])=>actor.sample(s,p),[state,progress]);
   await page.locator('#actor').screenshot({path:path.join(out,state+'.png')});
@@ -34,6 +35,16 @@ const {pathToFileURL}=require('node:url');
   const r=BellfounderRig.mount(s,{onImpact:x=>events.push(x)});r.play('attack');await new Promise(resolve=>setTimeout(resolve,1050));
   const state=r.state;r.play('block');await new Promise(resolve=>setTimeout(resolve,900));r.destroy();s.remove();return {events,state};
  });assert.deepEqual(contacts,{events:['attack','block'],state:'idle'});
+ const lifecycle=await page.evaluate(async()=>{
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');document.body.append(svg);const events=[];
+  const r=BellfounderRig.mount(svg,{reducedMotion:true,onImpact:s=>events.push(s)});
+  r.play('attack');r.play('hit');await new Promise(resolve=>setTimeout(resolve,350));
+  const interrupted=events.length;
+  r.play('block');await new Promise(resolve=>setTimeout(resolve,400));
+  const still=Array.from(svg.querySelectorAll('[data-part]')).every(n=>n.getAttribute('transform')==='matrix(1 0 0 1 0 0)');
+  r.destroy();r.play('attack');await new Promise(resolve=>setTimeout(resolve,50));
+  const count=svg.childElementCount;svg.remove();return {events,interrupted,still,count};
+ });assert.deepEqual(lifecycle,{events:['block'],interrupted:0,still:true,count:0});
  await page.getByRole('button',{name:'Getting hit',exact:true}).click();await page.locator('#timeline').fill('180');
  assert.equal(await page.locator('#cue').textContent(),'18%');
  await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -47,6 +58,6 @@ const {pathToFileURL}=require('node:url');
    const count=Math.ceil(duration/50);for(let i=0;i<count;i++){await page.evaluate(([s,p])=>actor.sample(s,p),[state,i/count]);await page.locator('#actor').screenshot({path:path.join(dir,String(i).padStart(3,'0')+'.png')});}
   }
  }
- console.log('Passed: eight sprites, four poses, impact cues, recovery, scrubber, mobile layout, no browser errors.');
+ console.log('Passed: eight sprites, twelve layers, four poses, impact cues, recovery, interruption, reduced motion, destroy, scrubber, mobile layout, no browser errors.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
