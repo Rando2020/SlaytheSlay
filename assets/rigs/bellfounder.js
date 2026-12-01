@@ -8,25 +8,27 @@ const BellfounderRig = (()=>{
     p=Math.max(0,Math.min(1,p));
     const angles={torso:0,head:0,hammerArm:0,shieldArm:0,hammerForearm:0,shieldForearm:0,coat:0,hair:0};
     if(state==='idle'){
-      const w=Math.sin(p*Math.PI*2);angles.torso=.65*w;angles.head=-.8*w;angles.hammerArm=.8*w;angles.shieldArm=-.55*w;
-      angles.hammerForearm=.45*w;angles.shieldForearm=-.35*w;
-      angles.coat=1.15*Math.sin(p*Math.PI*2);angles.hair=1.4*Math.sin(p*Math.PI*2);
+      const phase=p*Math.PI*2,w=Math.sin(phase),lag=1-Math.cos(phase);
+      angles.torso=.4*w;angles.head=-.5*w+.12*lag;angles.hammerArm=.45*w;angles.shieldArm=-.3*w;
+      angles.hammerForearm=.25*w;angles.shieldForearm=-.2*w;
+      angles.coat=.7*w-.22*lag;angles.hair=.9*w-.3*lag;
     }else if(state==='attack'){
-      angles.hammerArm=track(p,[[0,0],[.28,18],[.56,-75],[.64,-77],[.84,-25],[1,0]]);
-      angles.hammerForearm=track(p,[[0,0],[.28,45],[.48,-10],[.56,-35],[.64,-32],[1,0]]);
-      angles.torso=track(p,[[0,0],[.28,-3],[.56,5],[.7,4],[1,0]]);
+      angles.hammerArm=track(p,[[0,0],[.30,18],[.38,18],[.56,-75],[.60,-75],[.70,-79],[.88,-16],[1,0]]);
+      angles.hammerForearm=track(p,[[0,0],[.30,45],[.38,45],[.56,-35],[.60,-35],[.70,-29],[.88,-8],[1,0]]);
+      angles.torso=track(p,[[0,0],[.30,-3],[.38,-3],[.56,5],[.60,5],[.72,4],[1,0]]);
       angles.head=-angles.torso*.6;angles.shieldArm=track(p,[[0,0],[.28,8],[.56,-8],[1,0]]);
       angles.shieldForearm=track(p,[[0,0],[.28,7],[.56,5],[1,0]]);
       angles.coat=track(p,[[0,0],[.35,2],[.62,-3],[.85,1],[1,0]]);
       angles.hair=track(p,[[0,0],[.35,2],[.62,-3.5],[.85,1],[1,0]]);
     }else if(state==='block'){
-      angles.shieldArm=track(p,[[0,0],[.28,-18],[.42,-21],[.55,-17],[.7,-18],[1,0]]);
-      angles.shieldForearm=track(p,[[0,0],[.28,-18],[.42,-21],[.55,-17],[.7,-18],[1,0]]);
-      angles.torso=track(p,[[0,0],[.28,-2],[.42,-4],[.7,-2],[1,0]]);angles.head=-angles.torso;
-      angles.coat=track(p,[[0,0],[.42,1.2],[.65,-1],[1,0]]);angles.hair=-angles.coat;
+      angles.shieldArm=track(p,[[0,0],[.26,-21],[.42,-21],[.48,-16],[.58,-20],[.74,-20],[1,0]]);
+      angles.shieldForearm=track(p,[[0,0],[.26,-21],[.42,-21],[.48,-15],[.58,-20],[.74,-20],[1,0]]);
+      angles.torso=track(p,[[0,0],[.26,-2],[.42,-2],[.49,-4],[.62,-2],[.74,-2],[1,0]]);angles.head=-angles.torso;
+      angles.hammerForearm=track(p,[[0,0],[.26,-5],[.74,-5],[1,0]]);
+      angles.coat=track(p,[[0,0],[.42,.4],[.56,1.2],[.73,-.7],[1,0]]);angles.hair=-angles.coat;
     }else if(state==='hit'){
-      const recoil=track(p,[[0,0],[.18,1],[.42,.7],[1,0]]);
-      angles.torso=-7*recoil;angles.head=5*recoil;angles.hammerArm=9*recoil;angles.shieldArm=7*recoil;
+      const recoil=track(p,[[0,0],[.14,1],[.27,1],[.60,.25],[.82,-.07],[1,0]]);
+      angles.torso=-7*recoil;angles.head=track(p,[[0,0],[.23,5],[.4,4],[.72,-.5],[1,0]]);angles.hammerArm=9*recoil;angles.shieldArm=7*recoil;
       angles.hammerForearm=-12*recoil;angles.shieldForearm=-8*recoil;
       angles.coat=track(p,[[0,0],[.3,3],[.65,-1.2],[1,0]]);angles.hair=track(p,[[0,0],[.3,3.5],[.7,-1],[1,0]]);
     }

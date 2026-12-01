@@ -12,10 +12,10 @@ Open `bellfounder-lab.html` or use **Bellfounder Animation Lab** on the title sc
 
 | Clip | Length | Behavior |
 | --- | --- | --- |
-| Idle | 2800 ms | Seamless upper-body breathing and counter-motion; planted feet |
-| Attack | 820 ms | Windup, forward hammer sweep, recovery; contact at 459 ms |
-| Block | 720 ms | Raise shield, absorb contact, lower; contact at 302 ms |
-| Hit | 300 ms | Brief backward recoil and recovery |
+| Idle | 2800 ms | Restrained breathing with delayed hair and coat sway; planted feet |
+| Attack | 820 ms | Held anticipation, fast swing, 33 ms contact hold, follow-through and recovery; contact at 459 ms |
+| Block | 720 ms | Shield ready before contact, brief compression after impact, guarded hold, lower; contact at 302 ms |
+| Hit | 300 ms | Fast recoil, delayed head reaction, small counter-motion and recovery |
 
 The eight source sprites render as twelve layers: both arms split into upper arms and forearms, the coat separates below the waist, and the rear hair moves independently. These are local rendering subdivisions of the original painting, not replacement artwork. Overlapping cuts cover elbow and waist joints. Equipment inherits the forearm transform, so grips remain connected through elbow bends. Head and arms inherit the torso. Legs remain outside the torso hierarchy. Attack lifts the hammer and hammer arm above the shield for readability and extends the hammer beyond the shield at contact. The viewport accommodates the full backswing.
 
@@ -37,6 +37,8 @@ Load `bellfounder-data.js` before `bellfounder.js`. Paths default to the reposit
 Run `node --test tests/bellfounder-rig.test.cjs tests/enemy-rigs.test.cjs`.
 
 The browser check requires `playwright-core`, with `NODE_PATH` pointing at its containing `node_modules` directory and `CHROME_PATH` pointing at Chromium. Run `node tools/rigs/bellfounder-check.cjs`. It verifies eight source sprites and twelve layers, captures four poses, verifies contact callbacks, idle recovery, interruption, reduced motion and destruction, tests scrubbing and mobile width, and checks browser errors. Set `BELLFOUNDER_FRAMES` to a scratch directory to capture frames for animated previews. Set `BELLFOUNDER_EXPORT=1` only to re-export the PNGs after editing the silhouette masks. Routine checks leave source sprites untouched.
+
+For animated exports, run `python tools/rigs/bellfounder-previews.py <frames-directory>` after browser capture. This requires Pillow and writes four individual WebP loops plus `output/bellfounder/four-animations.webp`, a labeled 3.2-second comparison. The comparison plays each action once after a brief rest; the live renderer remains the authoritative timing source.
 
 ## Remaining art work
 

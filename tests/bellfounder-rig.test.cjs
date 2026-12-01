@@ -53,3 +53,12 @@ test('hammer and shield silhouettes stay inside the viewport throughout all clip
   }
  }
 });
+test('attack holds contact, block braces before contact and hit recovers after recoil',()=>{
+ const impact=rig.pose('attack',.56),held=rig.pose('attack',.60);
+ for(const key of ['torso','hammerArm','hammerForearm'])assert.equal(impact[key],held[key]);
+ const ready=rig.pose('block',.26),contact=rig.pose('block',.42),absorbed=rig.pose('block',.49);
+ assert.equal(ready.shieldArm,contact.shieldArm);
+ assert.ok(absorbed.torso<contact.torso,'body absorbs contact after the shield is raised');
+ assert.ok(Math.abs(rig.pose('hit',.14).torso)>Math.abs(rig.pose('hit',.6).torso));
+ assert.ok(Math.abs(rig.pose('idle',.25).torso)<.5,'idle stays restrained');
+});
