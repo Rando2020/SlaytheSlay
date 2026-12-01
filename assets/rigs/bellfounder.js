@@ -26,6 +26,20 @@ const BellfounderRig = (()=>{
       angles.torso=track(p,[[0,0],[.26,-2],[.42,-2],[.49,-4],[.62,-2],[.74,-2],[1,0]]);angles.head=-angles.torso;
       angles.hammerForearm=track(p,[[0,0],[.26,-5],[.74,-5],[1,0]]);
       angles.coat=track(p,[[0,0],[.42,.4],[.56,1.2],[.73,-.7],[1,0]]);angles.hair=-angles.coat;
+    }else if(state==='temper'){
+      angles.torso=track(p,[[0,0],[.25,2],[.5,4],[.6,3],[1,0]]);
+      angles.head=track(p,[[0,0],[.25,8],[.62,8],[1,0]]);
+      angles.shieldArm=track(p,[[0,0],[.25,-8],[.5,-8],[.54,-5],[.65,-8],[1,0]]);
+      angles.shieldForearm=track(p,[[0,0],[.25,-6],[.65,-6],[1,0]]);
+      angles.hammerArm=track(p,[[0,0],[.25,-38],[.35,-28],[.5,-55],[.54,-55],[.65,-40],[1,0]]);
+      angles.hammerForearm=track(p,[[0,0],[.25,-40],[.35,-45],[.5,-25],[.54,-25],[.65,-35],[1,0]]);
+      angles.coat=track(p,[[0,0],[.5,-1],[.72,.6],[1,0]]);angles.hair=-angles.coat;
+    }else if(state==='death'){
+      const slump=track(p,[[0,0],[.15,.3],[.35,.2],[.75,1],[1,1]]);
+      angles.torso=-16*slump;angles.head=35*slump;
+      angles.hammerArm=14*slump;angles.hammerForearm=-9*slump;
+      angles.shieldArm=10*slump;angles.shieldForearm=5*slump;
+      angles.coat=track(p,[[0,0],[.3,2],[.6,-2],[1,1]]);angles.hair=-angles.coat;
     }else if(state==='hit'){
       const recoil=track(p,[[0,0],[.14,1],[.27,1],[.60,.25],[.82,-.07],[1,0]]);
       angles.torso=-7*recoil;angles.head=track(p,[[0,0],[.23,5],[.4,4],[.72,-.5],[1,0]]);angles.hammerArm=9*recoil;angles.shieldArm=7*recoil;
@@ -34,6 +48,7 @@ const BellfounderRig = (()=>{
     }
     return angles;
   }
+  function opacity(state,p){return state==='death'?1-track(Math.max(0,Math.min(1,p)),[[0,0],[.55,0],[1,1]]):1;}
   // Rendering subdivisions reuse the original alpha sprites. Overlap covers the
   // elbow and waist seams; no generated replacement pixels are introduced.
   const bones={...BellfounderData.parts,
@@ -76,13 +91,14 @@ const BellfounderRig = (()=>{
     }
     let previousState=null;
     function render(state,p){const angles=pose(state,p),m=matrices(angles);for(const key in nodes)nodes[key].setAttribute('transform','matrix('+m[key].join(' ')+')');
-      if(state!==previousState){for(const layer of layers)svg.append(nodes[layer.id]);if(state==='attack'){svg.append(nodes.hammer,nodes.hammerArm,nodes.hammerForearm);}previousState=state;}
+      svg.style.opacity=opacity(state,p);
+      if(state!==previousState){for(const layer of layers)svg.append(nodes[layer.id]);if(state==='attack'||state==='temper'){svg.append(nodes.hammer,nodes.hammerArm,nodes.hammerForearm);}previousState=state;}
       return angles;}
     let state='idle',start=0,frame=0,running=false,fired=false,destroyed=false;
     function tick(now){if(!running)return;const clip=BellfounderData.clips[state];let p=(now-start)/clip.duration;
       if(state==='idle')p=reducedMotion?0:p%1;
       else {if(clip.impact!==undefined&&!fired&&p>=clip.impact){fired=true;onImpact(state);}
-        if(p>=1){state='idle';start=now;p=0;}}
+        if(p>=1){if(clip.terminal){render(state,1);running=false;return;}state='idle';start=now;p=0;}}
       render(state,reducedMotion?0:p);frame=requestAnimationFrame(tick);
     }
     function play(next='idle'){if(destroyed)return;if(!BellfounderData.clips[next])throw new Error('Unknown animation: '+next);state=next;start=performance.now();fired=false;if(!running){running=true;frame=requestAnimationFrame(tick);}}
@@ -90,6 +106,6 @@ const BellfounderRig = (()=>{
     render('idle',0);
     return {play,stop,sample(next,p){if(destroyed)return;stop();state=next;return render(next,p);},destroy(){stop();destroyed=true;svg.replaceChildren();},get state(){return state;}};
   }
-  return {pose,mount,track,bones,layers,matrices,point};
+  return {pose,mount,track,bones,layers,matrices,point,opacity};
 })();
 if(typeof module!=='undefined')module.exports=BellfounderRig;

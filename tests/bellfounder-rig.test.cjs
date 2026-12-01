@@ -10,13 +10,20 @@ test('source and all eight attachments resolve without parent cycles',()=>{
  }
  assert.equal(data.parts.hammer.parent,'hammerArm');assert.equal(data.parts.shield.parent,'shieldArm');
 });
-test('all clips recover to rest, idle is seamless and feet stay planted',()=>{
+test('nonterminal clips recover to rest, idle is seamless and feet stay planted',()=>{
  for(const state of Object.keys(data.clips)){
   for(let i=0;i<=100;i++){const p=rig.pose(state,i/100);assert.ok(Object.values(p).every(Number.isFinite));assert.equal(p.leftLeg,undefined);assert.equal(p.rightLeg,undefined);}
-  const start=rig.pose(state,0),end=rig.pose(state,1);for(const key in start)assert.ok(Math.abs(start[key]-end[key])<1e-8);
+  if(!data.clips[state].terminal){const start=rig.pose(state,0),end=rig.pose(state,1);for(const key in start)assert.ok(Math.abs(start[key]-end[key])<1e-8);}
  }
  assert.ok(rig.pose('attack',.56).hammerArm<-70);assert.ok(rig.pose('block',.42).shieldForearm<-15);
  assert.ok(rig.pose('hit',.18).torso<0);
+});
+test('death fades monotonically to a terminal pose and temper uses its own contact cue',()=>{
+ assert.equal(data.clips.death.terminal,true);let previous=1;
+ for(let i=0;i<=100;i++){const alpha=rig.opacity('death',i/100);assert.ok(alpha>=0&&alpha<=previous);previous=alpha;}
+ assert.equal(previous,0);assert.equal(rig.opacity('idle',0),1);
+ assert.notEqual(rig.pose('death',1).torso,0);
+ assert.equal(data.clips.temper.impact,.5);assert.ok(rig.pose('temper',.5).head>0);
 });
 test('equipment grips follow articulated forearms through every clip',()=>{
  for(const state of Object.keys(data.clips))for(let i=0;i<=100;i++){

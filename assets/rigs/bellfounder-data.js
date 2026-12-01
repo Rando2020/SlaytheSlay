@@ -12,6 +12,6 @@ const BellfounderData = {
     hammer:{box:[1202,639,271,349],at:[35,575],scale:.83,parent:'hammerArm',pivot:[243,597],path:[[1443,643],[1455,643],[1467,650],[1467,665],[1454,684],[1443,707],[1433,721],[1423,742],[1410,762],[1401,780],[1387,799],[1376,818],[1367,834],[1355,854],[1341,876],[1347,893],[1362,910],[1354,936],[1341,965],[1319,982],[1295,981],[1275,965],[1252,952],[1225,937],[1208,923],[1211,906],[1219,884],[1234,859],[1254,849],[1273,852],[1292,862],[1305,868],[1319,847],[1334,822],[1348,797],[1366,768],[1381,743],[1395,718],[1409,697],[1424,673],[1432,654]]}
   },
   order:['leftLeg','rightLeg','torso','head','hammer','hammerArm','shieldArm','shield'],
-  clips:{idle:{duration:2800,loop:true},attack:{duration:820,impact:.56},block:{duration:720,impact:.42},hit:{duration:300}}
+  clips:{idle:{duration:2800,loop:true},attack:{duration:820,impact:.56},block:{duration:720,impact:.42},hit:{duration:300},temper:{duration:1100,impact:.50},death:{duration:1050,terminal:true}}
 };
 if(typeof module!=='undefined')module.exports=BellfounderData;
