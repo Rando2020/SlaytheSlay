@@ -512,6 +512,10 @@ body:has(#app>.stage){overflow:hidden}
 @keyframes forge-smoke{from{transform:translateX(-3%);opacity:.3}to{transform:translateX(14%);opacity:.65}}
 @keyframes forge-rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.65}80%{opacity:.25}100%{transform:translate(var(--dx),-140px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.foundry-fx i{animation:none}.foundry-fx .forge-ember,.foundry-fx .forge-smoke{display:none}.forge-glow{opacity:.3}}
+.spr.shieldCatch,.spr.shieldSplit{outline:3px solid #9ce7db;outline-offset:-3px;border-radius:45% 45% 50% 50%}
+.spr.shieldSplit{outline-style:dashed;outline-color:#ffc78a}
+.iname:not(:empty){background:#171317db;border-radius:3px;padding:1px 4px}
+.irow{justify-content:center;flex-wrap:wrap}
 </style><link rel="stylesheet" href="src/act-map.css">
 <link rel="stylesheet" href="assets/scenes/ember/landing.css">
 </head><body>
@@ -794,7 +798,7 @@ function neutralEndTurn(){const n=neutralState();if(C.p.st.shutter&&n.history.fi
 function neutralDiscardHand(){const n=neutralState(),a=C.hand.splice(0);for(const c of a){if(n.retained[c.u]===C.turn)C.hand.push(c);else discardNeutral(c)}n.retained={}}
 // Resolve a whole single-target attack action once, so multi-hit attacks stay together.
 function neutralAttackTarget(e){return e.int?.target??neutralSelf()}
-function routeNeutralAttack(e){let id=neutralAttackTarget(e);if(!e.int?.all){const states=G.party&&!SIM?combatParty:[C];for(const state of states){const a=state.neutral?.redirects||[],i=a.findIndex(x=>x.from===id&&neutralMember(x.to));if(i>=0){id=a.splice(i,1)[0].to;break}}}return id}
+function routeNeutralAttack(e,consume=true){let id=neutralAttackTarget(e);if(!e.int?.all){const states=G.party&&!SIM?combatParty:[C];for(const state of states){const a=state.neutral?.redirects||[],i=a.findIndex(x=>x.from===id&&neutralMember(x.to));if(i>=0){id=a[i].to;if(consume)a.splice(i,1);break}}}return id}
 function forAttackRecipients(e,id,effect){if(e.int.target==null||e.int.all||!G.party)return forLivingHeroes(effect);const original=activeSeat();try{if(partyMember(id)?.hp>0){focusCombatSeat(id);effect()}}finally{focusCombatSeat(original)}}
 function hitNeutralRecipient(id,e,a){
  if(id===neutralSelf())return hitMe(e,a);
@@ -944,7 +948,15 @@ const blB=()=>3+(has('bloodstone')&&C.bsT!=C.turn?2:0);
 const B=n=>{if(!C)return n;const v=Math.max(0,n+X());return v==n?v:`<b class="${v>n?'up':'dn'}">${v}</b>`};
 const tmp=(k,n)=>{C.p.st[k]=(C.p.st[k]||0)+n};
 function gain(k,n){if(!C)return;const o=C.p.st[k]||0,v=Math.min(cap(),o+n);C.p.st[k]=v;if(v>o)fx('#hero','+'+(v-o)+' '+SNAME[k],'o o-'+SGOD[k])}
-function ddmg(e,n){if(!e||e.hp<=0)return;n=Math.max(0,Math.floor(n));const ab=Math.min(e.block,n);e.block-=ab;const m=n-ab;e.hp=Math.max(0,e.hp-m);fx('#f'+e.i,m?'-'+m:'Blocked',m?'o':'b');EnemyRigs.cue(e,'hit');fx('#f'+e.i+' .spr','','','hitR');fx('#f'+e.i+' .spr','','','vfx:pillar');fell(e)}
+function impactFeedback(unit, absorbed, loss, hit, effect, enemy){
+ const sprite=unit+' .spr';
+ if(absorbed)fx(sprite,'','',loss?'shieldSplit':'shieldCatch');
+ if(!loss)return;
+ if(enemy)EnemyRigs.cue(enemy,'hit');
+ fx(sprite,'','',hit);
+ fx(sprite,'','','vfx:'+effect);
+}
+function ddmg(e,n){if(!e||e.hp<=0)return;n=Math.max(0,Math.floor(n));const ab=Math.min(e.block,n);e.block-=ab;const m=n-ab;e.hp=Math.max(0,e.hp-m);fx('#f'+e.i,m?'-'+m:'Blocked',m?'o':'b');impactFeedback('#f'+e.i,ab,m,'hitR','pillar',e);fell(e)}
 function cheal(n,c,e){if(C.healed.includes(c.u))return;C.healed.push(c.u);
  if(ACT('varran')){const t=e&&e.hp>0?e:alive()[0];if(t)ddmg(t,n*2);return}
  const h=Math.min(n,G.maxHp-G.hp),ex=n-h;if(h){heal(h);fx('#hero','+'+h+' HP','p')}if(ex&&ACT('aurel'))blk(ex*2,1)}
@@ -1083,7 +1095,7 @@ const alive=()=>C.foes.filter(e=>e.hp>0);
 const rage=e=>{if(e.k=='rustjaw'&&!e.rg&&e.hp>0&&e.hp*2<e.max){e.rg=1;e.st.str=(e.st.str||0)+3;fx('#f'+e.i,'Bloodscent +3 Str','')}
  if(e.k=='jugg'&&!e.rg&&e.hp>0&&e.hp*2<e.max){e.rg=1;e.st.str=(e.st.str||0)+2;e.block+=10;fx('#f'+e.i,'Overpressure!','i');fx('#f'+e.i+' .spr','','','oc')}};
 const fell=e=>{rage(e);if(e.hp<=0&&!e.dieAt){e.dieAt=performance.now();EnemyRigs.cue(e,'death');if(e.k=='spore')forLivingHeroes(()=>meDebuff(null,'poison',2));fx('#f'+e.i+' .spr','','','burst');fx('#f'+e.i+' .spr','','','vfx:shards')}};
-function atk(e,b,m=1){if(!e||e.hp<=0)return;let d=b+S()*m+(C.bl||0);if(C.resolvingType==='atk'&&e.st.resonance){d+=e.st.resonance*(has('bf_mallet')?3:2);delete e.st.resonance;}if(C.resolvingType==='atk'){if(C.attackHits&&!C.attackHits.includes(e.i))C.attackHits.push(e.i);d+=e.neutralMark||0;delete e.neutralMark;}if(C.p.st.weak)d*=.75;if(e.st.vuln)d*=1.5;if(priceOn('orun'))d*=.8;d=Math.max(0,Math.floor(d));const ab=Math.min(e.block,d);e.block-=ab;const n=d-ab;e.hp=Math.max(0,e.hp-n);if(n>0&&C.resolvingType==='atk'){e.neutralAttackTurn=C.turn;e.neutralAttackSeat=activeSeat()}fx('#f'+e.i,n?'-'+n:'Blocked',n?'':'b');EnemyRigs.cue(e,'hit');fx('#f'+e.i+' .spr','','','hitR');fx('#f'+e.i+' .spr','','','vfx:slash');if(n>=15)fx('.stage','','','quake');fell(e)}
+function atk(e,b,m=1){if(!e||e.hp<=0)return;let d=b+S()*m+(C.bl||0);if(C.resolvingType==='atk'&&e.st.resonance){d+=e.st.resonance*(has('bf_mallet')?3:2);delete e.st.resonance;}if(C.resolvingType==='atk'){if(C.attackHits&&!C.attackHits.includes(e.i))C.attackHits.push(e.i);d+=e.neutralMark||0;delete e.neutralMark;}if(C.p.st.weak)d*=.75;if(e.st.vuln)d*=1.5;if(priceOn('orun'))d*=.8;d=Math.max(0,Math.floor(d));const ab=Math.min(e.block,d);e.block-=ab;const n=d-ab;e.hp=Math.max(0,e.hp-n);if(n>0&&C.resolvingType==='atk'){e.neutralAttackTurn=C.turn;e.neutralAttackSeat=activeSeat()}fx('#f'+e.i,n?'-'+n:'Blocked',n?'':'b');impactFeedback('#f'+e.i,ab,n,'hitR','slash',e);if(n>=15)fx('.stage','','','quake');fell(e)}
 const blk=(n,raw)=>{if(!raw)n=Math.max(0,n+X());const repay=Math.min(n,C.p.st.armorDebt||0);if(repay){C.p.st.armorDebt-=repay;n-=repay;fx('#hero','Repaid '+repay,'b');}C.p.block+=n;fx('#hero','+'+n+' Block','b');fx('#hero .spr','','','vfx:ripple')};
 const debuff=(e,k,n)=>{if(e&&e.hp>0){e.st[k]=(e.st[k]||0)+n;if(k=='poison')fx('#f'+e.i+' .spr','','','vfx:poison')}};
 const buff=(k,n)=>{C.p.st[k]=(C.p.st[k]||0)+n;if(C&&!C.busy&&['str','dex','metal','brass','breech','crownl','conqw','fort','queen'].includes(k)){fx('#hero .spr','','','vfx:rune');fx('#hero .spr','','','vfx:pillar')}};
@@ -1221,7 +1233,7 @@ function hitMe(e,a){let d=a+(e.st.str||0);if(e.st.weak)d*=.75;if(C.p.st.vuln)d*=
   const previous=reflected[seat]||0,damage=Math.min(Math.floor(ab*.3),8-previous);
   if(damage>0){reflected[seat]=previous+damage;ddmg(e,damage)}
  }
- const before=G.hp;G.hp=Math.max(0,G.hp-n);neutralHpChanged(before);fx('#hero',n?'-'+n:'Blocked',n?'':'b');fx('#hero .spr','','','hitL');fx('#hero .spr','','',n?'vfx:slashL':'vfx:ring');if(n){rigPose('hurt',430);RIG.flash=.85;RIG.whip=Math.max(RIG.whip,.7)}if(G.hero==='bellfounder'&&!n)rigPose('block',720);if(G.hero==='bellfounder'&&G.hp<=0)rigPose('death',1050);fx('#f'+e.i+' .spr','','','retL');if(n>=15)fx('.stage','','','quake');return n}
+ const before=G.hp;G.hp=Math.max(0,G.hp-n);neutralHpChanged(before);fx('#hero',n?'-'+n:'Blocked',n?'':'b');impactFeedback('#hero',ab,n,'hitL','slashL');if(n){rigPose('hurt',430);RIG.flash=.85;RIG.whip=Math.max(RIG.whip,.7)}if(G.hero==='bellfounder'&&!n)rigPose('block',720);if(G.hero==='bellfounder'&&G.hp<=0)rigPose('death',1050);fx('#f'+e.i+' .spr','','','retL');if(n>=15)fx('.stage','','','quake');return n}
 async function endTurn(){if(!C||C.busy||C.lock)return;C.busy=true;C.sel=-1;
  C.absorbedByFoe={};neutralEndTurn();if(C.p.st.quenched)C.p.st.quenched--;
  if(C.p.st.metal)blk(C.p.st.metal,1);
@@ -1516,8 +1528,28 @@ const oathArt={aurel:'radiance',varran:'conquest',orun:'protection',mora:'twilig
 const stV=st=>Object.keys(st).filter(k=>st[k]&&STN[k]).map(k=>`<span class="chip ${STN[k][1]}" title="${STN[k][2]}">${statusArt[k]?hudIcon("status-"+statusArt[k],16):""}${STN[k][0]} ${st[k]}</span>`).join('');
 const cardArt=(c,hero)=>c.id==="strike"?`<img draggable="false" alt="" src="assets/ui/cards/${hero==="oath"?"dawn":"aetherwright"}-strike.png">`:ART[KD(c).t];
 function cardV(c,attrs='',cls=''){const k=KD(c),description=k.d(bfUp(c),c),co=cost(c),g=godOf(c),dorm=g&&G&&G.hero=='oath'&&!ACT(g)&&!c.seal&&!c.tmpS;return `<button class="card t-${k.t} r${k.r}${description.length>90?' wordy verbose':description.length>32?' wordy':''}${c.up?' up':''}${g?' g-'+g:''}${c.tier?' tr'+c.tier:''}${dorm?' dorm':''}${K[c.id].m&&!c.tier?' mal':''} ${cls}" ${attrs}>${co>=0?`<span class="cost">${co}</span>`:''}${c.tier?`<span class="tier" title="${TIERN[c.tier]}">T${c.tier}</span>`:''}<span class="nm">${name(c)}</span><span class="art">${cardArt(c,G?.hero)}</span><span class="ds"><span>${keywordText(description)}</span></span><span class="ty">${TN[k.t]}${k.colorless?' · '+keywordText('Colorless'):''}${g?' · '+GODS[g].n:K[c.id].m?' · '+keywordText('Malleable'):''}${dorm?' · '+keywordText('Dormant'):''}</span></button>`}
-function intV(e){const n=e.int,o=[],d0=EN[e.k];if(n.a){const bl=n.slam&&d0.keep?Math.floor(e.block/2):0;let d=n.a+bl+(e.st.str||0);if(e.st.weak)d*=.75;if(C.p.st.vuln)d*=1.5;o.push(`<span class="it a" title="${G.party?'Attacks all living climbers. Damage shown for the active climber.':'Attack'}">${G.party?'All · ':''}${hudIcon("intent-attack",14)}${Math.floor(d)}${n.x>1?'×'+n.x:''}</span>`)}
- if(n.b)o.push(`<span class="it b" title="Block">${hudIcon("intent-block",14)}${n.b}</span>`);if(n.str)o.push(`<span class="it u" title="Buff">${hudIcon("intent-buff",14)}</span>`);if(n.weak||n.vuln||n.poison)o.push(`<span class="it d" title="Debuff">${hudIcon("intent-debuff",14)}${n.poison||''}</span>`);return (n.n?`<span class="iname">${n.n}</span>`:'')+`<span class="irow">${o.join('')}</span>`}
+function intV(e){
+ const n=e.int,badges=[];
+ const badge=(style,title,icon,value)=>badges.push(`<span class="it ${style}" title="${title}">${hudIcon(icon,14)}${value}</span>`);
+ if(n.a){
+  const targeted=G.party&&n.target!=null&&!n.all;
+  const seat=targeted?routeNeutralAttack(e,false):null;
+  const stats=(targeted?combatParty[seat]?.p.st:null)||C.p.st;
+  const kept=EN[e.k].keep?Math.floor(e.block/2):0;
+  let damage=n.a+(e.st.str||0)+(n.str||0)+(n.slam?kept+(n.b||0):0);
+  if(e.st.weak)damage*=.75;
+  if(stats.vuln)damage*=1.5;
+  damage=Math.max(0,Math.floor(damage))+(stats.armorDebt||0);
+  const who=targeted?'P'+(seat+1):G.party?'All':'';
+  badge('a',who==='All'?'Attacks all living climbers. Damage shown for the active climber.':'Attack'+(who?' on '+who:''),'intent-attack',(who?who+' · ':'')+damage+(n.x>1?'×'+n.x:''));
+ }
+ if(n.b)badge('b','Block','intent-block',n.b);
+ if(n.str)badge('u','Gain Strength','intent-buff','+'+n.str);
+ for(const [key,label] of [['weak','Weak'],['vuln','Vulnerable'],['poison','Poison'],['quench','Quench']]){
+  if(n[key])badge('d',label+(G.party?' on all living climbers':''),'intent-debuff',label+' '+n[key]);
+ }
+ return (n.n?`<span class="iname">${n.n}</span>`:'')+`<span class="irow">${badges.join('')}</span>`;
+}
 const relicArtwork={
  heart:'ember-heart',fang:'iron-fang',lantern:'lantern',anchor:'anchor',
  satchel:'satchel',bell:'bronze-bell',moss:'mending-moss',unbroken:'pilgrim-star',
