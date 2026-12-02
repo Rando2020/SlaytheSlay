@@ -1556,7 +1556,53 @@ const stV=st=>Object.keys(st).filter(k=>st[k]&&STN[k]).map(k=>`<span class="chip
 const COLORLESS_CARD_ART=Object.freeze({
  feint:'feint',brace:'brace',preparation:'preparation',exploit_opening:'exploit_opening',patience:'patience',recover:'recover'
 });
-const cardArt=(c,hero)=>COLORLESS_CARD_ART[c.id]?`<img draggable="false" alt="" src="assets/ui/cards/colorless/${COLORLESS_CARD_ART[c.id]}.png">`:c.id==="strike"?`<img draggable="false" alt="" src="assets/ui/cards/${hero==="oath"?"dawn":"aetherwright"}-strike.png">`:ART[KD(c).t];
+// Oathbound artwork: keys identify the original card and, where applicable, god and evolution tier.
+const OATHBOUND_CARD_ART=Object.freeze({
+  "guard": "assets/ui/cards/oath-guard.webp",
+  "judgment": "assets/ui/cards/oath-judgment.webp",
+  "lay": "assets/ui/cards/oath-lay.webp",
+  "invoke": "assets/ui/cards/oath-invoke.webp",
+  "penance": "assets/ui/cards/oath-penance.webp",
+  "reprisal": "assets/ui/cards/oath-reprisal.webp",
+  "prayer": "assets/ui/cards/oath-prayer.webp",
+  "offering": "assets/ui/cards/oath-offering.webp",
+  "ocleave": "assets/ui/cards/oath-ocleave.webp",
+  "reckon": "assets/ui/cards/oath-reckon.webp",
+  "spommel": "assets/ui/cards/oath-spommel.webp",
+  "sfaith": "assets/ui/cards/oath-sfaith.webp",
+  "vigil": "assets/ui/cards/oath-vigil.webp",
+  "bastion": "assets/ui/cards/oath-bastion.webp",
+  "sacret": "assets/ui/cards/oath-sacret.webp",
+  "convict": "assets/ui/cards/oath-convict.webp",
+  "condemn": "assets/ui/cards/oath-condemn.webp",
+  "laststand": "assets/ui/cards/oath-laststand.webp",
+  "forbid": "assets/ui/cards/oath-forbid.webp",
+  "freewill": "assets/ui/cards/oath-freewill.webp",
+  "mresolve": "assets/ui/cards/oath-mresolve.webp",
+  "defiance": "assets/ui/cards/oath-defiance.webp",
+  "fsteel": "assets/ui/cards/oath-fsteel.webp",
+  "lay/aurel/T1": "assets/ui/cards/oath-lay-aurel-t1.webp",
+  "lay/aurel/T2": "assets/ui/cards/oath-lay-aurel-t2.webp",
+  "lay/aurel/T3": "assets/ui/cards/oath-lay-aurel-t3.webp",
+  "lay/varran/T1": "assets/ui/cards/oath-lay-varran-t1.webp",
+  "lay/varran/T2": "assets/ui/cards/oath-lay-varran-t2.webp",
+  "lay/varran/T3": "assets/ui/cards/oath-lay-varran-t3.webp",
+  "lay/orun/T1": "assets/ui/cards/oath-lay-orun-t1.webp",
+  "lay/orun/T2": "assets/ui/cards/oath-lay-orun-t2.webp",
+  "lay/orun/T3": "assets/ui/cards/oath-lay-orun-t3.webp",
+  "lay/mora/T1": "assets/ui/cards/oath-lay-mora-t1.webp",
+  "lay/mora/T2": "assets/ui/cards/oath-lay-mora-t2.webp"
+});
+const cardArt=(c,hero)=>{
+ if(COLORLESS_CARD_ART[c.id])return `<img draggable="false" alt="" src="assets/ui/cards/colorless/${COLORLESS_CARD_ART[c.id]}.png">`;
+ if(c.id==="strike")return `<img draggable="false" alt="" src="assets/ui/cards/${hero==="oath"?"dawn":"aetherwright"}-strike.png">`;
+ if(hero==="oath"||K[c.id]?.h==="oath"){
+  const key=c.tier?`${c.id}/${c.g}/T${c.tier}`:c.id;
+  const path=Object.prototype.hasOwnProperty.call(OATHBOUND_CARD_ART,key)?OATHBOUND_CARD_ART[key]:null;
+  if(path)return `<img draggable="false" alt="" src="${path}">`;
+ }
+ return ART[KD(c).t];
+};
 function cardV(c,attrs='',cls=''){const k=KD(c),description=k.d(bfUp(c),c),co=cost(c),g=godOf(c),dorm=g&&G&&G.hero=='oath'&&!ACT(g)&&!c.seal&&!c.tmpS;return `<button class="card t-${k.t} r${k.r}${description.length>90?' wordy verbose':description.length>32?' wordy':''}${c.up?' up':''}${g?' g-'+g:''}${c.tier?' tr'+c.tier:''}${dorm?' dorm':''}${K[c.id].m&&!c.tier?' mal':''} ${cls}" ${attrs}>${co>=0?`<span class="cost">${co}</span>`:''}${c.tier?`<span class="tier" title="${TIERN[c.tier]}">T${c.tier}</span>`:''}<span class="nm">${name(c)}</span><span class="art">${cardArt(c,G?.hero)}</span><span class="ds"><span>${keywordText(description)}</span></span><span class="ty">${TN[k.t]}${k.colorless?' · '+keywordText('Colorless'):''}${g?' · '+GODS[g].n:K[c.id].m?' · '+keywordText('Malleable'):''}${dorm?' · '+keywordText('Dormant'):''}</span></button>`}
 function intV(e){const n=e.int,o=[],d0=EN[e.k];if(n.a){const bl=n.slam&&d0.keep?Math.floor(e.block/2):0;let d=n.a+bl+(e.st.str||0);if(e.st.weak)d*=.75;if(C.p.st.vuln)d*=1.5;o.push(`<span class="it a" title="${G.party?'Attacks all living climbers. Damage shown for the active climber.':'Attack'}">${G.party?'All · ':''}${hudIcon("intent-attack",14)}${Math.floor(d)}${n.x>1?'×'+n.x:''}</span>`)}
  if(n.b)o.push(`<span class="it b" title="Block">${hudIcon("intent-block",14)}${n.b}</span>`);if(n.str)o.push(`<span class="it u" title="Buff">${hudIcon("intent-buff",14)}</span>`);if(n.weak||n.vuln||n.poison)o.push(`<span class="it d" title="Debuff">${hudIcon("intent-debuff",14)}${n.poison||''}</span>`);return (n.n?`<span class="iname">${n.n}</span>`:'')+`<span class="irow">${o.join('')}</span>`}

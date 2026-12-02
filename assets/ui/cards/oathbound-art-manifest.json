@@ -1,0 +1,253 @@
+{
+  "scope": "Oathbound artwork batch 01",
+  "base_commit": "9b40f95dedfd2a062209c56c4b60d8f4af1305b7",
+  "artwork_count": 34,
+  "assets": [
+    {
+      "key": "guard",
+      "path": "assets/ui/cards/oath-guard.webp",
+      "source": "prior base artwork package",
+      "bytes": 135858,
+      "git_blob_sha": "ebe716353d266412dc621e40ed18f2940c8eba40"
+    },
+    {
+      "key": "judgment",
+      "path": "assets/ui/cards/oath-judgment.webp",
+      "source": "prior base artwork package",
+      "bytes": 119562,
+      "git_blob_sha": "42d0fc4976489f62b6574fb901eca022640979a8"
+    },
+    {
+      "key": "lay",
+      "path": "assets/ui/cards/oath-lay.webp",
+      "source": "prior base artwork package",
+      "bytes": 109444,
+      "git_blob_sha": "dee3cf50691fc7d5b24c6334bdbf2421f230a51e"
+    },
+    {
+      "key": "invoke",
+      "path": "assets/ui/cards/oath-invoke.webp",
+      "source": "prior base artwork package",
+      "bytes": 168330,
+      "git_blob_sha": "977c7c8bb4e0651468af29113a339d0305e3d531"
+    },
+    {
+      "key": "penance",
+      "path": "assets/ui/cards/oath-penance.webp",
+      "source": "prior base artwork package",
+      "bytes": 103436,
+      "git_blob_sha": "4fcc26ff0c8ff1e5e7bf2c0de1f3a05c771c99e2"
+    },
+    {
+      "key": "reprisal",
+      "path": "assets/ui/cards/oath-reprisal.webp",
+      "source": "prior base artwork package",
+      "bytes": 109916,
+      "git_blob_sha": "ad97b85789bb7412572be95e7463b1f300e06e45"
+    },
+    {
+      "key": "prayer",
+      "path": "assets/ui/cards/oath-prayer.webp",
+      "source": "prior base artwork package",
+      "bytes": 113814,
+      "git_blob_sha": "76a652c9e9c92fbb627a5cdbef2ff14a9344ae13"
+    },
+    {
+      "key": "offering",
+      "path": "assets/ui/cards/oath-offering.webp",
+      "source": "prior base artwork package",
+      "bytes": 123618,
+      "git_blob_sha": "4def0d27e1b7210ea091565d0cb62975b104deec"
+    },
+    {
+      "key": "ocleave",
+      "path": "assets/ui/cards/oath-ocleave.webp",
+      "source": "prior base artwork package",
+      "bytes": 121788,
+      "git_blob_sha": "eebaeee25bc516d86d369b6e0963d74bd93cefc5"
+    },
+    {
+      "key": "reckon",
+      "path": "assets/ui/cards/oath-reckon.webp",
+      "source": "prior base artwork package",
+      "bytes": 130738,
+      "git_blob_sha": "7b6377f76a8639f8e4ee3f6305d63efdbc199989"
+    },
+    {
+      "key": "spommel",
+      "path": "assets/ui/cards/oath-spommel.webp",
+      "source": "prior base artwork package",
+      "bytes": 128158,
+      "git_blob_sha": "43f91317b14cf2432716059794e17229d78544eb"
+    },
+    {
+      "key": "sfaith",
+      "path": "assets/ui/cards/oath-sfaith.webp",
+      "source": "prior base artwork package",
+      "bytes": 175944,
+      "git_blob_sha": "d0f7ed3ef31d42847bb0d0bdaa5f65281d79ffa6"
+    },
+    {
+      "key": "vigil",
+      "path": "assets/ui/cards/oath-vigil.webp",
+      "source": "prior base artwork package",
+      "bytes": 143026,
+      "git_blob_sha": "a06e923c38b01770397497db9220bdd008459711"
+    },
+    {
+      "key": "bastion",
+      "path": "assets/ui/cards/oath-bastion.webp",
+      "source": "prior base artwork package",
+      "bytes": 181704,
+      "git_blob_sha": "3ad5951b7e92a9782d31fc04130dfddff14b72af"
+    },
+    {
+      "key": "sacret",
+      "path": "assets/ui/cards/oath-sacret.webp",
+      "source": "prior base artwork package",
+      "bytes": 189702,
+      "git_blob_sha": "f3e42cc8da5073556515ac3879914038cf0b0b49"
+    },
+    {
+      "key": "convict",
+      "path": "assets/ui/cards/oath-convict.webp",
+      "source": "prior base artwork package",
+      "bytes": 169298,
+      "git_blob_sha": "dab94fded0606c908c531d45f7c81e32d063b3f9"
+    },
+    {
+      "key": "condemn",
+      "path": "assets/ui/cards/oath-condemn.webp",
+      "source": "prior base artwork package",
+      "bytes": 131586,
+      "git_blob_sha": "8781f6a9865cd1c6e8521299840eea0bcc5baf4c"
+    },
+    {
+      "key": "laststand",
+      "path": "assets/ui/cards/oath-laststand.webp",
+      "source": "prior base artwork package",
+      "bytes": 143722,
+      "git_blob_sha": "585b4bae9e6bcb4f6abe953b8480c52e6cefe185"
+    },
+    {
+      "key": "forbid",
+      "path": "assets/ui/cards/oath-forbid.webp",
+      "source": "prior base artwork package",
+      "bytes": 165202,
+      "git_blob_sha": "47dcc5c03c4df23ddb37c56fb62e64bf71519788"
+    },
+    {
+      "key": "freewill",
+      "path": "assets/ui/cards/oath-freewill.webp",
+      "source": "freedom_beyond_the_divine_shrine.png",
+      "bytes": 169832,
+      "git_blob_sha": "4e66ebd2376e5b2600c615cda814130326e79485"
+    },
+    {
+      "key": "mresolve",
+      "path": "assets/ui/cards/oath-mresolve.webp",
+      "source": "mortal_resolve_rising_among_ruins.png",
+      "bytes": 146906,
+      "git_blob_sha": "0ce24ea65799f535fbaa3ac2c5af155920929c3e"
+    },
+    {
+      "key": "defiance",
+      "path": "assets/ui/cards/oath-defiance.webp",
+      "source": "lone_warrior_before_the_divine_colossus.png",
+      "bytes": 166962,
+      "git_blob_sha": "95496da81f885bf2ac74dc68805b153e6f4d70ab"
+    },
+    {
+      "key": "fsteel",
+      "path": "assets/ui/cards/oath-fsteel.webp",
+      "source": "a_detailed_cinematic_fantasy_concept_art_scene_of.png",
+      "bytes": 127636,
+      "git_blob_sha": "f664aa5d7f36766b972364e7c26dbe601cc3f411"
+    },
+    {
+      "key": "lay/aurel/T1",
+      "path": "assets/ui/cards/oath-lay-aurel-t1.webp",
+      "source": "a_highly_detailed_cinematic_fantasy_illustration.png",
+      "bytes": 120546,
+      "git_blob_sha": "7f23077460e040c701ecf816a2bb0c32bce25db9"
+    },
+    {
+      "key": "lay/aurel/T2",
+      "path": "assets/ui/cards/oath-lay-aurel-t2.webp",
+      "source": "a_detailed_dramatic_painterly_fantasy_illustrati.png",
+      "bytes": 121722,
+      "git_blob_sha": "2aaad746ccd7962316405d0329cb79ce82e807ef"
+    },
+    {
+      "key": "lay/aurel/T3",
+      "path": "assets/ui/cards/oath-lay-aurel-t3.webp",
+      "source": "a_dramatic_painterly_cinematic_fantasy_illustrat.png",
+      "bytes": 140806,
+      "git_blob_sha": "5c7d3bcfd621154b8435d796ac34c7de7887c6df"
+    },
+    {
+      "key": "lay/varran/T1",
+      "path": "assets/ui/cards/oath-lay-varran-t1.webp",
+      "source": "a_dramatic_cinematic_painterly_fantasy_illustrat.png",
+      "bytes": 100252,
+      "git_blob_sha": "99cc3123b9c8eec7d29b09bad4210173957f8924"
+    },
+    {
+      "key": "lay/varran/T2",
+      "path": "assets/ui/cards/oath-lay-varran-t2.webp",
+      "source": "a_dramatic_high_detail_painterly_arcane_inspire.png",
+      "bytes": 140742,
+      "git_blob_sha": "ea40c35178047eedf3689f0830c6973430b0eb41"
+    },
+    {
+      "key": "lay/varran/T3",
+      "path": "assets/ui/cards/oath-lay-varran-t3.webp",
+      "source": "a_dramatic_high_contrast_painterly_fantasy_illus.png",
+      "bytes": 129302,
+      "git_blob_sha": "7239159fbb4998758830c5ed165bcd6cc7fc0cf6"
+    },
+    {
+      "key": "lay/orun/T1",
+      "path": "assets/ui/cards/oath-lay-orun-t1.webp",
+      "source": "a_dramatic_painterly_fantasy_landscape_illustrati.png",
+      "bytes": 135610,
+      "git_blob_sha": "5423464dfb854843271e2fcd436c88485b1d1558"
+    },
+    {
+      "key": "lay/orun/T2",
+      "path": "assets/ui/cards/oath-lay-orun-t2.webp",
+      "source": "a_dramatic_cinematic_painterly_illustration_in_a.png",
+      "bytes": 145416,
+      "git_blob_sha": "a779f65777e1ce2e4eb078c6ca2318793b9656a4"
+    },
+    {
+      "key": "lay/orun/T3",
+      "path": "assets/ui/cards/oath-lay-orun-t3.webp",
+      "source": "a_highly_detailed_cinematic_painterly_fantasy_co.png",
+      "bytes": 162530,
+      "git_blob_sha": "de43239dcb2a1284e0e2566a7dcd94a523983d70"
+    },
+    {
+      "key": "lay/mora/T1",
+      "path": "assets/ui/cards/oath-lay-mora-t1.webp",
+      "source": "a_dramatic_painterly_fantasy_illustration_in_a_de.png",
+      "bytes": 112268,
+      "git_blob_sha": "86ca9f7d177d388952e786ed28c4eadc5bd6db30"
+    },
+    {
+      "key": "lay/mora/T2",
+      "path": "assets/ui/cards/oath-lay-mora-t2.webp",
+      "source": "a_cinematic_painterly_fantasy_illustration_in_a_d.png",
+      "bytes": 136214,
+      "git_blob_sha": "994c7d12f22af08491e15549066a1c5080d87048"
+    }
+  ],
+  "existing": {
+    "strike": "assets/ui/cards/dawn-strike.png"
+  },
+  "held": [
+    "standfirm: baked-in text",
+    "lay/mora/T3: no standalone art"
+  ],
+  "notes": "Primary 768x768 WebP artwork only; no alternates, collages or gameplay changes."
+}
