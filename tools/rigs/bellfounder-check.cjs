@@ -12,7 +12,7 @@ const {pathToFileURL}=require('node:url');
  await page.goto(pathToFileURL(path.join(root,'bellfounder-lab.html')).href);
  await page.evaluate(async()=>{const im=new Image();im.src=BellfounderData.source;await im.decode();});
  assert.equal(await page.locator('[data-part]').count(),12);
- await page.evaluate(async()=>{await Promise.all(Object.keys(BellfounderData.parts).map(async key=>{const im=new Image();im.src='assets/characters/bellfounder/'+key+'.png';await im.decode();}));});
+ await page.evaluate(async()=>{await Promise.all(Object.keys(BellfounderData.parts).map(async key=>{const im=new Image();im.src='assets/heroes/bellfounder/'+key.toLowerCase()+'.png';await im.decode();}));});
  // Export individually masked sprites from the original painting, no regeneration.
  if(process.env.BELLFOUNDER_EXPORT){const sprites=await page.evaluate(async()=>{
   const im=new Image();im.src=BellfounderData.source;await im.decode();const result={};
@@ -22,8 +22,8 @@ const {pathToFileURL}=require('node:url');
    result[key]=c.toDataURL('image/png').split(',')[1];
   }return result;
  });
- const spriteDir=path.join(root,'assets/characters/bellfounder');fs.mkdirSync(spriteDir,{recursive:true});
- for(const [key,data]of Object.entries(sprites))fs.writeFileSync(path.join(spriteDir,key+'.png'),Buffer.from(data,'base64'));}
+ const spriteDir=path.join(root,'assets/heroes/bellfounder');fs.mkdirSync(spriteDir,{recursive:true});
+ for(const [key,data]of Object.entries(sprites))fs.writeFileSync(path.join(spriteDir,key.toLowerCase()+'.png'),Buffer.from(data,'base64'));}
  for(const [state,progress]of Object.entries({idle:0,attack:.56,block:.42,hit:.18,temper:.5,death:.55})){
   await page.evaluate(([s,p])=>actor.sample(s,p),[state,progress]);
   await page.locator('#actor').screenshot({path:path.join(out,state+'.png')});

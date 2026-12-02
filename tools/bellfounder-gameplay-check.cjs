@@ -12,7 +12,7 @@ const server=createCoopServer();
   page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.status()+' '+r.url());});
   // Render a transparent portrait directly from the existing sprites.
   await page.goto(base+'/bellfounder-lab.html');
-  await page.evaluate(async()=>{await Promise.all(Object.keys(BellfounderData.parts).map(async key=>{const im=new Image();im.src='assets/characters/bellfounder/'+key+'.png';await im.decode();}));actor.sample('idle',0);document.querySelector('#actor').setAttribute('viewBox','0 0 920 1120');});
+  await page.evaluate(async()=>{await Promise.all(Object.keys(BellfounderData.parts).map(async key=>{const im=new Image();im.src='assets/heroes/bellfounder/'+key.toLowerCase()+'.png';await im.decode();}));actor.sample('idle',0);document.querySelector('#actor').setAttribute('viewBox','0 0 920 1120');});
   // Exercise the browser cache lifecycle without depending on Chromium's cache eligibility.
   const restored=await page.evaluate(async()=>{
    actor.play('attack');window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
@@ -26,7 +26,7 @@ const server=createCoopServer();
    actor.sample('idle',0);return {preserved,resumed,terminal};
   });assert.deepEqual(restored,{preserved:12,resumed:true,terminal:true});
   await page.addStyleTag({content:'html,body,.stage{background:transparent!important}.stage{border:0!important}.stage:after{display:none!important}#actor{width:460px!important;height:560px!important}'});
-  await page.locator('#actor').screenshot({path:path.join(root,'assets/characters/bellfounder/portrait.png'),omitBackground:true});
+  await page.locator('#actor').screenshot({path:path.join(root,'assets/heroes/bellfounder/portrait.png'),omitBackground:true});
   await page.goto(base+'/index.html');
   await page.locator('[data-a="new"]').click();await page.locator('[data-a="hero"][data-v="bellfounder"]').click();
   await page.getByRole('heading',{name:'The Bellfounder',exact:true}).waitFor();

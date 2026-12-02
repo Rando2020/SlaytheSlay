@@ -46,7 +46,7 @@ test('elbow pivots remain connected and secondary motion settles at clip boundar
  }
  for(const key of ['coat','hair'])assert.notEqual(rig.pose('idle',.25)[key],0);
  assert.equal(new Set(rig.layers.map(l=>l.sprite)).size,8);
- for(const l of rig.layers)assert.ok(fs.existsSync(path.join(root,'assets/characters/bellfounder',l.sprite+'.png')));
+ for(const l of rig.layers)assert.ok(fs.existsSync(path.join(root,'assets/heroes/bellfounder',l.sprite.toLowerCase()+'.png')));
 });
 test('hammer and shield silhouettes stay inside the viewport throughout all clips',()=>{
  for(const state of Object.keys(data.clips))for(let i=0;i<=100;i++){

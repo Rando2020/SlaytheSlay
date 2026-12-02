@@ -76,7 +76,7 @@ const BellfounderRig = (()=>{
   function point([a,b,c,d,x,y],[u,v]){return [a*u+c*v+x,b*u+d*v+y];}
   function matrices(angles){const result={};function visit(key){if(result[key])return result[key];const b=bones[key],m=local(b.pivot,angles[key]);return result[key]=b.parent?multiply(visit(b.parent),m):m;}Object.keys(bones).forEach(visit);return result;}
   function el(tag,attrs={}){const n=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);return n;}
-  function mount(svg,{source=null,assetRoot='assets/characters/bellfounder/',onImpact=()=>{},reducedMotion=false}={}){
+  function mount(svg,{source=null,assetRoot='assets/heroes/bellfounder/',onImpact=()=>{},reducedMotion=false}={}){
     const id='bell-'+(++serial),defs=el('defs'),nodes={};
     svg.replaceChildren();svg.setAttribute('viewBox','-280 -60 1500 1260');svg.append(defs);
     for(const layer of layers){
@@ -85,7 +85,7 @@ const BellfounderRig = (()=>{
       const outer=el('g',{'data-part':key,'data-source':layer.sprite}),content=el('g'),inner=el('g',{transform:`translate(${part.at}) scale(${part.scale}) translate(${-part.box[0]} ${-part.box[1]})`});
       if(layer.clip){const [x,y,width,height]=layer.clip,mask=el('clipPath',{id:id+'-slice-'+key,clipPathUnits:'userSpaceOnUse'});mask.append(el('rect',{x,y,width,height}));defs.append(mask);content.setAttribute('clip-path',`url(#${id}-slice-${key})`);}
       if(source){inner.append(el('image',{href:source,width:1536,height:1024,'clip-path':`url(#${id}-${key})`}));content.append(inner);}
-      else content.append(el('image',{href:assetRoot+layer.sprite+'.png',x:part.at[0],y:part.at[1],width:part.box[2]*part.scale,height:part.box[3]*part.scale}));
+      else content.append(el('image',{href:assetRoot+layer.sprite.toLowerCase()+'.png',x:part.at[0],y:part.at[1],width:part.box[2]*part.scale,height:part.box[3]*part.scale}));
       outer.append(content);
       svg.append(outer);nodes[key]=outer;
     }

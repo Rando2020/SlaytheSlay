@@ -4,8 +4,8 @@ Open `bellfounder-lab.html` or use **Bellfounder Animation Lab** on the title sc
 
 ## Assets
 
-- `art/source/bellfounder/parts-sheet.png`: exact original, preserved unchanged. Library source: `Armored heroine animation parts sheet.png`, version 0, supplied in this project.
-- `assets/characters/bellfounder/`: eight transparent PNG cutouts, authored locally with polygon silhouettes. Head, torso, two complete arms, two complete legs, shield, hammer.
+- `art/source/heroes/bellfounder/parts-sheet.png`: exact original, preserved unchanged. Library source: `Armored heroine animation parts sheet.png`, version 0, supplied in this project.
+- `assets/heroes/bellfounder/`: eight transparent PNG cutouts, authored locally with polygon silhouettes. Head, torso, two complete arms, two complete legs, shield, hammer.
 - `assets/rigs/bellfounder-data.js`: source masks, placement, joint pivots, equipment parents, timing.
 - `assets/rigs/bellfounder.js`: shared SVG rig and deterministic animation sampling.
 - `output/bellfounder/`: pose evidence and animated previews.
