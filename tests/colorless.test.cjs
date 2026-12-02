@@ -207,7 +207,7 @@ test('changing targets weakens the second foe and stone remembers absorbed hits 
 });
 test('Sporeling still inflicts Poison and the next turn consumes a stack',()=>{
  const g=game();
- g.run("C.foes[0].k='spore';C.foes[0].hp=0;fell(C.foes[0]);globalThis.prePoison=G.hp;startTurn()");
+ g.run("C.foes[0].k='spore';C.foes[0].st.sac=2;C.foes[0].hp=0;fell(C.foes[0]);globalThis.prePoison=G.hp;startTurn()");
  assert.equal(g.run('prePoison-G.hp'),2);
  assert.equal(g.run('C.p.st.poison'),1);
 });

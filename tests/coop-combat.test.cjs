@@ -105,7 +105,8 @@ test('four-player enemy buffs and intents advance once while every player takes 
   assert.equal(run('C.foes[0].st.str'), 2);
   assert.equal(run('C.foes[0].block'), 10);
   for (let seat = 0; seat < 4; seat++) await run('A.end()');
-  for (let seat = 0; seat < 4; seat++) assert.equal(run(`partyMember(${seat}).hp`), 50);
+  // Twin Edicts 7x2 plus the Crown of Thorns Strength: 18 damage to each climber.
+  for (let seat = 0; seat < 4; seat++) assert.equal(run(`partyMember(${seat}).hp`), 52);
   assert.equal(run('C.foes[0].t'), 2);
 });
 
