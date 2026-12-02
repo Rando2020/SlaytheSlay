@@ -699,6 +699,7 @@ lastrites:{h:'oath',g:'mora',n:'Last Rites',c:1,t:'atk',r:1,tg:1,d:u=>`Deal ${D(
 requiem:{h:'oath',g:'mora',n:'Requiem',c:2,t:'atk',r:2,tg:1,d:u=>`Deal ${D(u?8:5)} damage plus 2 per unique card Exhausted this combat, up to ${u?24:21}${C?' ('+C.exU.length+' Exhausted)':''}.`,f:(u,e)=>atk(e,Math.min(u?24:21,(u?8:5)+2*C.exU.length))},
 echo:{h:'oath',g:'mora',n:'Echo of Death',c:[1,0],t:'skl',r:2,x:1,rs:1,ch:()=>[{k:'restore'}],req:()=>restorable().length?null:'No Exhausted card can be Restored.',d:()=>`Restore an eligible Exhausted card. Exhaust.`,f:(u,e,c)=>restoreCh(c,0)},
 queen:{h:'oath',g:'mora',n:"Queen's Embrace",c:[2,1],t:'pow',r:3,d:()=>`The first time you Offer a card each turn, gain 1 Soulbound.`,f:()=>buff('queen',1)},
+hex:{n:'Hex',c:-1,t:'status',r:-1,d:()=>`Unplayable. If it is in your hand at the end of your turn, lose 2 HP and the Hex Mother gains 1 Strength. Discarding it with a card Exhausts it.`,f:()=>{}},
 burden:{h:'oath',n:'Burden',c:-1,t:'status',r:-1,d:()=>`Unplayable. A weight laid on you by Mora.`,f:()=>{}},
 doubt:{n:'Unfinished Vow',c:-1,t:'curse',r:-1,d:()=>`Unplayable. Clogs your hand.`,f:()=>{}}};
 /* ---------- universal techniques: ordinary cards, never Divine Draw ---------- */
@@ -776,7 +777,7 @@ function fireCartridge(c,e,damage,extra,vulnerable=0,steadyBlock=0){
  const target=C.foes.find(foe=>foe.i===c._ch?.[1]);
  if(C.p.st.breech&&target?.hp>0)ddmg(target,C.p.st.breech);
 }
-function moveChosen(c,action,eligible=()=>true){const id=c._ch?.[0],i=C.hand.findIndex(x=>x.u===id&&x.u!==c.u&&eligible(x));if(i<0)return false;const x=C.hand.splice(i,1)[0];if(action==='exhaust')exhaust(x);else discardNeutral(x);return true}
+function moveChosen(c,action,eligible=()=>true){const id=c._ch?.[0],i=C.hand.findIndex(x=>x.u===id&&x.u!==c.u&&eligible(x));if(i<0)return false;const x=C.hand.splice(i,1)[0];if(action==='exhaust'||x.id==='hex')exhaust(x);else discardNeutral(x);return true}
 async function resolveNeutralChoice(s,c){
  if(s.k==='neutralMode'){const i=await chooseP(name(c),s.q,s.opts);return i==null?CANCEL:i}
  if(s.k==='neutralEnemy'){if(c._ch[0]!==s.mode)return null;const a=alive();const i=await chooseP(name(c),'Choose an enemy',a.map(e=>EN[e.k].n));return i==null?CANCEL:a[i].i}
@@ -944,7 +945,7 @@ const blB=()=>3+(has('bloodstone')&&C.bsT!=C.turn?2:0);
 const B=n=>{if(!C)return n;const v=Math.max(0,n+X());return v==n?v:`<b class="${v>n?'up':'dn'}">${v}</b>`};
 const tmp=(k,n)=>{C.p.st[k]=(C.p.st[k]||0)+n};
 function gain(k,n){if(!C)return;const o=C.p.st[k]||0,v=Math.min(cap(),o+n);C.p.st[k]=v;if(v>o)fx('#hero','+'+(v-o)+' '+SNAME[k],'o o-'+SGOD[k])}
-function ddmg(e,n){if(!e||e.hp<=0)return;n=Math.max(0,Math.floor(n));const ab=Math.min(e.block,n);e.block-=ab;const m=n-ab;e.hp=Math.max(0,e.hp-m);fx('#f'+e.i,m?'-'+m:'Blocked',m?'o':'b');EnemyRigs.cue(e,'hit');fx('#f'+e.i+' .spr','','','hitR');fx('#f'+e.i+' .spr','','','vfx:pillar');fell(e)}
+function ddmg(e,n){if(!e||e.hp<=0)return;n=foeIncoming(e,Math.max(0,Math.floor(n)),false);const ab=Math.min(e.block,n);e.block-=ab;const m=n-ab;e.hp=Math.max(0,e.hp-m);foeHit(e,n,m,false);fx('#f'+e.i,m?'-'+m:'Blocked',m?'o':'b');EnemyRigs.cue(e,'hit');fx('#f'+e.i+' .spr','','','hitR');fx('#f'+e.i+' .spr','','','vfx:pillar');fell(e)}
 function cheal(n,c,e){if(C.healed.includes(c.u))return;C.healed.push(c.u);
  if(ACT('varran')){const t=e&&e.hp>0?e:alive()[0];if(t)ddmg(t,n*2);return}
  const h=Math.min(n,G.maxHp-G.hp),ex=n-h;if(h){heal(h);fx('#hero','+'+h+' HP','p')}if(ex&&ACT('aurel'))blk(ex*2,1)}
@@ -952,6 +953,7 @@ function sac(n){loseHp(n);C.sacHp=(C.sacT==C.turn?C.sacHp:0)+n;C.sacT=C.turn;
  if(priceOn('aurel')){tmp('tstr',-1);tmp('tdex',-1)}
  if(C.p.st.conqw&&C.cwT!=C.turn){C.cwT=C.turn;buff('str',C.p.st.conqw)}}
 function exhaust(c){C.exh.push(c);if(!C.exU.includes(c.u))C.exU.push(c.u);
+ if(c.id==='hex')alive().filter(f=>f.k=='hex').forEach(f=>{fx('#f'+f.i,'Backlash','i');ddmg(f,4)});
  if(ACT('mora')){if(C.exT!=C.turn){C.exT=C.turn;C.exN=0}if(C.exN<2){C.exN++;alive().forEach(e=>ddmg(e,3))}}}
 const actSanc=()=>[].concat(...(G.oaths||[]).map(g=>C.sanc[g]));
 const dormGods=()=>Object.keys(GODS).filter(g=>!ACT(g));
@@ -1021,19 +1023,22 @@ let SIM=false;
 
 const TN={atk:'Attack',skl:'Skill',pow:'Power',curse:'Curse',status:'Status'};
 const EN={
-spore:{n:'Sporeling',hp:[20,24],col:'#7bbf5a',s:'blob',rig:'sporeling',actionPoses:true,w:88,pas:['Burst Spores','When it dies, applies 2 Poison to you.'],ai:t=>[{n:'Spore Cloud',poison:3},{n:'Headbutt',a:6},{n:'Headbutt',a:6}][t%3]},
-tick:{n:'Aether Tick',hp:[11,14],col:'#b05a7a',s:'blob',rig:'aethertick',actionPoses:true,w:112,pas:['Charged Crystal','Charges up, then lunges. Siphon heals it for the damage it deals.'],ai:t=>[{n:'Charge',b:4},{n:'Lunge',a:10},{n:'Siphon',a:4,sip:1}][t%3]},
-scrap:{n:'Scrapclaw',hp:[42,46],col:'#c9a36b',s:'moth',rig:'scrapclaw',actionPoses:true,w:172,pas:['Overclock','Its canister vents to grant Strength and Block.'],ai:t=>t==0?{n:'Overclock',str:2,b:6}:[{n:'Twin Claws',a:4,x:2},{n:'Scrap Grab',a:6,weak:1}][(t-1)%2]},
-rustjaw:{rewardTier:'uncommon',n:'Rustjaw',hp:[38,42],col:'#6b8fbf',s:'beetle',rig:'rustjaw',actionPoses:true,w:150,pas:['Bloodscent','Gains 3 Strength the first time it drops below half HP.'],ai:t=>[{n:'Gnash',a:6,vuln:1},{n:'Maul',a:11},{n:'Hunker',b:9,a:4}][t%3]},
-mask:{rewardTier:'uncommon',n:'Veil Mask',hp:[26,30],col:'#8f86c8',s:'ghost',rig:'veilmask',actionPoses:true,w:150,fly:1,pas:['Hollow Veil','Its Phase grants Block that lasts until its next turn.'],ai:t=>[{n:'Hex Gaze',weak:1,vuln:1},{n:'Wail',a:8},{n:'Phase',b:10,a:3}][t%3]},
-warden:{n:'Stone Warden',hp:[82,86],col:'#a0a6ad',s:'golem',big:1,rig:'stonewarden',actionPoses:true,w:212,keep:1,pas:['Bulwark','Keeps half its Block between turns. Shield Slam adds its Block to the damage.'],ai:t=>[{n:'Fortify',b:16},{n:'Shield Slam',a:6,slam:1},{n:'Tremor',a:5,x:2,weak:1}][t%3]},
-jugg:{n:'Juggernaut',hp:[90,96],col:'#9a7fb0',s:'golem',big:1,rig:'juggernaut',actionPoses:true,paintedIdle:true,w:168,pas:['Overpressure','At half HP its canister vents: +2 Strength and 10 Block (once).'],ai:t=>[{n:'Crushing Fist',a:13},{n:'Hammerfall',a:6,x:2,vuln:1},{n:'Vent',str:2,b:8}][t%3]},
-hex:{n:'Hex Mother',pas:['Witch','Curses you, then strikes.'],hp:[68,72],col:'#d0607a',s:'ghost',big:1,img:'hexmother/idle',ar:940/590,w:178,fly:1,paintedIdle:true,actionPoses:true,ai:t=>[{n:'Hexblade',a:9,vuln:2},{n:'Thousand Cuts',a:6,x:3},{n:'Dark Rite',weak:2,str:3}][t%3]},
-knight:{n:'Fallen Cathedral Knight',hp:[78,82],col:'#cba96f',big:1,rig:'cathedralknight',actionPoses:true,w:176,ai:t=>[{n:'Spear Thrust',a:10},{n:'Twin Lances',a:7,x:2},{n:'Set Guard',b:12}][t%3]},
-king:{n:'The Hollow King',pas:['Hollow Crown','Builds Strength and Block over the fight.'],hp:[180,180],col:'#e8c86a',s:'king',big:1,boss:1,img:'hollowking/idle',ar:840/720,w:184,paintedIdle:true,actionPoses:true,ai:t=>[{n:'Crown of Thorns',b:10,str:2},{n:'Twin Edicts',a:8,x:2},{n:'Hollow Verdict',a:22},{n:'Decree',weak:2,vuln:2,b:8}][t%4]}};
-const EASY=[['spore'],['tick','tick'],['scrap']];
-const HARD=[['rustjaw'],['spore','tick'],['mask'],['scrap','spore'],['mask','tick'],['rustjaw','tick'],['spore','spore']];
+spore:{n:'Sporeling',pas:['Spore Sac, Soft Cap, Mending Spores','Its Sac grows on turns it does not attack and bursts into that much Poison on every hero when it dies. Three or more separate hits in one turn pop the Sac and Expose it. With a partner: heals each partner 3 HP at the end of its turn.'],st0:{sac:1},hp:[20,24],col:'#7bbf5a',s:'blob',rig:'sporeling',actionPoses:true,w:88,ai:t=>[{n:'Spore Cloud',poison:2,sac:1},{n:'Headbutt',a:6},{n:'Mend',mend:5,sac:1}][t%3]},
+tick:{n:'Aether Tick',pas:['Charged, Crystal Link','Charge stores Charged: its next attack deals 4 more per stack. A single hit of 8+ damage while Charged Staggers it (skips its next action) and Exposes it. With a partner: gains 1 Charged whenever a partner takes an attack hit.'],hp:[11,14],col:'#b05a7a',s:'blob',rig:'aethertick',actionPoses:true,w:112,ai:t=>[{n:'Charge',b:4,charge:2},{n:'Lunge',a:6},{n:'Siphon',a:4,sip:1}][t%3]},
+scrap:{n:'Scrapclaw',pas:['Overclock, Shoddy Joints, Scavenger','Its third Overclock Overheats it: it skips its next turn and is Exposed. While Weak, Twin Claws hits once. With a partner: when a partner dies, it takes their Block and gains 2 Strength.'],hp:[42,46],col:'#c9a36b',s:'moth',rig:'scrapclaw',actionPoses:true,w:172,ai:t=>[{n:'Overclock',str:2,b:6,gauge:1},{n:'Twin Claws',a:4,x:2,joint:1},{n:'Scrap Grab',a:6,weak:1}][t%3]},
+rustjaw:{rewardTier:'uncommon',n:'Rustjaw',pas:['Bloodscent, Reckless, Pack Hunter','The first time it drops below half HP it gains 3 Strength, then stops Hunkering and takes 25% more damage. With a partner: its attacks deal 3 more to a hero who is Weak, Vulnerable or Frail.'],hp:[38,42],col:'#6b8fbf',s:'beetle',rig:'rustjaw',actionPoses:true,w:150,ai:(t,e)=>e&&e.rg?[{n:'Gnash',a:6,debt:2},{n:'Maul',a:11}][t%2]:[{n:'Gnash',a:6,debt:2},{n:'Maul',a:11},{n:'Hunker',b:9,a:4}][t%3]},
+mask:{rewardTier:'uncommon',n:'Veil Mask',pas:['Veiled, Cracked Mask, Shroud','While Veiled, the first attack against it each turn deals half damage and pops the Veil, Exposing it. Non-attack damage ignores the Veil. With a partner: Phase Veils the partner with the lowest HP instead.'],hp:[26,30],col:'#8f86c8',s:'ghost',rig:'veilmask',actionPoses:true,w:150,fly:1,ai:t=>[{n:'Hex Gaze',weak:1,frail:1},{n:'Wail',a:8},{n:'Phase',b:6,veil:2}][t%3]},
+warden:{n:'Stone Warden',pas:['Bulwark, Crack','Keeps half its Block between turns. Shield Slam adds its Block to the hit. On the turn after Shield Slam, a single hit of 12+ unblocked damage Cracks it: no Bulwark until its next Fortify, and Exposed.'],hp:[82,86],col:'#a0a6ad',s:'golem',big:1,rig:'stonewarden',actionPoses:true,w:212,keep:1,ai:t=>[{n:'Fortify',b:14,fortify:1},{n:'Shield Slam',a:6,slam:1},{n:'Tremor',a:5,x:2,frail:1}][t%3]},
+jugg:{n:'Juggernaut',pas:['Momentum, Overpressure, Cooling','Each attack turn adds Momentum: +3 damage per stack. A hit fully blocked by any hero resets it. At half HP it vents once for +2 Strength, 10 Block and Charged 1. After Vent it has no Block and is Exposed for your next turn.'],hp:[90,96],col:'#9a7fb0',s:'golem',big:1,rig:'juggernaut',actionPoses:true,paintedIdle:true,w:168,ai:t=>[{n:'Crushing Fist',a:12},{n:'Hammerfall',a:6,x:2,vuln:1},{n:'Vent',str:2,debt:2,vent:1}][t%3]},
+hex:{n:'Hex Mother',pas:['Hexes, Coven, Backlash','Dark Rite shuffles 2 Hex cards into each hero\'s draw pile. Each Hex still in a hand at the end of that hero\'s turn costs 2 HP and gives her 1 Strength. Each Hex you Exhaust, or discard with a card, deals 4 damage to her.'],hp:[68,72],col:'#d0607a',s:'ghost',big:1,img:'hexmother/idle',ar:940/590,w:178,fly:1,paintedIdle:true,actionPoses:true,ai:t=>[{n:'Hexblade',a:8,vuln:1},{n:'Dark Rite',hexes:2,b:8},{n:'Thousand Cuts',a:4,x:3}][t%3]},
+knight:{n:'Fallen Cathedral Knight',pas:['Riposte, Oathbreaker, Broken Stance','Set Guard gives Riposte: the next attack hit is blocked completely and it strikes back for 5. Pop Riposte with a hit of 3 or less and its stance breaks: Exposed. Whenever a hero gains a buff from a card, it gains 1 Block.'],hp:[78,82],col:'#cba96f',big:1,rig:'cathedralknight',actionPoses:true,w:176,ai:t=>[{n:'Spear Thrust',a:10},{n:'Twin Lances',a:7,x:2},{n:'Set Guard',b:10,riposte:1}][t%3]},
+king:{n:'The Hollow King',pas:['Tithe, three phases','Decree takes 1 stack of each buff every hero holds and turns it into Strength. Each phase change costs him a turn: Hollowed and Exposed. Crown: Bulwark, and Decree spends his Block. Court: summons a Sporeling and an Aether Tick, and keeps Bulwark while they live. Verdict: Veiled each turn, with Momentum.'],hp:[180,180],col:'#e8c86a',s:'king',big:1,boss:1,img:'hollowking/idle',ar:840/720,w:184,paintedIdle:true,actionPoses:true,ai:(t,e)=>{const p=(e&&e.phase)||1;return (p==1?[{n:'Crown of Thorns',b:10,str:2},{n:'Twin Edicts',a:7,x:2},{n:'Decree',tithe:1,weak:1,spend:1}]:p==2?[{n:'Hollow Verdict',a:18},{n:'Decree',tithe:1,spend:1},{n:'Twin Edicts',a:7,x:2}]:[{n:'Hollow Verdict',a:18},{n:'Twin Edicts',a:7,x:2},{n:'Decree',tithe:1,vuln:2,spend:1}])[t%3]}}};
+/* Pools pair enemies so one's partner ability covers the other's weak spot (docs/design/enemy-design-v1.md). */
+const EASY=[['spore'],['scrap'],['mask'],['tick','tick']];
+const HARD=[['scrap','spore'],['tick','scrap'],['rustjaw','spore'],['spore','spore']];
+const HARD3=[['mask','tick'],['mask','rustjaw']];
 const ELITE=[['warden'],['hex'],['jugg'],['knight']];
+const ESCORT=[['warden','spore'],['jugg','tick'],['hex','mask'],['knight','rustjaw']];
 const RELICS={bf_tongs:{n:'Foundry Tongs',d:'The first time you gain Temper each turn, gain 3 Block.',h:'bellfounder',st:1},bf_crucible:{n:'Deep Crucible',d:'Your Temper cap increases from 6 to 8.',h:'bellfounder',r:'u'},bf_mallet:{n:'Harmonic Mallet',d:'Your attacks consume Resonance for 3 bonus damage per stack instead of 2.',h:'bellfounder',r:'r'},heart:{n:'Ember Heart',d:'Heal 6 HP after each combat.'},fang:{n:'Iron Fang',d:'Start each combat with 1 Strength.'},lantern:{n:'Lantern',d:'Gain 1 extra Energy on your first turn.'},anchor:{n:'Anchor',d:'Start each combat with 10 Block.'},satchel:{n:'Satchel',d:'Draw 2 extra cards on your first turn.'},bell:{n:'Bronze Bell',d:'Enemies start combat with 1 Vulnerable.'},moss:{n:'Mending Moss',d:'Raise Max HP by 8.'},unbroken:{n:'Unbroken Vow',d:'Gain 5 Block at the start of combat.',h:'oath',st:1},
 circlet:{n:"Saint's Circlet",d:'Begin combat with 1 Anointed.',h:'oath',r:'c'},
 bloodstone:{n:'Bloodstone',d:'The first Bloodlust consumed each turn deals 2 more damage.',h:'oath',r:'c'},
@@ -1054,7 +1059,7 @@ faithless:{n:'Crown of the Faithless',d:'While Unsworn, Divine Draw reaches any 
 covenant:{n:'Eternal Covenant',d:'While following exactly one god, your first Divine Draw effect each combat draws 1 more card.',h:'oath',r:'r'},
 twin:{n:'Twin Covenant',d:'Keep two oaths and draw from both Sanctums. You bear both Divine Laws and both Prices.',h:'oath',r:'l'},
 halo:{n:'Broken Halo',d:'Remove one Divine Price (Aurel, Orun or Mora) for the rest of the run.',h:'oath',r:'l'}};
-const STN={temper:['Temper','u','Adds power to Equipment cards for this battle. Cap 6, or 8 with Deep Crucible.'],armorDebt:['Armor Debt','d','Each incoming attack hit deals this much extra damage. Gaining Block repays this debt before adding Block.'],resonance:['Resonance','u','The next Attack from any player consumes all stacks for 2 extra damage each, before Weak and Vulnerable. Cap 6.'],quenched:['Quenched','d','Bellfounder card upgrades and Temper bonuses are suppressed for this many remaining player turns. Stored upgrades return afterward.'],governor:['Governor','u','Your first Attack discard grants temporary Strength after the shot'],shutter:['Shutter','b','Play exactly one Attack this turn to gain Block at turn end'],str:['Str','u','Strength: adds damage to attacks'],tstr:['Str this turn','u','Strength that fades at the end of your turn'],dex:['Dex','b','Dexterity: adds Block to cards'],tdex:['Dex this turn','b','Dexterity that fades at the end of your turn'],anoint:['Anointed','u','Anointed (Aurel): prevents the next debuff applied to you'],blust:['Bloodlust','u','Bloodlust (Varran): your next Attack deals 3 more damage'],resolve:['Resolve','b','Resolve (Orun): cuts the next unblocked attack damage by up to 3'],soul:['Soulbound','p','Soulbound (Mora): when you Offer a card, deal 4 damage to ALL enemies'],crownl:['Crown','b','Crown of Light: the first debuff Anointed prevents each turn gives Block'],conqw:['Will','u',"Conqueror's Will: the first HP sacrifice each turn gives Strength"],fort:['Fortress','b','Living Fortress: the first time Resolve prevents damage each turn, gain Block'],queen:['Embrace','p',"Queen's Embrace: the first Offer each turn gives 1 Soulbound"],vuln:['Vuln','d','Vulnerable: takes 50% more attack damage'],weak:['Weak','d','Weak: deals 25% less attack damage'],poison:['Poison','p','Poison: loses that much HP each turn, then it drops by 1'],metal:['Metal','b','Metallicize: gain Block at end of turn'],brass:['Brass','b','Brass Catcher: draw on your first cartridge discard each turn'],breech:['Breech','u','Split Breech: fire an extra shot on your first cartridge discard each turn']};
+const STN={temper:['Temper','u','Adds power to Equipment cards for this battle. Cap 6, or 8 with Deep Crucible.'],armorDebt:['Armor Debt','d','Each incoming attack hit deals this much extra damage. Gaining Block repays this debt before adding Block.'],resonance:['Resonance','u','The next Attack from any player consumes all stacks for 2 extra damage each, before Weak and Vulnerable. Cap 6.'],quenched:['Quenched','d','Bellfounder card upgrades and Temper bonuses are suppressed for this many remaining player turns. Stored upgrades return afterward.'],governor:['Governor','u','Your first Attack discard grants temporary Strength after the shot'],shutter:['Shutter','b','Play exactly one Attack this turn to gain Block at turn end'],str:['Str','u','Strength: adds damage to attacks'],tstr:['Str this turn','u','Strength that fades at the end of your turn'],dex:['Dex','b','Dexterity: adds Block to cards'],tdex:['Dex this turn','b','Dexterity that fades at the end of your turn'],anoint:['Anointed','u','Anointed (Aurel): prevents the next debuff applied to you'],blust:['Bloodlust','u','Bloodlust (Varran): your next Attack deals 3 more damage'],resolve:['Resolve','b','Resolve (Orun): cuts the next unblocked attack damage by up to 3'],soul:['Soulbound','p','Soulbound (Mora): when you Offer a card, deal 4 damage to ALL enemies'],crownl:['Crown','b','Crown of Light: the first debuff Anointed prevents each turn gives Block'],conqw:['Will','u',"Conqueror's Will: the first HP sacrifice each turn gives Strength"],fort:['Fortress','b','Living Fortress: the first time Resolve prevents damage each turn, gain Block'],queen:['Embrace','p',"Queen's Embrace: the first Offer each turn gives 1 Soulbound"],vuln:['Vuln','d','Vulnerable: takes 50% more attack damage'],frail:['Frail','d','Frail: Block from cards is 25% lower'],exposed:['Exposed','d','Exposed: takes 50% more damage until the enemies next act. Hitting a weak spot Exposes an enemy'],charged:['Charged','u','Charged: its next attack deals 4 more per stack. A single hit of 8+ damage Staggers it: it skips its next action and is Exposed'],veiled:['Veiled','b','Veiled: the first attack against it each turn deals half damage and pops the Veil, Exposing it. Non-attack damage ignores the Veil'],riposte:['Riposte','b','Riposte: the next attack hit is blocked completely and it strikes back for 5. Pop it with a hit of 3 or less to break its stance and Expose it'],sac:['Spore Sac','p','Spore Sac: bursts into this much Poison on every hero when it dies. Three separate hits in one turn pop it'],gauge:['Overclock','u','Overclock gauge: at 3 it Overheats, skips its next turn and is Exposed'],momentum:['Momentum','u','Momentum: +3 damage per stack on its attacks. A hit fully blocked by any hero resets it'],weak:['Weak','d','Weak: deals 25% less attack damage'],poison:['Poison','p','Poison: loses that much HP each turn, then it drops by 1'],metal:['Metal','b','Metallicize: gain Block at end of turn'],brass:['Brass','b','Brass Catcher: draw on your first cartridge discard each turn'],breech:['Breech','u','Split Breech: fire an extra shot on your first cartridge discard each turn']};
 
 /* ---------- helpers ---------- */
 const mk=(id,up=0)=>({id,up,u:uid++});
@@ -1093,13 +1098,49 @@ function flush(){const q=Q;Q=[];q.forEach(([sel,txt,cls,an])=>{const el=$(sel);i
 
 /* ---------- combat ---------- */
 const alive=()=>C.foes.filter(e=>e.hp>0);
-const rage=e=>{if(e.k=='rustjaw'&&!e.rg&&e.hp>0&&e.hp*2<e.max){e.rg=1;e.st.str=(e.st.str||0)+3;fx('#f'+e.i,'Bloodscent +3 Str','')}
- if(e.k=='jugg'&&!e.rg&&e.hp>0&&e.hp*2<e.max){e.rg=1;e.st.str=(e.st.str||0)+2;e.block+=10;fx('#f'+e.i,'Overpressure!','i');fx('#f'+e.i+' .spr','','','oc')}};
-const fell=e=>{rage(e);if(e.hp<=0&&!e.dieAt){e.dieAt=performance.now();EnemyRigs.cue(e,'death');if(e.k=='spore')forLivingHeroes(()=>meDebuff(null,'poison',2));fx('#f'+e.i+' .spr','','','burst');fx('#f'+e.i+' .spr','','','vfx:shards')}};
-function atk(e,b,m=1){if(!e||e.hp<=0)return;let d=b+S()*m+(C.bl||0);if(C.resolvingType==='atk'&&e.st.resonance){d+=e.st.resonance*(has('bf_mallet')?3:2);delete e.st.resonance;}if(C.resolvingType==='atk'){if(C.attackHits&&!C.attackHits.includes(e.i))C.attackHits.push(e.i);d+=e.neutralMark||0;delete e.neutralMark;}if(C.p.st.weak)d*=.75;if(e.st.vuln)d*=1.5;if(priceOn('orun'))d*=.8;d=Math.max(0,Math.floor(d));const ab=Math.min(e.block,d);e.block-=ab;const n=d-ab;e.hp=Math.max(0,e.hp-n);if(n>0&&C.resolvingType==='atk'){e.neutralAttackTurn=C.turn;e.neutralAttackSeat=activeSeat()}fx('#f'+e.i,n?'-'+n:'Blocked',n?'':'b');EnemyRigs.cue(e,'hit');fx('#f'+e.i+' .spr','','','hitR');fx('#f'+e.i+' .spr','','','vfx:slash');if(n>=15)fx('.stage','','','quake');fell(e)}
-const blk=(n,raw)=>{if(!raw)n=Math.max(0,n+X());const repay=Math.min(n,C.p.st.armorDebt||0);if(repay){C.p.st.armorDebt-=repay;n-=repay;fx('#hero','Repaid '+repay,'b');}C.p.block+=n;fx('#hero','+'+n+' Block','b');fx('#hero .spr','','','vfx:ripple')};
+const rage=e=>{if(e.k=='rustjaw'&&!e.rg&&e.hp>0&&e.hp*2<e.max){e.rg=1;e.st.str=(e.st.str||0)+3;fx('#f'+e.i,'Bloodscent: Reckless','i')}
+ if(e.k=='jugg'&&!e.rg&&e.hp>0&&e.hp*2<e.max){e.rg=1;e.st.str=(e.st.str||0)+2;e.block+=10;e.st.charged=(e.st.charged||0)+1;fx('#f'+e.i,'Overpressure!','i');fx('#f'+e.i+' .spr','','','oc')}
+ if(e.k=='king'&&e.hp>0){const p=e.phase||1;if(p==1&&e.hp<=e.max*2/3)kingPhase(e,2);else if(p==2&&e.hp<=e.max/3)kingPhase(e,3)}};
+/* ---------- enemy weak spots and partner abilities (docs/design/enemy-design-v1.md) ---------- */
+const partnersOf=e=>C.foes.filter(x=>x!==e&&x.hp>0);
+const expose=(e,txt)=>{e.st.exposed=1;if(txt)fx('#f'+e.i,txt,'i');fx('#f'+e.i+' .spr','','','oc')};
+const keepsBlock=e=>{const d=EN[e.k];if(d.keep)return !e.cracked;if(e.k=='king'){const p=e.phase||1;return p==1||(p==2&&C.foes.some(x=>x.summon&&x.hp>0))}return false};
+const staggerFoe=(e,txt)=>{if(e.int&&e.int.skip)return;e.int={n:txt,skip:1};e.t++};
+// Damage on its way into an enemy: Riposte, Veil, Exposed and Reckless. Returns null when Riposte eats the hit.
+function foeIncoming(e,d,isAtk){
+ if(isAtk&&e.st.riposte){delete e.st.riposte;EnemyRigs.cue(e,'defend');
+  if(d<=3){expose(e,'Broken Stance')}
+  else{fx('#f'+e.i,'Riposte!','b');if(!SIM){const before=G.hp;hitMe(e,5);if(G.hp<=0){G.hp=1;neutralHpChanged(before)}}}
+  return null}
+ if(isAtk&&e.st.veiled&&!e.veilUsed){e.veilUsed=1;d=Math.floor(d/2);expose(e,'Veil popped');return d}
+ if(e.st.exposed)d=Math.floor(d*1.5);
+ if(e.k=='rustjaw'&&e.rg)d=Math.floor(d*1.25);
+ return d}
+// After an enemy takes a hit: Soft Cap, Charged, Crack and Crystal Link.
+function foeHit(e,raw,unblocked,isAtk){
+ e.hitsRound=(e.hitsRound||0)+1;
+ if(e.hp<=0)return;
+ if(e.k=='spore'&&e.hitsRound>=3&&e.st.sac){delete e.st.sac;expose(e,'Sac popped')}
+ if(e.st.charged&&raw>=8){delete e.st.charged;e.st.exposed=1;staggerFoe(e,'Staggered');fx('#f'+e.i,'Staggered!','i');EnemyRigs.cue(e,'hit')}
+ if(e.k=='warden'&&e.crackOpen&&unblocked>=12&&!e.cracked){e.cracked=1;expose(e,'Cracked!')}
+ if(isAtk)partnersOf(e).forEach(t=>{if(t.k=='tick'&&!(t.int&&t.int.skip)&&(t.st.charged||0)<3){t.st.charged=(t.st.charged||0)+1;fx('#f'+t.i,'+1 Charged','')}})}
+function summonCourt(king){const count=partySize();for(const k of ['spore','tick']){const d=EN[k],hp=d.hp[1]*count,e={k,i:C.foes.length,hp,max:hp,block:0,st:{...(d.st0||{})},t:0,summon:1,fresh:combatEnemyPhase};e.int=d.ai(0,e);C.foes.push(e);fx('.foes','Summoned: '+d.n,'i')}}
+function kingPhase(e,p){e.phase=p;e.t=0;delete e.st.momentum;e.int={n:'Hollowed',skip:1};e.st.exposed=1;e.exposeNext=1;
+ fx('#f'+e.i,p==2?'The Court rises':'The Verdict','i');fx('.stage','','','quake');
+ if(p==2)summonCourt(e);if(p==3)e.st.veiled=1}
+// Tithe: takes one stack of each buff from the current hero and feeds the King's Strength.
+function tithe(e){if(C.p.st.anoint>0){C.p.st.anoint--;fx('#hero','Anointed: Tithe prevented','o');return}
+ let taken=0;for(const k of ['str','dex','temper','blust','resolve'])if(C.p.st[k]>0){C.p.st[k]--;taken++}
+ if(taken){const gain=Math.max(1,Math.floor(taken/2));e.st.str=(e.st.str||0)+gain;fx('#hero','Tithe: -'+taken+' buffs','d');fx('#f'+e.i,'+'+gain+' Str','')}}
+function addHexes(n){if(C.p.st.anoint>0){C.p.st.anoint--;fx('#hero','Anointed: Hex prevented','o');return}
+ for(let i=0;i<n;i++)C.draw.splice(R(C.draw.length+1),0,mk('hex'));fx('#hero','+'+n+' Hex','d')}
+const fell=e=>{rage(e);if(e.hp<=0&&!e.dieAt){e.dieAt=performance.now();EnemyRigs.cue(e,'death');if(e.k=='spore'&&e.st.sac){const burst=e.st.sac;forLivingHeroes(()=>meDebuff(null,'poison',burst))}
+  partnersOf(e).forEach(x=>{if(x.k=='scrap'){x.block+=e.block;x.st.str=(x.st.str||0)+2;fx('#f'+x.i,'Scavenged +2 Str','')}});fx('#f'+e.i+' .spr','','','burst');fx('#f'+e.i+' .spr','','','vfx:shards')}};
+function atk(e,b,m=1){if(!e||e.hp<=0)return;let d=b+S()*m+(C.bl||0);if(C.resolvingType==='atk'&&e.st.resonance){d+=e.st.resonance*(has('bf_mallet')?3:2);delete e.st.resonance;}if(C.resolvingType==='atk'){if(C.attackHits&&!C.attackHits.includes(e.i))C.attackHits.push(e.i);d+=e.neutralMark||0;delete e.neutralMark;}if(C.p.st.weak)d*=.75;if(e.st.vuln)d*=1.5;if(priceOn('orun'))d*=.8;d=Math.max(0,Math.floor(d));const isAtk=C.resolvingType==='atk';d=foeIncoming(e,d,isAtk);if(d===null){fell(e);return}const ab=Math.min(e.block,d);e.block-=ab;const n=d-ab;e.hp=Math.max(0,e.hp-n);foeHit(e,d,n,isAtk);if(n>0&&C.resolvingType==='atk'){e.neutralAttackTurn=C.turn;e.neutralAttackSeat=activeSeat()}fx('#f'+e.i,n?'-'+n:'Blocked',n?'':'b');EnemyRigs.cue(e,'hit');fx('#f'+e.i+' .spr','','','hitR');fx('#f'+e.i+' .spr','','','vfx:slash');if(n>=15)fx('.stage','','','quake');fell(e)}
+const blk=(n,raw)=>{if(!raw){n=Math.max(0,n+X());if(C.p.st.frail)n=Math.floor(n*.75)}const repay=Math.min(n,C.p.st.armorDebt||0);if(repay){C.p.st.armorDebt-=repay;n-=repay;fx('#hero','Repaid '+repay,'b');}C.p.block+=n;fx('#hero','+'+n+' Block','b');fx('#hero .spr','','','vfx:ripple')};
 const debuff=(e,k,n)=>{if(e&&e.hp>0){e.st[k]=(e.st[k]||0)+n;if(k=='poison')fx('#f'+e.i+' .spr','','','vfx:poison')}};
-const buff=(k,n)=>{C.p.st[k]=(C.p.st[k]||0)+n;if(C&&!C.busy&&['str','dex','metal','brass','breech','crownl','conqw','fort','queen'].includes(k)){fx('#hero .spr','','','vfx:rune');fx('#hero .spr','','','vfx:pillar')}};
+const NOT_BUFFS=['weak','vuln','frail','poison','armorDebt','quenched'];
+const buff=(k,n)=>{C.p.st[k]=(C.p.st[k]||0)+n;if(C.lock&&n>0&&!NOT_BUFFS.includes(k))C.foes.forEach(f=>{if(f.k=='knight'&&f.hp>0){f.block++;fx('#f'+f.i,'Oathbreaker +1','b')}});if(C&&!C.busy&&['str','dex','metal','brass','breech','crownl','conqw','fort','queen'].includes(k)){fx('#hero .spr','','','vfx:rune');fx('#hero .spr','','','vfx:pillar')}};
 const loseHp=n=>{const before=G.hp;G.hp=Math.max(1,G.hp-n);neutralHpChanged(before);fx('#hero','-'+n,'');fx('#hero .spr','','','hitL')};
 function cardDrawCount(c){const rule=KD(c).drawCount;return typeof rule==='function'?rule(bfUp(c)):rule||0}
 function planDraw(n,handSize){
@@ -1140,7 +1181,7 @@ function drawForecast(c){
  }
  return parts.join(' · ');
 }
-const dec=s=>['weak','vuln'].forEach(k=>{if(s[k])s[k]--});
+const dec=s=>['weak','vuln','frail'].forEach(k=>{if(s[k])s[k]--});
 let combatParty=[], combatEnemyPhase=false;
 function focusCombatSeat(seat){
  selectSeat(seat);
@@ -1168,7 +1209,7 @@ function startCombat(keys,kind){
   const d=EN[k],base=d.hp[0]+R(d.hp[1]-d.hp[0]+1);
   const floorMultiplier=d.boss?1:1+(G.floor-1)*.03;
   const hp=Math.round(base*floorMultiplier)*count;
-  return {k,i,hp,max:hp,block:0,st:{},t:0,int:d.ai(0)};
+  const e={k,i,hp,max:hp,block:0,st:{...(d.st0||{})},t:0};e.int=d.ai(0,e);return e;
  });
  combatParty=[];combatEnemyPhase=false;
  for(let seat=0;seat<count;seat++){
@@ -1226,7 +1267,7 @@ async function play(i,e,src){if(!C||C.busy||C.lock)return;const c=C.hand[i];if(!
  runCard(c,e);if(k.t!='pow'){if(k.x)exhaust(c);else{const g=retS(c);if(g)C.sanc[g].push(c);else if(!(await sanctify(c)))C.disc.push(c)}}C.lock=false;render();checkWin()}
 function tapFoe(j){if(!C||C.busy||C.lock||C.sel<0)return;const e=C.foes[j];if(e&&e.hp>0)play(C.sel,e)}
 function checkWin(){if(C&&!C.won&&!alive().length){C.won=true;C.busy=true;render();setTimeout(winCombat,1100)}}
-function hitMe(e,a){let d=a+(e.st.str||0);if(e.st.weak)d*=.75;if(C.p.st.vuln)d*=1.5;d=Math.max(0,Math.floor(d))+(C.p.st.armorDebt||0);const ab=Math.min(C.p.block,d);C.p.block-=ab;C.absorbedByFoe??={};C.absorbedByFoe[e.i]=(C.absorbedByFoe[e.i]||0)+ab;let n=d-ab;
+function hitMe(e,a){if(e.k=='rustjaw'&&partnersOf(e).length&&(C.p.st.weak||C.p.st.vuln||C.p.st.frail))a+=3;let d=a+(e.st.str||0);if(e.st.weak)d*=.75;if(C.p.st.vuln)d*=1.5;d=Math.max(0,Math.floor(d))+(C.p.st.armorDebt||0);const ab=Math.min(C.p.block,d);C.p.block-=ab;C.absorbedByFoe??={};C.absorbedByFoe[e.i]=(C.absorbedByFoe[e.i]||0)+ab;let n=d-ab;if(!n&&d>0&&(e.k=='jugg'||(e.k=='king'&&e.phase==3))){if(e.st.momentum){delete e.st.momentum;fx('#f'+e.i,'Momentum broken','b')}e.momBroke=1}
  if(n>0&&C.p.st.resolve>0){const r=Math.min(n,3+(has('granite')?1:0));n-=r;C.p.st.resolve--;fx('#hero','Resolve -'+r,'o o-orun');if(C.p.st.fort&&C.lfT!=C.turn){C.lfT=C.turn;blk(C.p.st.fort,1)}}
  if(n)C.hurt=true;
  if(ab&&ACT('orun')&&e.hp>0){
@@ -1236,7 +1277,8 @@ function hitMe(e,a){let d=a+(e.st.str||0);if(e.st.weak)d*=.75;if(C.p.st.vuln)d*=
  }
  const before=G.hp;G.hp=Math.max(0,G.hp-n);neutralHpChanged(before);fx('#hero',n?'-'+n:'Blocked',n?'':'b');fx('#hero .spr','','','hitL');fx('#hero .spr','','',n?'vfx:slashL':'vfx:ring');if(n){rigPose('hurt',430);RIG.flash=.85;RIG.whip=Math.max(RIG.whip,.7)}if(G.hero==='bellfounder'&&!n)rigPose('block',720);if(G.hero==='bellfounder'&&G.hp<=0)rigPose('death',1050);fx('#f'+e.i+' .spr','','','retL');if(n>=15)fx('.stage','','','quake');return n}
 async function endTurn(){if(!C||C.busy||C.lock)return;C.busy=true;C.sel=-1;
- C.absorbedByFoe={};neutralEndTurn();if(C.p.st.quenched)C.p.st.quenched--;
+ C.absorbedByFoe={};neutralEndTurn();
+ const hx=C.hand.filter(c=>c.id==='hex').length;if(hx){loseHp(2*hx);alive().filter(f=>f.k=='hex').forEach(f=>{f.st.str=(f.st.str||0)+hx;fx('#f'+f.i,'Coven +'+hx+' Str','')})}if(C.p.st.quenched)C.p.st.quenched--;
  if(C.p.st.metal)blk(C.p.st.metal,1);
  neutralDiscardHand();delete C.p.st.tstr;delete C.p.st.tdex;dec(C.p.st);render();await sleep(400);
  return nextPlayerOrEnemies();
@@ -1248,16 +1290,30 @@ function nextPlayerOrEnemies(){
  return enemyTurn();
 }
 async function enemyTurn(){
+ // A new enemy phase: Exposed and Veiled tick down, per-round hit counters reset, delayed windows open.
+ for(const e of C.foes){if(e.hp<=0)continue;e.hitsRound=0;e.veilUsed=0;
+  if(e.st.exposed)e.st.exposed--;if(e.st.veiled)e.st.veiled--;if(e.exposeNext){e.exposeNext=0;e.st.exposed=1}}
  for(const e of C.foes){if(e.hp<=0)continue;
+  if(e.fresh){delete e.fresh;continue}
   if(e.st.poison){e.hp=Math.max(0,e.hp-e.st.poison);fx('#f'+e.i,'-'+e.st.poison,'p');EnemyRigs.cue(e,'hit');fx('#f'+e.i+' .spr','','','hitR');fx('#f'+e.i+' .spr','','','vfx:poison');e.st.poison--;fell(e);render();await sleep(380);if(e.hp<=0)continue}
-  const d=EN[e.k];e.block=d.keep?Math.floor(e.block/2):0;e.reflected={};const n=e.int;if(n.n)fx('#f'+e.i,n.n,'i');if(n.str||n.poison||n.b>=12||n.n=='Charge'||n.n=='Phase')fx('#f'+e.i+' .spr','','','oc');
-  if(n.n=='Charge'||n.str||n.poison)EnemyRigs.cue(e,'charge');else if(n.b)EnemyRigs.cue(e,'defend');
+  const d=EN[e.k];e.block=keepsBlock(e)?Math.floor(e.block/2):0;e.reflected={};e.crackOpen=0;const n=e.int;
+  if(n.skip){fx('#f'+e.i,n.n,'i');EnemyRigs.cue(e,'hit');e.int=d.ai(e.t,e);render();await sleep(450);continue}
+  if(n.n)fx('#f'+e.i,n.n,'i');
+  if(n.str||n.poison||n.b>=12||n.charge||n.veil||n.gauge||n.hexes||n.tithe||n.riposte||n.mend)fx('#f'+e.i+' .spr','','','oc');
+  if(n.charge||n.str||n.poison||n.hexes||n.tithe||n.mend)EnemyRigs.cue(e,'charge');else if(n.b)EnemyRigs.cue(e,'defend');
+  if(n.fortify)e.cracked=0;
   if(n.str){e.st.str=(e.st.str||0)+n.str;fx('#f'+e.i,'+'+n.str+' Str','')}
   if(n.b){e.block+=n.b;fx('#f'+e.i,'+'+n.b+' Block','b')}
+  if(n.charge){e.st.charged=Math.min(3,(e.st.charged||0)+n.charge);fx('#f'+e.i,'+'+n.charge+' Charged','')}
+  if(n.sac)e.st.sac=Math.min(4,(e.st.sac||0)+n.sac);
+  if(n.riposte)e.st.riposte=1;
+  if(n.veil){const pals=partnersOf(e),t=pals.length?pals.reduce((x,y)=>x.hp/x.max<=y.hp/y.max?x:y):e;t.st.veiled=Math.max(t.st.veiled||0,n.veil);fx('#f'+t.i,t===e?'Veiled':'Shrouded','b');fx('#f'+t.i+' .spr','','','oc')}
   const recipient=n.a&&n.target!=null&&!n.all?routeNeutralAttack(e):null;
-  if(n.a)for(let h=0;h<(n.x||1);h++){
+  const hits=n.joint&&e.st.weak?1:(n.x||1);if(n.joint&&e.st.weak)fx('#f'+e.i,'Shoddy Joints','b');
+  const bonus=4*(e.st.charged||0)+3*(e.st.momentum||0);
+  if(n.a){for(let h=0;h<hits;h++){
    EnemyRigs.cue(e,'attack');if(!RM){fx('#f'+e.i+' .spr','','','outL');render();await sleep(110)}
-   const attack=n.a+(n.slam?e.block:0);
+   const attack=n.a+(n.slam?e.block:0)+bonus;
    let dealt=0;
    forAttackRecipients(e,recipient,()=>{dealt+=hitMe(e,attack)});
    if(n.sip&&dealt&&e.hp>0){e.hp=Math.min(e.max,e.hp+dealt);fx('#f'+e.i,'+'+dealt,'h')}
@@ -1265,14 +1321,27 @@ async function enemyTurn(){
    if(!livingSeats().length)return die();
    if(e.hp<=0)break;
   }
+   delete e.st.charged;
+   if(e.k=='jugg'||(e.k=='king'&&e.phase==3)){if(e.momBroke)delete e.momBroke;else e.st.momentum=Math.min(5,(e.st.momentum||0)+1)}
+  }
   if(e.hp<=0)continue;
+  if(n.slam)e.crackOpen=1;
   forLivingHeroes(()=>{
    if(n.quench)bfSuppress(n.quench);
    if(n.weak)meDebuff(e,'weak',n.weak);
    if(n.vuln)meDebuff(e,'vuln',n.vuln);
    if(n.poison)meDebuff(e,'poison',n.poison);
+   if(n.frail)meDebuff(e,'frail',n.frail);
+   if(n.debt)meDebuff(e,'armorDebt',n.debt);
+   if(n.hexes)addHexes(n.hexes);
+   if(n.tithe)tithe(e);
   });
-  dec(e.st);e.t++;e.int=EN[e.k].ai(e.t);render();await sleep(300);
+  if(n.spend&&e.block){e.block=0;fx('#f'+e.i,'Spent Crown','b')}
+  if(n.vent){e.block=0;expose(e,'Cooling')}
+  if(e.k=='spore'){const heal=3+(n.mend||0);partnersOf(e).forEach(p=>{const h=Math.min(heal,p.max-p.hp);if(h>0){p.hp+=h;fx('#f'+p.i,'+'+h,'h')}})}
+  if(e.k=='king'&&e.phase==3)e.st.veiled=Math.max(e.st.veiled||0,1);
+  let overheat=false;if(n.gauge){e.st.gauge=(e.st.gauge||0)+n.gauge;if(e.st.gauge>=3){delete e.st.gauge;overheat=true;expose(e,'Overheated!')}}
+  dec(e.st);e.t++;e.int=overheat?{n:'Overheated',skip:1}:d.ai(e.t,e);render();await sleep(300);
  }
  if(!alive().length)return checkWin();
  combatEnemyPhase=false;
@@ -1427,8 +1496,8 @@ function mkShop(){const ids=[];[1,1,2,2,3].forEach(t=>{let id,g=0;do{id=pick(POO
  return{cards:ids.map(id=>({id,p:merchantPrice({1:50,2:75,3:145}[K[id].r]+R(11)-5),sold:0})),relics,removed:0}
 }
 function enter(f,l){if(screen!=='map'||(G.threshold&&!G.threshold.applied))return;if(!avail().some(([a,b])=>a==f&&b==l))return;G.travel={status:"active",f,l};G.pos={f,l};G.path.push([f,l]);G.floor=f+1;const t=G.map[f][l].t;
- if(t=='fight')startCombat(pick(f<4?EASY:HARD),'fight');
- else if(t=='elite')startCombat(pick(ELITE),'elite');
+ if(t=='fight')startCombat(pick(f<3?EASY:f<5?HARD:HARD.concat(HARD3)),'fight');
+ else if(t=='elite')startCombat(pick(f<7?ELITE:ESCORT),'elite');
  else if(t=='boss')startCombat(['king'],'boss');
  else{
   const seats=livingSeats().filter(i=>t!=='shrine'||partyMember(i).hero==='oath');
@@ -1604,8 +1673,9 @@ const cardArt=(c,hero)=>{
  return ART[KD(c).t];
 };
 function cardV(c,attrs='',cls=''){const k=KD(c),description=k.d(bfUp(c),c),co=cost(c),g=godOf(c),dorm=g&&G&&G.hero=='oath'&&!ACT(g)&&!c.seal&&!c.tmpS;return `<button class="card t-${k.t} r${k.r}${description.length>90?' wordy verbose':description.length>32?' wordy':''}${c.up?' up':''}${g?' g-'+g:''}${c.tier?' tr'+c.tier:''}${dorm?' dorm':''}${K[c.id].m&&!c.tier?' mal':''} ${cls}" ${attrs}>${co>=0?`<span class="cost">${co}</span>`:''}${c.tier?`<span class="tier" title="${TIERN[c.tier]}">T${c.tier}</span>`:''}<span class="nm">${name(c)}</span><span class="art">${cardArt(c,G?.hero)}</span><span class="ds"><span>${keywordText(description)}</span></span><span class="ty">${TN[k.t]}${k.colorless?' · '+keywordText('Colorless'):''}${g?' · '+GODS[g].n:K[c.id].m?' · '+keywordText('Malleable'):''}${dorm?' · '+keywordText('Dormant'):''}</span></button>`}
-function intV(e){const n=e.int,o=[],d0=EN[e.k];if(n.a){const bl=n.slam&&d0.keep?Math.floor(e.block/2):0;let d=n.a+bl+(e.st.str||0);if(e.st.weak)d*=.75;if(C.p.st.vuln)d*=1.5;o.push(`<span class="it a" title="${G.party?'Attacks all living climbers. Damage shown for the active climber.':'Attack'}">${G.party?'All · ':''}${hudIcon("intent-attack",14)}${Math.floor(d)}${n.x>1?'×'+n.x:''}</span>`)}
- if(n.b)o.push(`<span class="it b" title="Block">${hudIcon("intent-block",14)}${n.b}</span>`);if(n.str)o.push(`<span class="it u" title="Buff">${hudIcon("intent-buff",14)}</span>`);if(n.weak||n.vuln||n.poison)o.push(`<span class="it d" title="Debuff">${hudIcon("intent-debuff",14)}${n.poison||''}</span>`);return (n.n?`<span class="iname">${n.n}</span>`:'')+`<span class="irow">${o.join('')}</span>`}
+function intV(e){const n=e.int,o=[];if(n.skip)return `<span class="iname">${n.n}</span><span class="irow"><span class="it" title="Skips its next action">${hudIcon("intent-debuff",14)}</span></span>`;
+ if(n.a){const bl=n.slam&&keepsBlock(e)?Math.floor(e.block/2):0;let d=n.a+bl+(e.st.str||0)+4*(e.st.charged||0)+3*(e.st.momentum||0);if(e.st.weak)d*=.75;if(C.p.st.vuln)d*=1.5;const x=n.joint&&e.st.weak?1:(n.x||1);o.push(`<span class="it a" title="${G.party?'Attacks all living climbers. Damage shown for the active climber.':'Attack'}">${G.party?'All · ':''}${hudIcon("intent-attack",14)}${Math.floor(d)}${x>1?'×'+x:''}</span>`)}
+ if(n.b)o.push(`<span class="it b" title="Block">${hudIcon("intent-block",14)}${n.b}</span>`);if(n.str||n.charge||n.veil||n.riposte||n.mend||n.gauge)o.push(`<span class="it u" title="Buff">${hudIcon("intent-buff",14)}</span>`);if(n.weak||n.vuln||n.poison||n.frail||n.debt||n.hexes||n.tithe)o.push(`<span class="it d" title="Debuff">${hudIcon("intent-debuff",14)}${n.poison||''}</span>`);return (n.n?`<span class="iname">${n.n}</span>`:'')+`<span class="irow">${o.join('')}</span>`}
 const relicArtwork={
  heart:'ember-heart',fang:'iron-fang',lantern:'lantern',anchor:'anchor',
  satchel:'satchel',bell:'bronze-bell',moss:'mending-moss',unbroken:'pilgrim-star',
@@ -2289,8 +2359,8 @@ if (new URLSearchParams(location.search).get('gallery') === '1') {
 if (combatLab && screen !== "gallery") {
   import('./tools/combat-lab.mjs').then(({mountLab}) => {
     const encounters = [
-      ...[...EASY, ...HARD].map(keys => ({keys, kind:'fight'})),
-      ...ELITE.map(keys => ({keys, kind:'elite'})),
+      ...[...EASY, ...HARD, ...HARD3].map(keys => ({keys, kind:'fight'})),
+      ...[...ELITE, ...ESCORT].map(keys => ({keys, kind:'elite'})),
       {keys:['king'], kind:'boss'}
     ];
     mountLab({
