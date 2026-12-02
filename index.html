@@ -530,6 +530,10 @@ const pick=a=>a[R(a.length)];
 const shuf=a=>{if(SIM)return a;for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const combatLab = new URLSearchParams(location.search).get('dev') === 'combat';
+// Sanctum draw rule. 'return' is the live game: a divine card is back in its Sanctum after use and can be drawn again next turn.
+// 'cycle' is the balance audit v0.6 B01 proposal, available only in Combat Lab (?sanctum=cycle): a drawn divine card is spent
+// until the turn after an actual reshuffle of a nonempty discard pile.
+const SANCTUM_RULE = combatLab && new URLSearchParams(location.search).get('sanctum') === 'cycle' ? 'cycle' : 'return';
 const SAVE='hollow-ascent-v1';
 const encounterScreens=['combat','shop','rest','event','shrine','reward'];
 function save(){
@@ -954,6 +958,8 @@ function sac(n){loseHp(n);C.sacHp=(C.sacT==C.turn?C.sacHp:0)+n;C.sacT=C.turn;
 function exhaust(c){C.exh.push(c);if(!C.exU.includes(c.u))C.exU.push(c.u);
  if(ACT('mora')){if(C.exT!=C.turn){C.exT=C.turn;C.exN=0}if(C.exN<2){C.exN++;alive().forEach(e=>ddmg(e,3))}}}
 const actSanc=()=>[].concat(...(G.oaths||[]).map(g=>C.sanc[g]));
+const sancReady=x=>x.dturn!==C.turn&&!(C.cycle&&x.spent);
+function refreshSanctums(){if(C.cycle&&C.reshuf){C.reshuf=0;Object.values(C.sanc).forEach(p=>p.forEach(x=>{x.spent=0}))}}
 const dormGods=()=>Object.keys(GODS).filter(g=>!ACT(g));
 const offerable=()=>actSanc();
 function takeS(u){for(const g in C.sanc){const a=C.sanc[g],i=a.findIndex(x=>x.u==u);if(i>=0)return a.splice(i,1)[0]}return null}
@@ -964,11 +970,11 @@ function offer(u){const c=takeS(u);if(!c)return 0;fx('#hero','Offered '+name(c),
 const offerCh=(c,i)=>((c._ch&&c._ch[i])||[]).reduce((n,u)=>n+offer(u),0);
 const divineGods=dorm=>dorm?dormGods():SWN()?G.oaths:has('faithless')?dormGods():[];
 function ddraw(n,dorm){const gods=divineGods(dorm);let k=0;const t=performance.now();
- for(let i=0;i<n;i++){if(C.hand.length>=10)break;const el=[].concat(...gods.map(g=>C.sanc[g])).filter(x=>x.dturn!==C.turn);if(!el.length)break;const c=takeS(pick(el).u);c.dturn=C.turn;c.dt=t+k++*85;C.hand.push(c)}return k}
+ for(let i=0;i<n;i++){if(C.hand.length>=10)break;const el=[].concat(...gods.map(g=>C.sanc[g])).filter(sancReady);if(!el.length)break;const c=takeS(pick(el).u);c.dturn=C.turn;if(C.cycle)c.spent=1;c.dt=t+k++*85;C.hand.push(c)}return k}
 const covenantBonus=()=>G.oaths?.length===1&&has('covenant')&&!C.cov;
 function ddFx(n){if(covenantBonus()){C.cov=1;n++}ddraw(n)}
-const recallable=t=>actSanc().filter(x=>x.dturn!==C.turn&&(!t||KD(x).t==t));
-function recallCh(c,i){const u=c._ch&&c._ch[i];if(u==null||C.hand.length>=10)return;const x=takeS(u);if(!x)return;x.dturn=C.turn;x.dt=performance.now();C.hand.push(x)}
+const recallable=t=>actSanc().filter(x=>sancReady(x)&&(!t||KD(x).t==t));
+function recallCh(c,i){const u=c._ch&&c._ch[i];if(u==null||C.hand.length>=10)return;const x=takeS(u);if(!x)return;x.dturn=C.turn;if(C.cycle)x.spent=1;x.dt=performance.now();C.hand.push(x)}
 const restorable=()=>C.exh.filter(x=>{const g=godOf(x),k=KD(x);return g&&k.t!='pow'&&k.t!='curse'&&!k.rs});
 function restoreCh(c,i){const u=c._ch&&c._ch[i];if(u==null)return;const j=C.exh.findIndex(x=>x.u==u);if(j<0)return;const x=C.exh.splice(j,1)[0];C.sanc[godOf(x)].push(x);fx('#hero','Restored '+name(x),'o o-mora')}
 function handEx(c,i){const u=c._ch&&c._ch[i];if(u==null)return;const j=C.hand.findIndex(x=>x.u==u);if(j<0)return;exhaust(C.hand.splice(j,1)[0])}
@@ -1098,7 +1104,7 @@ function planDraw(n,handSize){
 function draw(n){
  const {count}=planDraw(n,C.hand.length),t=performance.now();
  for(let i=0;i<count;i++){
-  if(!C.draw.length){C.draw=shuf(C.disc);C.disc=[]}
+  if(!C.draw.length){if(C.disc.length)C.reshuf=1;C.draw=shuf(C.disc);C.disc=[]}
   const c=C.draw.pop();c.dt=t+i*85;C.hand.push(c);
  }
 }
@@ -1120,7 +1126,7 @@ function drawForecast(c){
  if(k.divineCount){
   if(k.ch)parts.push('Divine Draw depends on your choice');
   else{
-   const eligible=divineGods(false).flatMap(g=>C.sanc[g]).filter(x=>x.dturn!==C.turn).length;
+   const eligible=divineGods(false).flatMap(g=>C.sanc[g]).filter(sancReady).length;
    const room=10-size-planDraw(n,size).count;
    parts.push('Divine Draw '+Math.min(room,eligible,k.divineCount+Number(!!covenantBonus())));
   }
@@ -1160,7 +1166,7 @@ function startCombat(keys,kind){
  combatParty=[];combatEnemyPhase=false;
  for(let seat=0;seat<count;seat++){
   selectSeat(seat);
-  C={kind,foes,p:{block:0,st:{}},hand:[],draw:[],disc:[],exh:[],energy:0,turn:0,busy:false,lock:false,sel:-1,won:false,sanc:{aurel:[],varran:[],orun:[],mora:[]},healed:[],once:[],egen:[],exU:[]};
+  C={kind,foes,p:{block:0,st:{}},hand:[],draw:[],disc:[],exh:[],energy:0,turn:0,busy:false,lock:false,sel:-1,won:false,sanc:{aurel:[],varran:[],orun:[],mora:[]},cycle:SANCTUM_RULE==='cycle',healed:[],once:[],egen:[],exU:[]};
   combatParty.push(C);
   if(G.hp>0)prepareCombatDeck();
  }
@@ -1178,7 +1184,7 @@ function prepareCombatDeck(){
  if(has('fang'))C.p.st.str=1;
  if(G.hero==='bellfounder')C.p.st.temper=0;
 }
-function startTurn(){C.turn++; C.previousAttack=[]; C.playedDivine=false; C.playedSanctified=false;
+function startTurn(){C.turn++; C.previousAttack=[]; C.playedDivine=false; C.playedSanctified=false;refreshSanctums();
 
  const boon=C.turn===1?thresholdCombat():{};const keep=Math.min(C.p.block,C.keep||0);C.keep=0;C.p.block=keep+(C.turn==1?(has('anchor')?10:0)+(has('unbroken')?5:0)+(boon.block||0):0);C.lostPrev=C.turn>1&&!!C.hurt;C.hurt=false;C.energy=3+(C.turn==1&&has('lantern')?1:0)+(boon.energy||0);
  if(C.p.st.poison){
@@ -1191,7 +1197,7 @@ function startTurn(){C.turn++; C.previousAttack=[]; C.playedDivine=false; C.play
  }
  
  if(C.bfForge)bfTemper(Number(C.bfForge));
- const nd=Math.max(0,5+(C.turn==1&&has('satchel')?2:0)+neutralStartTurn());if(G.hero=='oath'&&SWN()&&actSanc().some(x=>x.dturn!==C.turn)){draw(Math.max(0,nd-1));if(nd>0)ddraw(1)}else draw(nd);
+ const nd=Math.max(0,5+(C.turn==1&&has('satchel')?2:0)+neutralStartTurn());if(G.hero=='oath'&&SWN()&&actSanc().some(sancReady)){draw(Math.max(0,nd-1));if(nd>0)ddraw(1)}else draw(nd);
  if(C.turn==1&&has('testament'))ddFx(1);if(C.turn==3&&has('ring'))ddFx(1);
  C.busy=false;C.sel=-1;render()}
 function tapCard(i,quick){if(!C||C.busy||C.lock)return;const c=C.hand[i];if(!c)return;const k=KD(c),co=cost(c);
@@ -1695,8 +1701,8 @@ function pileCards(cards){
  const groups=new Map();
  for(const card of cards){
   const face=cardV(card,'tabindex="-1" aria-disabled="true"');
-  const used=!!(godOf(card)&&card.dturn===C.turn);
-  const label=used?'Divine Draw used this turn':'';
+  const used=!!(godOf(card)&&card.dturn===C.turn),spent=!used&&!!(C.cycle&&godOf(card)&&card.spent);
+  const label=used?'Divine Draw used this turn':spent?'Spent until the next reshuffle':'';
   const key=JSON.stringify([face,label,retS(card),C.once.includes(card.u)]);
   if(groups.has(key))groups.get(key).count++;
   else groups.set(key,{face,label,count:1,name:name(card),key});

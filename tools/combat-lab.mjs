@@ -11,6 +11,7 @@ export function mountLab({heroes, gods, enemies, encounters, start, snapshot, me
       <label>Oath<select name="oath"></select></label>
       <label>Encounter<select name="encounter"></select></label>
       <label>Floor<input name="floor" type="number" min="1" max="13" required></label>
+      <label>Sanctum<select name="sanctum"><option value="">Live rule (return each turn)</option><option value="cycle">Audit B01 cycle (spent until reshuffle)</option></select></label>
       <button type="submit">Launch fresh encounter</button>
     </form>
     <button type="button" id="lab-report">Download state report</button>
@@ -41,9 +42,10 @@ export function mountLab({heroes, gods, enemies, encounters, start, snapshot, me
     encounter.keys.join(','), encounter.keys.map(key => enemies[key].n).join(' + ')
   ]);
   populate(fields.encounter, setups, setups[0][0]);
+  fields.sanctum.value = params.get('sanctum') === 'cycle' ? 'cycle' : '';
   const floor = Number(params.get('floor'));
   fields.floor.value = Number.isInteger(floor) && floor >= 1 && floor <= 13 ? floor : 1;
-  const syncHero = () => { fields.oath.disabled = fields.hero.value !== 'oath'; };
+  const syncHero = () => { fields.oath.disabled = fields.sanctum.disabled = fields.hero.value !== 'oath'; };
   fields.hero.addEventListener('change', syncHero);
   syncHero();
   const encounter = encounters.find(item => item.keys.join(',') === params.get('encounter'));

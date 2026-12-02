@@ -2,6 +2,12 @@
 
 Status: proposed rules, not production changes. Basis: Master Card Library v0.4 and Fun-First v0.5. The README and indexed source currently describe a combat-stance implementation (76 HP, Pilgrim Star, 22 cards), so this audit is about the proposed redesign rather than verified defects in the game. No code, simulation or playtest executed. All numerical examples are hand calculations with stated assumptions.
 
+## Implementation status (December 2026)
+
+- **B01 is still live.** The game uses the "return" rule: a divine card goes back to its Sanctum after use and can be drawn again next turn, so a lone Sanctum card arrives every turn. `tests/sanctum-cycle.test.cjs` pins this down.
+- **The proposed cycle rule exists as a Combat Lab option** for the comparison this audit asks for. Launch with `?dev=combat&sanctum=cycle`, or pick it in the lab panel. A drawn divine card is spent, played or not, until the turn after a real reshuffle of a nonempty discard pile. Recall respects spent cards. The live game is unchanged.
+- T01 to T05 are automated against both rules in `tests/sanctum-cycle.test.cjs`.
+
 ## Priority findings and interventions
 
 | ID | Risk | Example / impact | Decision / smallest intervention | Side effect |
