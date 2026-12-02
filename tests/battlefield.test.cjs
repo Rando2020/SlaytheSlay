@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
+const html=require('./helpers/game-source.cjs')();
 const source=html.match(/function handV\(\)\{[\s\S]*?(?=function combatV)/)[0];
 test('combat fan uses viewport space and keeps up to ten cards within the hand',()=>{
  for(const width of [390,1280,1920])for(const count of [1,5,10]){

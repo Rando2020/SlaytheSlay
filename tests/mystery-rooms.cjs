@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+const html = require('./helpers/game-source.cjs')();
 for (const [,script] of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) new vm.Script(script);
 const context = vm.createContext({});
 vm.runInContext(html.match(/const seedRng=[^\n]+/)[0] + '\n' +

@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
+const html=require('./helpers/game-source.cjs')();
 function game(hero='aether') {
  const ctx=vm.createContext({addEventListener(){},URLSearchParams,location:{search:''},document:{addEventListener(){}},Image:class{},cancelAnimationFrame(){},console,performance:{now:()=>0},structuredClone,setTimeout:cb=>{cb();return 0},window:{scrollTo(){}},localStorage:{setItem(k,v){this[k]=v},getItem(k){return this[k]||null},removeItem(k){delete this[k]}}});
  for(const file of ['assets/maps/act01/registry.js','src/act-map.js','assets/rigs/registry.js','assets/rigs/player.js'])vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'..',file),'utf8'),ctx);

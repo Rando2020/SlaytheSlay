@@ -13,7 +13,7 @@ const mime = {'.html':'text/html; charset=utf-8', '.js':'text/javascript; charse
   '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml'};
 
 const pages = new Set([
-  'index.html', 'coop-online.js', 'bellfounder-lab.html', 'enemy-lab.html', 'tests/combat-interactions.html',
+  'index.html', 'game.js', 'game.css', 'coop-online.js', 'bellfounder-lab.html', 'enemy-lab.html', 'tests/combat-interactions.html',
   'assets/maps/act01/registry.js', 'src/act-map.js', 'src/act-map.css',
   'assets/rigs/registry.js', 'assets/rigs/player.js', 'assets/rigs/lab.js',
   'assets/rigs/bellfounder-data.js', 'assets/rigs/bellfounder.js',

@@ -60,7 +60,9 @@ Open `http://localhost:8787` on the host and choose **Multiplayer**, then **Play
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole game: markup, styles and script |
+| `index.html` | Page shell that loads the game |
+| `game.js` | The game script (engine, content, views) |
+| `game.css` | The game's styles |
 | `assets/` | Cut-out hero poses used in game (WebP with transparency) |
 | `art/source/concept/` | Character concept, model and expression sheets |
 | `art/source/hero/` | Original generated hero poses and the parts sheet |

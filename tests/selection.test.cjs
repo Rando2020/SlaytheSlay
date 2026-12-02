@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const html=require('./helpers/game-source.cjs')();
 test('selection scene and every hero pose ship with the static game',()=>{
  const selection=html.match(/\/\* Oathbound class selection:[\s\S]*?(?=\.pick\{)/)[0];
  const poses=html.match(/const PSET=([\s\S]*?);/)[1];

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
-const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const html=require('./helpers/game-source.cjs')();
 const source=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const boot=source.lastIndexOf('setZoom();let rz;');
 assert.ok(boot>0,'Locate the browser bootstrap');

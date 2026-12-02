@@ -47,4 +47,4 @@ function runThresholdChecks(html,check){
  }
 }
 
-test('Threshold: seeded offers, effects, persistence and both classes',()=>runThresholdChecks(fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8'),(ok,msg)=>assert.ok(ok,msg)));
+test('Threshold: seeded offers, effects, persistence and both classes',()=>runThresholdChecks(require('./helpers/game-source.cjs')(),(ok,msg)=>assert.ok(ok,msg)));
