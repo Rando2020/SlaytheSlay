@@ -2189,7 +2189,7 @@ if (combatLab && screen !== "gallery") {
         startCombat(encounter.keys, encounter.kind);
       },
       mechanics:{
-        cardInfo:card => ({uid:card.u, id:card.id, name:name(card), cost:cost(card),
+        cardInfo:card => ({uid:card.u, id:card.id, name:name(card), type:KD(card).t, cost:cost(card),
           playable:playable(card), targeted:Boolean(KD(card).tg)}),
         playCard:(uid, target) => play(C.hand.findIndex(card => card.u === uid), C.foes[target]),
         endTurn,
