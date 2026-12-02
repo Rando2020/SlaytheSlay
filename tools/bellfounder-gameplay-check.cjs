@@ -13,6 +13,18 @@ const server=createCoopServer();
   // Render a transparent portrait directly from the existing sprites.
   await page.goto(base+'/bellfounder-lab.html');
   await page.evaluate(async()=>{await Promise.all(Object.keys(BellfounderData.parts).map(async key=>{const im=new Image();im.src='assets/characters/bellfounder/'+key+'.png';await im.decode();}));actor.sample('idle',0);document.querySelector('#actor').setAttribute('viewBox','0 0 920 1120');});
+  // Exercise the browser cache lifecycle without depending on Chromium's cache eligibility.
+  const restored=await page.evaluate(async()=>{
+   actor.play('attack');window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+   const preserved=document.querySelectorAll('#actor [data-part]').length;
+   window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+   await new Promise(resolve=>requestAnimationFrame(resolve));
+   const resumed=actor.state==='idle';actor.sample('death',1);
+   window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+   window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+   const terminal=actor.state==='death'&&document.querySelector('#actor').style.opacity==='0';
+   actor.sample('idle',0);return {preserved,resumed,terminal};
+  });assert.deepEqual(restored,{preserved:12,resumed:true,terminal:true});
   await page.addStyleTag({content:'html,body,.stage{background:transparent!important}.stage{border:0!important}.stage:after{display:none!important}#actor{width:460px!important;height:560px!important}'});
   await page.locator('#actor').screenshot({path:path.join(root,'assets/characters/bellfounder/portrait.png'),omitBackground:true});
   await page.goto(base+'/index.html');

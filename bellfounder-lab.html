@@ -18,5 +18,6 @@ timeline.oninput=()=>{actor.sample(selected,timeline.value/1000);cue.textContent
 document.querySelector('#replay').onclick=()=>choose(selected);
 document.querySelector('#contrast').onclick=()=>document.querySelector('#stage').classList.toggle('light');
 document.addEventListener('visibilitychange',()=>{if(document.hidden)actor.stop();else if(actor.state==='death')actor.sample('death',1);else actor.play('idle');});
-window.addEventListener('pagehide',()=>actor.destroy());actor.play('idle');
+window.addEventListener('pagehide',event=>{if(event.persisted)actor.stop();else actor.destroy();});
+window.addEventListener('pageshow',event=>{if(event.persisted){if(actor.state==='death')actor.sample('death',1);else actor.play('idle');}});actor.play('idle');
 </script></html>
