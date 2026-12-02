@@ -1,0 +1,33 @@
+// Standalone renderer contract test. Run: node tests/oathbound-card-art.test.cjs
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/ui/cards/oathbound-art-manifest.json'),'utf8'));
+const start=src.indexOf('const COLORLESS_CARD_ART=Object.freeze(');
+const end=src.indexOf('function cardV(',start);
+assert(start>=0&&end>start,'locate card renderer');
+const K=Object.fromEntries(manifest.assets.map(a=>[a.key.split('/')[0],{h:'oath',t:'skl'}]));
+const ART={skl:'generic skill',atk:'generic attack'};
+const KD=c=>({t:c.id==='strike'?'atk':'skl'});
+const cardArt=new Function('K','ART','KD',src.slice(start,end)+'\nreturn cardArt;')(K,ART,KD);
+for(const a of manifest.assets){
+ const [id,g,t]=a.key.split('/');
+ const c=t?{id,g,tier:Number(t.slice(1))}:{id};
+ assert(cardArt(c,'oath').includes('src="'+a.path+'"'),a.key);
+ assert(cardArt({...c,up:1},'oath').includes(a.path),'upgrade '+a.key);
+ const bytes=fs.readFileSync(path.join(root,a.path));
+ assert.equal(bytes.length,a.bytes,a.key+' size');
+ assert.equal(require('node:crypto').createHash('sha1').update('blob '+bytes.length+String.fromCharCode(0)).update(bytes).digest('hex'),a.git_blob_sha,a.key+' checksum');
+ assert.equal(bytes.toString('ascii',0,4),'RIFF');
+ assert.equal(bytes.toString('ascii',8,12),'WEBP');
+}
+assert(cardArt({id:'strike'},'oath').includes('dawn-strike.png'));
+assert(cardArt({id:'strike'},'aether').includes('aetherwright-strike.png'));
+assert(cardArt({id:'feint'},'oath').includes('colorless/feint.png'));
+assert(cardArt({id:'feint'},'aether').includes('colorless/feint.png'));
+assert.equal(cardArt({id:'lay',g:'mora',tier:3},'oath'),'generic skill');
+assert.equal(cardArt({id:'standfirm'},'oath'),'generic skill');
+assert.equal(cardArt({id:'unmapped'},'aether'),'generic skill');
+console.log('Oathbound artwork contract: '+manifest.assets.length+' verified assets and fallbacks.');
