@@ -15,7 +15,8 @@ A record of how SlaytheSlay (working title Hollow Ascent) was built, the decisio
 9. **Damage preview.** Aiming a card recolors its numbers for Strength, Weak and the target's Vulnerable (green up, red down), flashes the HP the target would lose, flags lethal, and shows Block gained. The card is simulated on a copy of the fight, so previews always match the result.
 10. **Resolution.** The UI scales up on screens over 1300 px wide (QHD, 4K). The hero renders at up to 3x pixel density. Art is exported at full source resolution, and large screens load 4K backgrounds upscaled with Real-ESRGAN.
 11. **Particle ambience.** Motes, fireflies and leaves moved from sliding pictures to a canvas particle system that runs continuously (the image effects used to restart and jump on every screen update). The camera no longer follows the mouse, and its idle sway is much smaller.
-12. **The Oathbound.** A second playable hero (separate session): hero pick on New run, his own deck, the Pilgrim Star relic and four Oath stances.
+12. **The Oathbound.** A second playable hero (separate session): hero pick on New run, his own deck, the Pilgrim Star relic and four Oath stances. He later became the persistent-oath design described in the README (Unbroken Vow, Sanctums, evolved card forms).
+13. **The Bellfounder.** A third playable hero: a forge smith with Temper, Equipment cards and Resonance.
 
 ## Art pipeline
 
@@ -37,6 +38,6 @@ A record of how SlaytheSlay (working title Hollow Ascent) was built, the decisio
 
 ## Next up
 
-- Painted enemies in the same style (idle, plus attack and hurt if possible), replacing the drawn placeholder monsters.
-- Card illustrations.
-- Unused props and effects are ready in `art/cutouts/` for more variety.
+- Cut-out rigs for the Hex Mother and the Hollow King. Every other enemy breathes and sways on a rig; these two have painted idle, attack and hurt poses only.
+- Illustrations for the cards that still use a placeholder. The Oathbound batch is in; most Aetherwright, Bellfounder and colorless cards still need art.
+- Unused props in `art/cutouts/props/` for more variety, if the current backgrounds leave room for them.

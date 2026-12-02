@@ -2,7 +2,7 @@
 
 A roguelike deckbuilder in the style of Slay the Spire, built as a single web page. Working title in game: **Hollow Ascent**.
 
-Climb 13 floors, build your deck one card at a time, and topple the Hollow King. Pick one of two heroes at the start, each with painted art on a 2D mesh rig:
+Climb 13 floors, build your deck one card at a time, and topple the Hollow King. Pick one of three heroes at the start, each with painted art on a 2D mesh rig:
 
 - **The Aetherwright**, an aether-punk gunslinger (Strength, poison, raw firepower).
 - **The Oathbound**, a wandering knight (80 HP, Unbroken Vow relic) who can swear an Oath to one of four gods at a **Divine shrine**, or stay Unsworn. His card library follows the Master Card Library v0.4 design:
@@ -15,6 +15,7 @@ Climb 13 floors, build your deck one card at a time, and topple the Hollow King.
     - **Mora** (Twilight, Sepulcher, Soulbound): Offering a card with Soulbound hits ALL enemies for 4. The first two Exhausts each turn deal 3 to ALL enemies. Price: two Burden cards in every combat.
   - 4 divine-exclusive cards per god, 12 neutral cards, 4 Unsworn cards and 19 Oathbound relics (Twin Covenant lets you keep two gods at once).
   - Balance rules from the design doc are enforced by the engine: once-per-combat healing per card, once-per-combat Energy on evolved Offering cards, one Sanctum draw per card per turn, status caps of 3, and an 8-ordinary-card minimum before Sanctifying or changing gods.
+- **The Bellfounder**, a forge smith (74 HP, Foundry Tongs relic) who Tempers her Equipment cards over the battle, salvages armor for faster upgrades and marks enemies with Resonance for allies to cash in.
 
 ## Play
 
@@ -43,8 +44,8 @@ Open `http://localhost:8787` on the host and choose **Multiplayer**, then **Play
 ## What's in it
 
 - Branching 13-floor map: fights, elites, rest sites, shops, events, treasure and a boss
-- Painted enemies with their own moves and passives: Sporeling (Spore Cloud poisons you, Burst Spores on death), Aether Tick (Charge, Lunge, Siphon heals), Scrapclaw (Overclock, Twin Claws, Scrap Grab), Rustjaw (Gnash, Maul, Hunker; Bloodscent gives +3 Strength below half HP), Veil Mask (Hex Gaze, Wail, Phase), and the elites Stone Warden (Bulwark keeps half its Block; Shield Slam adds its Block to the hit) and Juggernaut (Crushing Fist, Hammerfall, Vent; Overpressure vents for +2 Strength and 10 Block at half HP). Each move's name shows above its intent; hover the ◆ by an enemy's name to read its passive
-- 25 Aetherwright cards and 138 Oathbound card forms, 26 relics, Strength, Dexterity, Vulnerable, Weak and Poison
+- Painted enemies with their own moves and passives: Sporeling (Spore Cloud poisons you, Burst Spores on death), Aether Tick (Charge, Lunge, Siphon heals), Scrapclaw (Overclock, Twin Claws, Scrap Grab), Rustjaw (Gnash, Maul, Hunker; Bloodscent gives +3 Strength below half HP), Veil Mask (Hex Gaze, Wail, Phase), and the elites Stone Warden (Bulwark keeps half its Block; Shield Slam adds its Block to the hit) Juggernaut (Crushing Fist, Hammerfall, Vent; Overpressure vents for +2 Strength and 10 Block at half HP), Hex Mother and the Fallen Cathedral Knight, and the boss, the Hollow King. Each move's name shows above its intent; hover the ◆ by an enemy's name to read its passive
+- 24 Aetherwright cards, 40 Oathbound cards with 72 evolved forms, 16 Bellfounder cards, 40 colorless cards and 30 relics. Strength, Dexterity, Vulnerable, Weak and Poison, plus each hero's own statuses
 - Side-view combat stage with a painted backdrop for each third of the climb: sunlit ruins (floors 1 to 4), the great aether tree (5 to 9) and the storm-sealed gate (10 to 13, also the title art)
 - Diorama depth: the backdrop, a midground prop layer and a blurred foreground layer sit at different depths and slide past each other as the camera slowly sways
 - Ambient effects per area (screen-blended): drifting fog and light rays, plus a particle system of twinkling motes, wandering fireflies and leaves that tumble in 3D (gold in the ruins, green at the tree, violet embers at the gate), glowing mushrooms at the tree, and violet rain, an energy pillar and lightning at the gate
@@ -86,7 +87,7 @@ Enemies stand on the right, so they must face **left**. Generated art usually fa
 
 Open **Enemy Animation Lab** on the title screen to play, scrub and tune the painted rigs. The shared bone and attachment registry lives in `assets/rigs/registry.js`. See [Enemy rig tools](tools/rigs/README.md) for authoring and validation.
 
-Next up: painted art for the Hex Mother and the Hollow King, then layered backgrounds and card illustrations.
+Next up: cut-out rigs for the Hex Mother and the Hollow King (they have painted idle, attack and hurt poses but stand still between strikes), and illustrations for the cards that still show a placeholder.
 
 ### Act I navigation and Map Lab
 
