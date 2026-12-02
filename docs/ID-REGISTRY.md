@@ -10,10 +10,11 @@ To add art, save it at the path shown and run `node tools/build-asset-manifest.m
 
 | ID | Name | Poses (`assets/heroes/<id>/<pose>.webp`) | Card back | Starter relic |
 | --- | --- | --- | --- | --- |
+| `bellfounder` | The Bellfounder | articulated rig; portrait ✓, selection ✓ | missing | `bf_tongs` |
 | `aether` | The Aetherwright | idle, attack, cast, power, hurt | ✓ | `heart` |
 | `oath` | The Oathbound | idle, attack, cast, power, hurt | ✓ | `unbroken` |
 
-Every hero needs all five poses: `idle`, `attack`, `cast`, `power`, `hurt`.
+Painted-pose heroes need all five poses: `idle`, `attack`, `cast`, `power`, `hurt`. Bellfounder uses eight PNG cutouts plus portrait and selection art.
 
 ## Enemies
 
@@ -36,6 +37,9 @@ Enemy art lives in `assets/enemies/<id>/` and faces **left**.
 
 | ID | Name | Hero | Rarity | Icon (`assets/ui/relics/<id>.png`) |
 | --- | --- | --- | --- | --- |
+| `bf_tongs` | Foundry Tongs | bellfounder | any | missing |
+| `bf_crucible` | Deep Crucible | bellfounder | uncommon | missing |
+| `bf_mallet` | Harmonic Mallet | bellfounder | rare | missing |
 | `heart` | Ember Heart | any | any | ✓ |
 | `fang` | Iron Fang | any | any | ✓ |
 | `lantern` | Lantern | any | any | ✓ |
@@ -77,6 +81,12 @@ Enemy art lives in `assets/enemies/<id>/` and faces **left**.
 
 | ID | Name | Icon (`assets/ui/hud/status-<id>.png`) |
 | --- | --- | --- |
+| `temper` | Temper | (text chip) |
+| `armorDebt` | Armor Debt | (text chip) |
+| `resonance` | Resonance | (text chip) |
+| `quenched` | Quenched | (text chip) |
+| `governor` | Governor | (text chip) |
+| `shutter` | Shutter | (text chip) |
 | `str` | Str | ✓ |
 | `tstr` | Str this turn | (text chip) |
 | `dex` | Dex | (text chip) |
@@ -100,6 +110,26 @@ Enemy art lives in `assets/enemies/<id>/` and faces **left**.
 
 Card art is looked up in order: `assets/ui/cards/art/<heroId>/<cardId>.png`, then `assets/ui/cards/art/shared/<cardId>.png`, then the card type's drawn icon. Evolved Oathbound forms share their base card's ID.
 
+### The Bellfounder (`bellfounder`): 0 of 15 illustrated
+
+| ID | Name | Type | Rarity | Art path |  |
+| --- | --- | --- | --- | --- | --- |
+| `bf_hammer` | Work Hammer | Attack | starter | `ui/cards/art/bellfounder/bf_hammer.png` | missing |
+| `bf_ward` | Bell Plate | Skill | starter | `ui/cards/art/bellfounder/bf_ward.png` | missing |
+| `bf_stoke` | Stoke the Forge | Skill | starter | `ui/cards/art/bellfounder/bf_stoke.png` | missing |
+| `bf_strip` | Strip for Parts | Skill | starter | `ui/cards/art/bellfounder/bf_strip.png` | missing |
+| `bf_ring` | Sounding Blow | Attack | starter | `ui/cards/art/bellfounder/bf_ring.png` | missing |
+| `bf_rivet` | Riveting Blow | Attack | common | `ui/cards/art/bellfounder/bf_rivet.png` | missing |
+| `bf_patch` | Patch the Seams | Skill | common | `ui/cards/art/bellfounder/bf_patch.png` | missing |
+| `bf_bellows` | Bellows Breath | Skill | common | `ui/cards/art/bellfounder/bf_bellows.png` | missing |
+| `bf_toll` | Cracked Toll | Attack | common | `ui/cards/art/bellfounder/bf_toll.png` | missing |
+| `bf_steel` | Layered Steel | Skill | uncommon | `ui/cards/art/bellfounder/bf_steel.png` | missing |
+| `bf_echo` | Echo Hammer | Attack | uncommon | `ui/cards/art/bellfounder/bf_echo.png` | missing |
+| `bf_rebuild` | Rebuild the Frame | Skill | uncommon | `ui/cards/art/bellfounder/bf_rebuild.png` | missing |
+| `bf_masterwork` | Living Forge | Power | rare | `ui/cards/art/bellfounder/bf_masterwork.png` | missing |
+| `bf_reverb` | Resounding Arc | Attack | rare | `ui/cards/art/bellfounder/bf_reverb.png` | missing |
+| `bf_breakdown` | Total Breakdown | Skill | rare | `ui/cards/art/bellfounder/bf_breakdown.png` | missing |
+
 ### The Aetherwright (`aether`): 1 of 24 illustrated
 
 | ID | Name | Type | Rarity | Art path |  |
@@ -111,23 +141,23 @@ Card art is looked up in order: `assets/ui/cards/art/<heroId>/<cardId>.png`, the
 | `iron` | Covering Shot | Attack | common | `ui/cards/art/aether/iron.png` | missing |
 | `pommel` | Cycle the Breech | Attack | common | `ui/cards/art/aether/pommel.png` | missing |
 | `shrug` | Pocket the Brass | Skill | common | `ui/cards/art/aether/shrug.png` | missing |
-| `twin` | Twin Slash | Attack | common | `ui/cards/art/aether/twin.png` | missing |
+| `twin` | Hair Trigger | Attack | common | `ui/cards/art/aether/twin.png` | missing |
 | `stab` | Burring Round | Attack | common | `ui/cards/art/aether/stab.png` | missing |
 | `toxin` | Loose Cartridge | Attack | common | `ui/cards/art/aether/toxin.png` | missing |
-| `thunder` | Thunderclap | Attack | common | `ui/cards/art/aether/thunder.png` | missing |
-| `slam` | Body Slam | Attack | common | `ui/cards/art/aether/slam.png` | missing |
-| `inflame` | Inflame | Power | uncommon | `ui/cards/art/aether/inflame.png` | missing |
-| `upper` | Uppercut | Attack | uncommon | `ui/cards/art/aether/upper.png` | missing |
+| `thunder` | Kiln Flash | Attack | common | `ui/cards/art/aether/thunder.png` | missing |
+| `slam` | Spring Ram | Attack | common | `ui/cards/art/aether/slam.png` | missing |
+| `inflame` | Recoil Governor | Power | uncommon | `ui/cards/art/aether/inflame.png` | missing |
+| `upper` | Shearing Bolt | Attack | uncommon | `ui/cards/art/aether/upper.png` | missing |
 | `heavy` | Rivet Punch | Attack | uncommon | `ui/cards/art/aether/heavy.png` | missing |
 | `catalyst` | Crack the Ampoule | Attack | uncommon | `ui/cards/art/aether/catalyst.png` | missing |
-| `blood` | Bloodletting | Skill | uncommon | `ui/cards/art/aether/blood.png` | missing |
-| `trance` | Battle Trance | Skill | uncommon | `ui/cards/art/aether/trance.png` | missing |
-| `metal` | Metallicize | Power | uncommon | `ui/cards/art/aether/metal.png` | missing |
+| `blood` | Bleed the Accumulator | Skill | uncommon | `ui/cards/art/aether/blood.png` | missing |
+| `trance` | Read the Gauges | Skill | uncommon | `ui/cards/art/aether/trance.png` | missing |
+| `metal` | Spring Shutter | Power | uncommon | `ui/cards/art/aether/metal.png` | missing |
 | `cloud` | Brass Catcher | Power | uncommon | `ui/cards/art/aether/cloud.png` | missing |
-| `imperv` | Impervious | Skill | rare | `ui/cards/art/aether/imperv.png` | missing |
+| `imperv` | Folding Bulwark | Skill | rare | `ui/cards/art/aether/imperv.png` | missing |
 | `demon` | Split Breech | Power | rare | `ui/cards/art/aether/demon.png` | missing |
-| `bludgeon` | Bludgeon | Attack | rare | `ui/cards/art/aether/bludgeon.png` | missing |
-| `adren` | Adrenaline | Skill | rare | `ui/cards/art/aether/adren.png` | missing |
+| `bludgeon` | Pressure Lance | Attack | rare | `ui/cards/art/aether/bludgeon.png` | missing |
+| `adren` | Break the Reserve Seal | Skill | rare | `ui/cards/art/aether/adren.png` | missing |
 
 ### The Oathbound (`oath`): 0 of 40 illustrated
 
@@ -174,21 +204,21 @@ Card art is looked up in order: `assets/ui/cards/art/<heroId>/<cardId>.png`, the
 | `echo` | Echo of Death | Skill | uncommon | `ui/cards/art/oath/echo.png` | missing |
 | `queen` | Queen's Embrace | Power | rare | `ui/cards/art/oath/queen.png` | missing |
 
-### Shared: colorless, status and curse cards (`shared`): 0 of 42 illustrated
+### Shared: colorless, status and curse cards (`shared`): 6 of 42 illustrated
 
 | ID | Name | Type | Rarity | Art path |  |
 | --- | --- | --- | --- | --- | --- |
 | `burden` | Burden | Status | special | `ui/cards/art/shared/burden.png` | missing |
 | `doubt` | Unfinished Vow | Curse | special | `ui/cards/art/shared/doubt.png` | missing |
-| `exploit_opening` | Exploit Opening | Attack | colorless common | `ui/cards/art/shared/exploit_opening.png` | missing |
+| `exploit_opening` | Exploit Opening | Attack | colorless common | `ui/cards/art/shared/exploit_opening.png` | ✓ |
 | `counterweight` | Counterweight | Attack | colorless common | `ui/cards/art/shared/counterweight.png` | missing |
 | `cheap_shot` | Cheap Shot | Attack | colorless common | `ui/cards/art/shared/cheap_shot.png` | missing |
-| `brace` | Brace | Skill | colorless common | `ui/cards/art/shared/brace.png` | missing |
+| `brace` | Brace | Skill | colorless common | `ui/cards/art/shared/brace.png` | ✓ |
 | `reconsider` | Reconsider | Skill | colorless common | `ui/cards/art/shared/reconsider.png` | missing |
-| `preparation` | Preparation | Skill | colorless common | `ui/cards/art/shared/preparation.png` | missing |
+| `preparation` | Preparation | Skill | colorless common | `ui/cards/art/shared/preparation.png` | ✓ |
 | `diversion` | Diversion | Skill | colorless common | `ui/cards/art/shared/diversion.png` | missing |
-| `recover` | Recover | Skill | colorless common | `ui/cards/art/shared/recover.png` | missing |
-| `feint` | Feint | Skill | colorless common | `ui/cards/art/shared/feint.png` | missing |
+| `recover` | Recover | Skill | colorless common | `ui/cards/art/shared/recover.png` | ✓ |
+| `feint` | Feint | Skill | colorless common | `ui/cards/art/shared/feint.png` | ✓ |
 | `follow_through` | Split Their Ranks | Attack | colorless common | `ui/cards/art/shared/follow_through.png` | missing |
 | `improvised_defense` | Improvised Defense | Skill | colorless common | `ui/cards/art/shared/improvised_defense.png` | missing |
 | `hesitation` | Hesitation | Skill | colorless common | `ui/cards/art/shared/hesitation.png` | missing |
@@ -203,7 +233,7 @@ Card art is looked up in order: `assets/ui/cards/art/<heroId>/<cardId>.png`, the
 | `salvage` | Salvage | Skill | colorless uncommon | `ui/cards/art/shared/salvage.png` | missing |
 | `unfinished_business` | Unfinished Business | Attack | colorless uncommon | `ui/cards/art/shared/unfinished_business.png` | missing |
 | `broken_pattern` | Broken Pattern | Attack | colorless uncommon | `ui/cards/art/shared/broken_pattern.png` | missing |
-| `patience` | Patience | Power | colorless uncommon | `ui/cards/art/shared/patience.png` | missing |
+| `patience` | Patience | Power | colorless uncommon | `ui/cards/art/shared/patience.png` | ✓ |
 | `the_long_game` | The Long Game | Power | colorless uncommon | `ui/cards/art/shared/the_long_game.png` | missing |
 | `dead_weight` | Dead Weight | Skill | colorless rare | `ui/cards/art/shared/dead_weight.png` | missing |
 | `borrowed_tomorrow` | Borrowed Tomorrow | Skill | colorless rare | `ui/cards/art/shared/borrowed_tomorrow.png` | missing |

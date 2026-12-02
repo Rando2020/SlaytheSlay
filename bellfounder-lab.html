@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bellfounder Animation Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15191e;color:#f3e5d0;font:16px system-ui}main{max-width:1150px;margin:auto;padding:20px}a{color:#e6bf75}h1{font-size:26px;margin:10px 0}p{line-height:1.5}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}.stage{background:radial-gradient(ellipse at 50% 65%,#434a52,#1a2027 70%);border:1px solid #716044;border-radius:12px;min-width:0;position:relative}.stage.light{background:#aab3b5}.stage svg{width:100%;height:650px;display:block}.stage:after{content:'';position:absolute;bottom:5%;left:20%;right:20%;border-bottom:1px solid #b3996566;pointer-events:none}button,select,input{font:inherit}button,select{color:inherit;background:#302e2a;border:1px solid #8c764e;border-radius:5px;padding:10px;cursor:pointer}button[aria-pressed=true]{background:#625036}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a6d5f4}nav{display:flex;flex-wrap:wrap;gap:8px}label{display:block;margin:18px 0 8px}input[type=range]{width:100%}.note{font-size:14px;color:#c3b6a1}#cue{min-height:28px;color:#a9d5cf}#clock{font-variant-numeric:tabular-nums}details{margin-top:20px}img{max-width:100%}@media(max-width:740px){.layout{grid-template-columns:1fr}.stage svg{height:480px}main{padding:12px}}
+</style>
+<main><a href="index.html">Return to game</a><h1>Bellfounder Animation Lab</h1><p>Eight painted parts, one rig. Preview idle, attack, block, hit, Temper, and death.</p>
+<div class="layout"><div class="stage" id="stage"><svg id="actor" role="img" aria-label="Animated Bellfounder holding a hammer and broken bell shield"></svg></div><aside>
+<nav aria-label="Animation"><button data-state="idle" aria-pressed="true">Idle</button><button data-state="attack" aria-pressed="false">Attack</button><button data-state="block" aria-pressed="false">Block</button><button data-state="hit" aria-pressed="false">Getting hit</button><button data-state="temper" aria-pressed="false">Temper</button><button data-state="death" aria-pressed="false">Death</button></nav>
+<label for="timeline">Pose scrubber</label><input id="timeline" type="range" min="0" max="1000" value="0"><p id="clock">Idle | 2800 ms</p><button id="replay">Play selected</button> <button id="contrast">Toggle backdrop</button><p id="cue" role="status"></p>
+<p class="note">Actions return to idle. Death holds its faded final state until you choose another animation. Scrubbing pauses playback. Feet stay planted; equipment follows its hand.</p><p class="note">Articulated preview: elbow bends, coat follow-through, and hair sway reuse the eight original pieces. Strong bends and hair edges still need a final art pass.</p>
+</aside></div><details><summary>Original parts sheet</summary><p>The original painting is preserved. The preview masks its background locally.</p><img src="art/source/heroes/bellfounder/parts-sheet.png" alt="Original eight-part Bellfounder sheet"></details></main>
+<script src="assets/rigs/bellfounder-data.js"></script><script src="assets/rigs/bellfounder.js"></script><script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let selected='idle';const timeline=document.querySelector('#timeline'),cue=document.querySelector('#cue');
+const actor=BellfounderRig.mount(document.querySelector('#actor'),{reducedMotion:reduced,onImpact:s=>{cue.textContent=({attack:'Hammer impact',block:'Shield contact',temper:'Temper contact'})[s];}});
+function choose(s){selected=s;cue.textContent='';timeline.value=0;document.querySelector('#clock').textContent=s+' | '+BellfounderData.clips[s].duration+' ms';for(const b of document.querySelectorAll('[data-state]'))b.setAttribute('aria-pressed',String(b.dataset.state===s));actor.play(s);}
+document.querySelectorAll('[data-state]').forEach(b=>b.onclick=()=>choose(b.dataset.state));
+timeline.oninput=()=>{actor.sample(selected,timeline.value/1000);cue.textContent=Math.round(timeline.value/10)+'%';};
+document.querySelector('#replay').onclick=()=>choose(selected);
+document.querySelector('#contrast').onclick=()=>document.querySelector('#stage').classList.toggle('light');
+document.addEventListener('visibilitychange',()=>{if(document.hidden)actor.stop();else if(actor.state==='death')actor.sample('death',1);else actor.play('idle');});
+window.addEventListener('pagehide',event=>{if(event.persisted)actor.stop();else actor.destroy();});
+window.addEventListener('pageshow',event=>{if(event.persisted){if(actor.state==='death')actor.sample('death',1);else actor.play('idle');}});actor.play('idle');
+</script></html>

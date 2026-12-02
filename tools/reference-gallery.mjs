@@ -26,10 +26,10 @@ function catalog(game) {
         description += '<br><strong>Upgraded</strong> · ' + game.cost(up) + ' energy · ' + upgraded;
     }
     add('Cards', id, k.n, description, meta.filter(Boolean).join(' · '),
-      game.cardArt(c, hero === 'Oathbound' ? 'oath' : 'aether'));
+      game.cardArt(c, hero === 'Oathbound' ? 'oath' : hero === 'Bellfounder' ? 'bellfounder' : 'aether'));
   }
   for (const [id, k] of Object.entries(game.cards)) {
-    const hero = k.h === 'oath' ? 'Oathbound' : ['status','curse'].includes(k.t) ? '' : 'Aetherwright';
+    const hero = k.h === 'oath' ? 'Oathbound' : k.h === 'bellfounder' ? 'Bellfounder' : k.colorless ? 'Colorless' : ['status','curse'].includes(k.t) ? '' : 'Aetherwright';
     card({id,up:0}, hero, id);
     if (id === 'strike') card({id,up:0}, 'Oathbound', id + '/oath');
   }
@@ -37,7 +37,7 @@ function catalog(game) {
     for (const [g, forms] of Object.entries(gods))
       forms.forEach((_, i) => card({id,g,tier:i+1,up:0}, 'Oathbound', [id,g,i+1].join('/')));
   for (const [id,r] of Object.entries(game.relics))
-    add('Relics', id, r.n, r.d, r.h === 'oath' ? 'Oathbound' : '', game.relicIcon(id));
+    add('Relics', id, r.n, r.d, r.h === 'oath' ? 'Oathbound' : r.h === 'bellfounder' ? 'Bellfounder' : '', game.relicIcon(id));
   for (const [id,[name,,description]] of Object.entries(game.statuses))
     add('Statuses', id, name, description, '', game.hasAsset('ui/hud/status-'+id+'.png') ? game.hudIcon('status-'+id,48) : name);
   for (const [id,g] of Object.entries(game.gods)) {

@@ -2,7 +2,7 @@
 
 Instructions for AI agents and new contributors. Read this before changing anything.
 
-SlaytheSlay (in-game title **Hollow Ascent**) is a Slay the Spire-style roguelike deckbuilder that runs as a static web page. Heroes: **The Aetherwright** (ID `aether`) and **The Oathbound** (ID `oath`). Art is painted (Final Fantasy meets Arcane) and animated with 2D rigs, not 3D.
+SlaytheSlay (in-game title **Hollow Ascent**) is a Slay the Spire-style roguelike deckbuilder that runs as a static web page. Heroes: **The Aetherwright** (ID `aether`), **The Oathbound** (ID `oath`), and **The Bellfounder** (ID `bellfounder`). Art is painted (Final Fantasy meets Arcane) and animated with 2D rigs, not 3D.
 
 ## Run and test
 
@@ -18,10 +18,10 @@ Browser checks: `index.html?dev=combat` (Combat Lab), `tests/combat-interactions
 
 **Every game object has one ID, and every file for it uses that ID.** Full guide: [docs/NAMING.md](docs/NAMING.md). Every current ID and the file it expects: [docs/ID-REGISTRY.md](docs/ID-REGISTRY.md).
 
-- IDs are the keys in `HEROES`, `EN`, `K`, `COLORLESS`, `RELICS`, `GODS` and `STN` in `index.html`: lowercase letters, digits, underscores.
+- IDs are the keys in `HEROES`, `EN`, `K`, `COLORLESS`, `RELICS`, `GODS` and `STN` in `index.html`: lowercase letters, digits, underscores. The shipped status key `armorDebt` is a legacy exception, kept for save compatibility.
 - Never name files after display names, and never add a table that maps one name to another. Rename the file instead.
 - Never rename a shipped ID: saves store them. If an ID truly must change, add the old key to a legacy map (see `LEGACY_ENEMY_IDS`) so old saves still load.
-- Heroes face right, enemies face left.
+- Heroes face right, enemies face left. Bellfounder uses eight articulated PNG parts plus a portrait and selection image in `assets/heroes/bellfounder/`.
 
 When you add, rename or remove anything under `assets/`, or change a game table:
 

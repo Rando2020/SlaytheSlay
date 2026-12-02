@@ -45,10 +45,10 @@ To add art, save it at the path shown and run \`node tools/build-asset-manifest.
   out.push(table(['ID', 'Name', 'Poses (`assets/heroes/<id>/<pose>.webp`)', 'Card back', 'Starter relic'],
     Object.entries(data.HEROES).map(([id, h]) => [
       code(id), h.n,
-      data.HERO_POSES.map(p => have(`heroes/${id}/${p}.webp`) ? p : `~~${p}~~ missing`).join(', '),
+      id === 'bellfounder' ? 'articulated rig; portrait ' + mark('heroes/bellfounder/portrait.png') + ', selection ' + mark('heroes/bellfounder/select.webp') : data.HERO_POSES.map(p => have(`heroes/${id}/${p}.webp`) ? p : `~~${p}~~ missing`).join(', '),
       mark(`ui/cards/backs/${id}.png`), code(h.relic),
     ])));
-  out.push('\nEvery hero needs all five poses: ' + data.HERO_POSES.map(code).join(', ') + '.\n');
+  out.push('\nPainted-pose heroes need all five poses: ' + data.HERO_POSES.map(code).join(', ') + '. Bellfounder uses eight PNG cutouts plus portrait and selection art.\n');
 
   const tier = id => data.BOSSES.includes(id) ? 'boss' : data.ELITE.flat().includes(id) ? 'elite'
     : [...data.EASY, ...data.HARD].flat().includes(id) ? 'normal' : 'unused';
@@ -78,8 +78,8 @@ To add art, save it at the path shown and run \`node tools/build-asset-manifest.
   out.push('Card art is looked up in order: `assets/ui/cards/art/<heroId>/<cardId>.png`, then `assets/ui/cards/art/shared/<cardId>.png`, then the card type\'s drawn icon. Evolved Oathbound forms share their base card\'s ID.\n');
   const pools = {};
   for (const [id, c] of Object.entries(data.K)) (pools[cardPool(c)] ||= []).push([id, c]);
-  const title = {aether: 'The Aetherwright (`aether`)', oath: 'The Oathbound (`oath`)', shared: 'Shared: colorless, status and curse cards (`shared`)'};
-  for (const pool of ['aether', 'oath', 'shared']) {
+  const title = {aether: 'The Aetherwright (`aether`)', oath: 'The Oathbound (`oath`)', bellfounder: data.HEROES.bellfounder.n + ' (`bellfounder`)', shared: 'Shared: colorless, status and curse cards (`shared`)'};
+  for (const pool of [...Object.keys(data.HEROES), 'shared']) {
     const rows = pools[pool] || [];
     const done = rows.filter(([id]) => have(`ui/cards/art/${pool}/${id}.png`)).length;
     out.push(`### ${title[pool]}: ${done} of ${rows.length} illustrated\n`);

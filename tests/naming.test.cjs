@@ -22,8 +22,11 @@ function hint(name, table) {
 
 test('every game ID is lowercase letters, digits and underscores', () => {
   for (const table of ['HEROES', 'EN', 'RELICS', 'K', 'GODS', 'STN'])
-    for (const id of Object.keys(data[table]))
+    for (const id of Object.keys(data[table])) {
+      // Existing save key, never silently rename a shipped ID.
+      if (table === 'STN' && id === 'armorDebt') continue;
       assert.match(id, ID, `${table} ID "${id}" breaks the ID rule in docs/NAMING.md (lowercase, digits, underscores).`);
+    }
 });
 
 test('asset files use lowercase names inside a known category folder', () => {
@@ -48,9 +51,13 @@ test('asset files use lowercase names inside a known category folder', () => {
 });
 
 test('each hero has assets/heroes/<id>/ with every pose, and nothing else lives there', () => {
-  for (const id of Object.keys(data.HEROES))
-    for (const pose of data.HERO_POSES)
-      assert.ok(fs.existsSync(rel('assets/heroes', id, pose + '.webp')), `Hero "${id}" is missing assets/heroes/${id}/${pose}.webp.`);
+  for (const id of Object.keys(data.HEROES)) {
+    const required = id === 'bellfounder'
+      ? ['portrait.png','select.webp','head.png','torso.png','leftleg.png','rightleg.png','hammerarm.png','shieldarm.png','hammer.png','shield.png']
+      : data.HERO_POSES.map(p => p + '.webp');
+    for (const file of required)
+      assert.ok(fs.existsSync(rel('assets/heroes', id, file)), `Hero "${id}" is missing assets/heroes/${id}/${file}.`);
+  }
   for (const dir of dirs('assets/heroes'))
     assert.ok(data.HEROES[dir], `assets/heroes/${dir}/ does not match a hero ID (${Object.keys(data.HEROES).join(', ')}).`);
 });
@@ -118,4 +125,20 @@ test('every local script and stylesheet index.html loads exists and is served by
     assert.ok(fs.existsSync(rel(src)), `index.html loads ${src}, which does not exist.`);
     assert.ok(server.includes(`'${src}'`), `${src} is missing from the pages list in tools/coop-server.cjs, so online co-op cannot load it. Scripts and stylesheets belong in src/.`);
   }
+});
+
+
+test('registry includes all Bellfounder cards and existing shared artwork resolves for every hero', () => {
+  const vm = require('node:vm');
+  const html = fs.readFileSync(rel('index.html'), 'utf8');
+  const ctx = vm.createContext({hasAsset: p => fs.existsSync(rel('assets', p)), ART:{skl:'fallback'}, KD:()=>({t:'skl'})});
+  vm.runInContext(html.match(/^const cardArtPath=.*$/m)[0] + '\n' + html.match(/^const cardArt=.*$/m)[0], ctx);
+  assert.equal(Object.values(data.K).filter(c=>c.h==='bellfounder').length, Object.keys(data.BF_CARDS).length);
+  assert.equal(Object.keys(data.BF_CARDS).length, 15);
+  for (const hero of Object.keys(data.HEROES)) for (const id of ['feint','brace','preparation','exploit_opening','patience','recover']) {
+    const expected = 'ui/cards/art/shared/'+id+'.png';
+    for (const up of [0,1]) assert.equal(vm.runInContext('cardArtPath('+JSON.stringify({id,up})+','+JSON.stringify(hero)+')',ctx),expected);
+  }
+  for (const hero of ['aether','oath']) assert.equal(vm.runInContext('cardArtPath({id:"strike"},'+JSON.stringify(hero)+')',ctx),'ui/cards/art/'+hero+'/strike.png');
+  assert.equal(vm.runInContext('cardArt({id:"bf_hammer"},"bellfounder")',ctx),'fallback');
 });

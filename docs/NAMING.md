@@ -26,7 +26,7 @@ Every game object has **one ID**. The ID is its key in a table in `index.html`, 
 | God (Oathbound oath) | `GODS` | `aurel` | `assets/ui/hud/oath-<id>.png`, `assets/ui/sanctums/<id>.png` |
 | Status | `STN` | `vuln` | `assets/ui/hud/status-<id>.png` |
 
-Hero IDs are short (`aether`, `oath`) for historical reasons. Use them exactly; the display names live in `HEROES`.
+Existing hero IDs are `aether`, `oath` and `bellfounder`. The shipped status ID `armorDebt` remains a legacy exception to lowercase naming to preserve combat saves. Use them exactly; the display names live in `HEROES`.
 
 ## Where files go
 
@@ -34,7 +34,7 @@ Hero IDs are short (`aether`, `oath`) for historical reasons. Use them exactly; 
 assets/                     everything the game loads (lowercase names, WebP for world art, PNG for UI)
   manifest.js               generated list of asset files; never edit by hand
   backgrounds/              <biome>_<layer>.webp, plus <biome>_<layer>_4k.webp at 3840 px wide
-  heroes/<heroId>/          idle, attack, cast, power, hurt (.webp), facing RIGHT
+  heroes/<heroId>/          painted poses (.webp) or articulated rig parts (.png), facing RIGHT
   enemies/<enemyId>/        idle/attack/hurt.webp and/or rig parts, facing LEFT
   props/                    midground and foreground props, named by contact-sheet number (a03, b21)
   fx/                       ambient and combat effects on black, drawn with screen blending
@@ -102,7 +102,7 @@ Save it as `assets/ui/relics/<relicId>.png` and run the generators. A relic with
 ### Hero
 
 1. Pick a short lowercase ID and add the hero to `HEROES`.
-2. Save the five poses as `assets/heroes/<id>/{idle,attack,cast,power,hurt}.webp`, facing **right**, about 760 px tall.
+2. For painted-pose heroes, save the five poses as `assets/heroes/<id>/{idle,attack,cast,power,hurt}.webp`, facing **right**, about 760 px tall. For Bellfounder, retain the existing eight lowercase rig PNGs, portrait.png and select.webp in the same hero folder; do not fabricate missing painted poses.
 3. Optional: `assets/ui/cards/backs/<id>.png` for the deck button and `PMETA.<id>` for per-pose scale and anchor.
 4. Originals go in `art/source/heroes/<id>/concept/` and `art/source/heroes/<id>/poses/`.
 

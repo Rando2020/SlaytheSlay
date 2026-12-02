@@ -52,7 +52,7 @@ function skipTemplate(s, i) {
 }
 
 function loadGameData(html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')) {
-  const names = ['HEROES', 'EN', 'EASY', 'HARD', 'ELITE', 'RELICS', 'GODS', 'STN', 'K', 'COLORLESS', 'LEGACY_ENEMY_IDS', 'HERO_POSES'];
+  const names = ['HEROES', 'EN', 'EASY', 'HARD', 'ELITE', 'RELICS', 'GODS', 'STN', 'K', 'BF_CARDS', 'COLORLESS', 'LEGACY_ENEMY_IDS', 'HERO_POSES'];
   const ctx = vm.createContext({});
   for (const name of names) {
     const code = literalSource(html, name).replace(/^const /, 'var ');
@@ -67,7 +67,8 @@ function loadGameData(html = fs.readFileSync(path.join(root, 'index.html'), 'utf
     }
   }
   const data = Object.fromEntries(names.map(n => [n, vm.runInContext(n, ctx)]));
-  // index.html merges colorless cards into K at startup; mirror that here.
+  // index.html merges the articulated hero and colorless card tables into K at startup.
+  for (const [id, card] of Object.entries(data.BF_CARDS)) data.K[id] = {...card, h: 'bellfounder'};
   for (const [id, card] of Object.entries(data.COLORLESS)) data.K[id] = {...card, colorless: 1};
   data.BOSSES = [...html.matchAll(/startCombat\(\['(\w+)'\],'boss'\)/g)].map(m => m[1]);
   return data;
