@@ -56,14 +56,14 @@ const BellfounderRig = (()=>{
     shieldForearm:{parent:'shieldArm',pivot:[642,470]},
     hammer:{...BellfounderData.parts.hammer,parent:'hammerForearm'},
     shield:{...BellfounderData.parts.shield,parent:'shieldForearm'},
-    coat:{parent:'torso',pivot:[465,510]},hair:{parent:'head',pivot:[415,100]}
+    coat:{parent:'torso',pivot:[465,510]},hair:{parent:'head',pivot:[415,125]}
   };
   const layers=[
     {id:'leftLeg',sprite:'leftLeg'},{id:'rightLeg',sprite:'rightLeg'},
     {id:'coat',sprite:'torso',clip:[200,508,600,500]},
     {id:'torso',sprite:'torso',clip:[200,200,600,324]},
-    {id:'hair',sprite:'head',clip:[280,20,136,250]},
-    {id:'head',sprite:'head',clip:[413,20,200,250]},
+    {id:'hair',sprite:'head',clip:[280,20,136,300]},
+    {id:'head',sprite:'head',clip:[413,20,200,300]},
     {id:'hammer',sprite:'hammer'},
     {id:'hammerArm',sprite:'hammerArm',clip:[150,240,300,248]},
     {id:'hammerForearm',sprite:'hammerArm',clip:[150,442,300,200]},
@@ -109,3 +109,4 @@ const BellfounderRig = (()=>{
   return {pose,mount,track,bones,layers,matrices,point,opacity};
 })();
 if(typeof module!=='undefined')module.exports=BellfounderRig;
+
