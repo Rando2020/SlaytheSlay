@@ -246,3 +246,82 @@ test('Rivet Punch strips armor before ordinary attack damage and gets no bonus o
   assert.equal(g.run('C.foes[0].block'),Math.max(0,remaining-(up?15:12)));
  }
 });
+
+test('Folding Bulwark deploys its second plate once on the following turn',()=>{
+ for(const up of [0,1]){
+  const g=game();resolve(g,'imperv',up,[],false);
+  assert.equal(g.run('C.p.block'),up?19:15);
+  g.run('startTurn()');assert.equal(g.run('C.p.block'),up?14:11);
+  g.run('startTurn()');assert.equal(g.run('C.p.block'),0);
+ }
+});
+test('Pressure Lance uses only the chosen extra Energy after the base cost',()=>{
+ for(const up of [0,1])for(const remaining of [0,1,2,5])for(const spend of [false,true]){
+  const g=game();g.run('C.energy='+remaining);
+  resolve(g,'bludgeon',up,[spend]);
+  const extra=spend?Math.min(2,remaining):0;
+  assert.equal(g.run('9999-C.foes[0].hp'),(up?21:17)+extra*(up?11:9));
+  assert.equal(g.run('C.energy'),remaining-extra);
+ }
+});
+test('Reserve Seal resolves exactly one mode and delivers stored Energy once',()=>{
+ for(const up of [0,1])for(const mode of [0,1]){
+  const g=game();stock(g);resolve(g,'adren',up,[mode],false);
+  const amount=up?3:2;
+  assert.equal(g.run('C.hand.length'),mode===0?amount:0);
+  g.run('startTurn()');assert.equal(g.run('C.energy'),3+(mode===1?amount:0));
+  g.run('startTurn()');assert.equal(g.run('C.energy'),3);
+ }
+});
+
+test('Hair Trigger needs HP damage, Kiln Flash reads multi-hit intents, and Shearing Bolt detects a broken guard',()=>{
+ for(const up of [0,1]){
+  const g=game();g.run('C.foes[0].block=20');
+  resolve(g,'twin',up);assert.equal(g.run('C.foes[0].block'),20-(up?7:5));
+  g.run('C.foes[0].block=1');resolve(g,'upper',up);assert.equal(g.run('C.foes[0].st.vuln'),2);
+  resolve(g,'upper',up);assert.equal(g.run('C.p.block'),4);
+  g.run('C.foes[0].int={a:4,x:2};C.foes.push({...C.foes[0],i:1,st:{},int:{a:9}})');
+  resolve(g,'thunder',up,[],false);assert.equal(g.run('C.foes[0].st.weak'),1);assert.equal(g.run('C.foes[1].st.weak||0'),0);
+ }
+});
+test('Block spending caps ram damage and the accumulator requires its full payment',()=>{
+ for(const up of [0,1])for(const block of [0,3,6,12]){
+  const g=game();g.run('C.p.block='+block);
+  assert.equal(g.run("K.blood.req()===null"),block>=6);
+  resolve(g,'slam',up);const spent=Math.min(4,block);
+  assert.equal(g.run('9999-C.foes[0].hp'),(up?8:5)+2*spent);assert.equal(g.run('C.p.block'),block-spent);
+  g.run('C.p.block='+block);resolve(g,'blood',up,[],false);
+  assert.equal(g.run('C.energy'),99+(block>=6?(up?3:2):0));assert.equal(g.run('C.p.block'),block>=6?block-6:block);
+ }
+});
+test('Governor fires once after the shot and Shutter counts Attack cards rather than hits',()=>{
+ const g=game();resolve(g,'inflame',0,[],false);resolve(g,'metal',0,[],false);
+ g.run("C.hand=[mk('strike'),mk('defend')]");resolve(g,'bash',0,[g.run('C.hand[0].u')]);
+ assert.equal(g.run('9999-C.foes[0].hp'),10);assert.equal(g.run('S()'),3);
+ g.run('neutralEndTurn()');assert.equal(g.run('C.p.block'),5);
+ resolve(g,'bash',0,[g.run('C.hand[0].u')]);assert.equal(g.run('S()'),3);
+ g.run('neutralEndTurn()');assert.equal(g.run('C.p.block'),5);
+});
+test('Gauge draw is banked only when played before the first Attack',()=>{
+ for(const attacked of [false,true]){
+  const g=game();stock(g);if(attacked)resolve(g,'strike');
+  resolve(g,'trance',0,[],false);assert.equal(g.run('C.hand.length'),1);
+  g.run('startTurn()');assert.equal(g.run('C.hand.length'),attacked?6:7);
+ }
+});
+
+test('Vent Shot grants its brace only when no cartridge is discarded',()=>{
+ for(const up of [0,1]){
+  const g=game();g.run("C.p.st.dex=2;C.hand=[mk('defend')]");
+  resolve(g,'bash',up,[]);
+  assert.equal(g.run('C.p.block'),5);
+  assert.equal(g.run('C.hand.length'),1);
+  assert.equal(g.run('9999-C.foes[0].hp'),up?9:6);
+  resolve(g,'bash',up,[g.run('C.hand[0].u')]);
+  assert.equal(g.run('C.p.block'),5);
+  assert.equal(g.run('C.hand.length'),0);
+  assert.equal(g.run('9999-C.foes[0].hp'),up?22:16);
+  resolve(g,'catalyst',up,[]);
+  assert.equal(g.run('C.p.block'),5);
+ }
+});
