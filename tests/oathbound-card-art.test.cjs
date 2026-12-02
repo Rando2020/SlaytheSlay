@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const src=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const src=require('./helpers/game-source.cjs')();
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'assets/ui/cards/oathbound-art-manifest.json'),'utf8'));
 const start=src.indexOf('const COLORLESS_CARD_ART=Object.freeze(');
 const end=src.indexOf('function cardV(',start);

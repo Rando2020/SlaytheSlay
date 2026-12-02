@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync('index.html','utf8');
+const html=require('./helpers/game-source.cjs')();
 const source=html.match(/function pickV\(\)\{[\s\S]*?(?=function titleV)/)[0];
 const ctx={partyDraft:null,START_GOLD:99,HEROES:{oath:{n:'Oath',s:'Oath',hp:80,relic:'vow',b:'Swear or stay Unsworn.'},aether:{n:'Aether',s:'Aether',hp:70,relic:'heart',b:'Strength and poison.'}},RELICS:{vow:{n:'Vow',d:'Block'},heart:{n:'Heart',d:'Heal'}},GODS:{},PSET:{oath:{idle:'oath.webp'},aether:{idle:'aether.webp'}},selectedHero:'oath'};
 vm.createContext(ctx);vm.runInContext(source,ctx);

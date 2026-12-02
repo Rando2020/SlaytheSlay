@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const html=require('./helpers/game-source.cjs')();
 test('every combat area loads an extended courtyard at both resolutions',()=>{
  const code=html.match(/const HI=[^\n]+/)[0];
  for(const width of [1280,3840]){

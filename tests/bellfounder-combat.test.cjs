@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const root=path.resolve(__dirname,'..'),html=require('./helpers/game-source.cjs')();
 function game(){
  const ctx=vm.createContext({addEventListener(){},URLSearchParams,location:{search:''},document:{addEventListener(){}},Image:class{},cancelAnimationFrame(){},console,performance:{now:()=>0},structuredClone,setTimeout:cb=>{cb();return 0},window:{scrollTo(){}},localStorage:{setItem(k,v){this[k]=v},getItem(k){return this[k]||null},removeItem(k){delete this[k]}}});
  for(const file of ['assets/maps/act01/registry.js','src/act-map.js','assets/rigs/registry.js','assets/rigs/player.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),ctx);
