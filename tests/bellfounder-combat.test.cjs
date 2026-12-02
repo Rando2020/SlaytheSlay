@@ -11,7 +11,7 @@ function game(){
 }
 test('Bellfounder has a ten-card starter deck, isolated reward pools and three class relics',()=>{
  const g=game();assert.equal(g.run('G.deck.length'),10);assert.equal(g.run('G.hp'),74);
- assert.equal(g.run('G.relics[0]'),'bf_tongs');assert.equal(g.run('Object.keys(BF_CARDS).length'),15);
+ assert.equal(g.run('G.relics[0]'),'bf_tongs');assert.equal(g.run('Object.keys(BF_CARDS).length'),16);
  assert.equal(g.run("K.salvage.colorless"),1);
  for(const rarity of [1,2,3])assert.ok(g.run(`POOL[${rarity}].length`)>=3);
  assert.ok(g.run("Object.values(POOLS.bellfounder).flat().every(id=>K[id].h==='bellfounder')"));
@@ -55,10 +55,10 @@ test('suppression hides Temper and smith bonuses temporarily, then restores stor
  await g.run('endTurn()');g.run("runCard(mk('bf_hammer',1),C.foes[0])");assert.equal(g.run('C.p.st.quenched'),0);assert.equal(g.run('C.p.st.temper'),4);
  assert.equal(g.run('9999-C.foes[0].hp'),14); // 11 damage, with 1 absorbed by enemy Block
 });
-test('all fifteen card definitions resolve at both smith levels through the actual play handler',async()=>{
+test('all sixteen card definitions resolve at both smith levels through the actual play handler',async()=>{
  const ids=game().json('Object.keys(BF_CARDS)');
  for(const id of ids)for(const up of [0,1]){
-  const g=game();g.run(`C.hand=[mk('${id}',${up})];C.draw=Array.from({length:10},()=>mk('bf_hammer'));C.energy=3;C.testUid=C.hand[0].u`);
+  const g=game();g.run(`C.hand=[mk('${id}',${up})];C.draw=Array.from({length:10},()=>mk('bf_hammer'));C.energy=3;C.p.st.armorDebt=3;C.testUid=C.hand[0].u`);
   await g.run(`play(0,${g.run(`!!K['${id}'].tg`)?'C.foes[0]':'null'})`);
   assert.ok(g.run('Number.isFinite(G.hp)&&Number.isFinite(C.energy)&&Number.isFinite(C.foes[0].hp)'));
   assert.equal(g.run('C.lock'),false);assert.ok(g.run('C.hand.every(c=>c.u!==C.testUid)'));
@@ -96,4 +96,20 @@ test('starter deck finishes seeded fast and long encounters without invalid stat
   results.push({encounter:encounter.join(','),seed,screen:g.run('screen'),hp:g.run('G.hp'),steps});
  }
  console.log('Bellfounder starter smoke (first playable card policy): '+JSON.stringify(results));
+});
+
+test('Cast Off transfers at most three Brittle, exhausts, and only Attack hits use enemy Brittle',async()=>{
+ const g=game();g.run("C.p.st.armorDebt=5;C.hand=[mk('bf_cast_off')];C.energy=1");await g.run('play(0,C.foes[0])');
+ assert.equal(g.run('C.p.st.armorDebt'),2);assert.equal(g.run('C.foes[0].st.armorDebt'),3);assert.equal(g.run('C.exh[0].id'),'bf_cast_off');
+ g.run("runCard(mk('bf_hammer'),C.foes[0]);runCard(mk('bf_hammer'),C.foes[0]);ddmg(C.foes[0],1)");assert.equal(g.run('9999-C.foes[0].hp'),15);
+ g.run('enemyBlock(C.foes[0],5)');assert.equal(g.run('C.foes[0].st.armorDebt'),0);assert.equal(g.run('C.foes[0].block'),2);
+});
+test('Salvage preserves Brittle with Foundry Tongs; a later ordinary Temper gain can repair it',()=>{
+ const g=game();g.run('C.p.block=0;bfSalvage(3,2)');assert.equal(g.run('C.p.st.armorDebt'),3);assert.equal(g.run('C.p.block'),0);
+ g.run('bfTemper(1)');assert.equal(g.run('C.p.st.armorDebt'),0);
+});
+
+test('Cast Off rejects no Brittle and transfers only available enemy capacity',async()=>{
+ const g=game();g.run("C.hand=[mk('bf_cast_off')];C.energy=1");await g.run('play(0,C.foes[0])');assert.equal(g.run('C.hand.length'),1);assert.equal(g.run('C.energy'),1);
+ g.run('C.p.st.armorDebt=5;C.foes[0].st.armorDebt=11');await g.run('play(0,C.foes[0])');assert.equal(g.run('C.p.st.armorDebt'),4);assert.equal(g.run('C.foes[0].st.armorDebt'),12);
 });
