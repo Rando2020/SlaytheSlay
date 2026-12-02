@@ -10,7 +10,7 @@ const ROOM_TTL = 6 * 60 * 60 * 1000;
 const ONLINE_TTL = 30 * 1000;
 const mime = {'.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
   '.css':'text/css', '.mjs':'text/javascript; charset=utf-8',
-  '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png'};
+  '.webp':'image/webp', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml'};
 
 const pages = new Set([
   'index.html', 'coop-online.js', 'bellfounder-lab.html', 'enemy-lab.html', 'tests/combat-interactions.html',
@@ -78,11 +78,14 @@ function createCoopServer() {
       if (!['GET','HEAD'].includes(req.method)) fail(405, 'Method unavailable.');
       const name = decodeURIComponent(url.pathname.slice(1)) || 'index.html';
       if (!pages.has(name) &&
-          !/^(assets|art)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_. -]+\.(?:png|jpg|webp)$/.test(name))
+          !/^(assets|art)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_. -]+\.(?:png|jpg|webp|svg)$/.test(name))
         fail(404, 'File unavailable.');
       const file = path.join(root, name);
       const stat = await fs.promises.stat(file).catch(() => null);
       if (!stat || !stat.isFile()) fail(404, 'File unavailable.');
+      // An SVG opened on its own is a page on this origin, so it may never run script.
+      if (path.extname(file) === '.svg')
+        res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox");
       res.writeHead(200, {'Content-Type':mime[path.extname(file)], 'Content-Length':stat.size});
       if (req.method === 'HEAD') return res.end();
       const stream = fs.createReadStream(file);
