@@ -15,7 +15,14 @@ test('Bellfounder has a ten-card starter deck, isolated reward pools and three c
  assert.equal(g.run("K.salvage.colorless"),1);
  for(const rarity of [1,2,3])assert.ok(g.run(`POOL[${rarity}].length`)>=3);
  assert.ok(g.run("Object.values(POOLS.bellfounder).flat().every(id=>K[id].h==='bellfounder')"));
- for(let i=0;i<10;i++){assert.equal(g.run('mkShop().cards.length'),7);assert.equal(g.run('cardChoices(0).length'),3);}
+ for(let i=0;i<10;i++){
+  assert.equal(g.run('mkShop().cards.length'),7);
+  for(const tier of ['common','uncommon','elite','study']){
+   const cards=g.json(`cardChoices('${tier}')`);
+   assert.equal(cards.length,3);assert.equal(new Set(cards).size,3);
+   assert.ok(cards.every(id=>g.run(`K[${JSON.stringify(id)}].h==='bellfounder'`)));
+  }
+ }
 });
 test('Temper scales equipment only, caps per battle and never mutates permanent upgrades',()=>{
  const g=game();g.run("G.relics=[];C.p.block=0;bfTemper(99);runCard(mk('bf_hammer',1),C.foes[0])");
