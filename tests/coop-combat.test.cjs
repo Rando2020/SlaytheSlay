@@ -305,3 +305,140 @@ test('rare decision report separates observed picks, skips, pending offers and m
   assert.equal(report.byEncounter.elite.resolved,4);
   assert.equal(run("screen='dead';G.rewardAudit=[{}];endV().includes('data-a=\"rewardreport\"')"),true);
 });
+
+
+
+// Replay tests inject RNG only into an isolated VM, after deterministic run
+// setup. Production randomness, save format and visual RNG are unchanged.
+function seededFight(seed, heroes = ['aether'], foes = ['tick']) {
+  const fixture = launch(heroes);
+  fixture.run(`globalThis.replayRng = ${seed >>> 0}; Math.random=()=>{
+    replayRng = (Math.imul(replayRng,1664525)+1013904223)>>>0;
+    return replayRng/4294967296;
+  }; startCombat(${JSON.stringify(foes)}, 'fight')`);
+  return fixture;
+}
+function replayState(run) {
+  return JSON.parse(run(`JSON.stringify({
+    screen,seat:activeSeat(),hp:G.hp,turn:C.turn,energy:C.energy,
+    player:C.p,foes:C.foes.map(e=>({k:e.k,hp:e.hp,max:e.max,block:e.block,st:e.st,int:e.int,t:e.t})),
+    hand:C.hand.map(c=>[c.id,c.up,c.u]),draw:C.draw.map(c=>[c.id,c.up,c.u]),
+    discard:C.disc.map(c=>[c.id,c.up,c.u]),exhaust:C.exh.map(c=>[c.id,c.up,c.u]),
+    rng:replayRng
+  })`));
+}
+async function replayTurns(seed) {
+  const {run}=seededFight(seed,['aether'],['king']);
+  const trace=[replayState(run)];
+  for(let i=0;i<2;i++){
+    run("C.foes[0].int={a:4}; C.p.block=2");
+    await run('A.end()');
+    trace.push(replayState(run));
+  }
+  return trace;
+}
+
+test('replay 01: same seed reproduces initial state and two enemy rounds', async()=>{
+  assert.deepEqual(await replayTurns(12345),await replayTurns(12345));
+});
+test('replay 02: different seeds change actual encounter HP or dealt cards',()=>{
+  const openings=new Set();
+  for(let seed of [1,123456,987654321,0xffffffff]){
+    const {run}=seededFight(seed);
+    openings.add(run('JSON.stringify([C.foes[0].max,C.hand.map(c=>c.id),C.draw.map(c=>c.id)])'));
+  }
+  assert.ok(openings.size>1,'different seeds produced identical gameplay openings');
+});
+test('replay 03: attack pays energy, deals damage and moves one physical card',async()=>{
+  const {run}=seededFight(123,['aether'],['king']);
+  run("G.relics=[]; C.foes[0].block=0; C.foes[0].hp=C.foes[0].max=9999; C.hand=[mk('strike')]; globalThis.cardUID=C.hand[0].u; C.energy=3");
+  await run('play(0,C.foes[0])');
+  assert.equal(run('C.energy'),2);
+  assert.equal(run('C.foes[0].hp'),9993);
+  assert.equal(run('C.disc.filter(c=>c.u===cardUID).length'),1);
+  assert.equal(run('C.hand.some(c=>c.u===cardUID)'),false);
+});
+test('replay 04: enemy hit consumes personal block before HP',async()=>{
+  const {run}=seededFight(456);
+  run('C.foes[0].int={a:7}; C.p.block=5');
+  const hp=run('G.hp');
+  await run('A.end()');
+  assert.equal(run('G.hp'),hp-2);
+  assert.equal(run('C.foes[0].t'),1);
+  assert.equal(run('C.turn'),2);
+});
+test('replay 05: poison loses HP and decays at start of turn',()=>{
+  const {run}=seededFight(789);
+  run('G.relics=[]; C.p.st.poison=3; C.hand=[]');
+  const hp=run('G.hp');
+  run('startTurn()');
+  assert.equal(run('G.hp'),hp-3);
+  assert.equal(run('C.p.st.poison'),2);
+});
+test('replay 06: ordinary shuffle conserves physical cards and respects hand cap',()=>{
+  const {run}=seededFight(321);
+  run("C.hand=[];C.draw=[];C.disc=Array.from({length:15},()=>mk('strike'));globalThis.originalIDs=C.disc.map(c=>c.u).sort((a,b)=>a-b);draw(20)");
+  assert.equal(run('C.hand.length'),10);
+  assert.equal(run('C.draw.length+C.disc.length'),5);
+  assert.equal(run('JSON.stringify([...C.hand,...C.draw,...C.disc].map(c=>c.u).sort((a,b)=>a-b))===JSON.stringify(originalIDs)'),true);
+});
+test('replay 07: start turn restores normal energy and five-card draw',()=>{
+  const {run}=seededFight(654);
+  run("G.relics=[];C.hand=[];C.draw=Array.from({length:20},()=>mk('strike'));C.disc=[];C.energy=0;startTurn()");
+  assert.equal(run('C.energy'),3);
+  assert.equal(run('C.hand.length'),5);
+});
+test('replay 08: Oathbound draws a divine card within the normal draw budget',()=>{
+  const {run}=seededFight(987,['oath'],['king']);
+  run("G.relics=[];G.oaths=['aurel'];C.hand=[];C.disc=[];C.draw=Array.from({length:20},()=>mk('strike'));C.sanc.aurel=[{...mk('invoke'),tier:1,g:'aurel',dturn:-1}];globalThis.divUID=C.sanc.aurel[0].u;startTurn()");
+  assert.equal(run('C.hand.length'),5);
+  assert.equal(run('C.hand.filter(c=>c.u===divUID).length'),1);
+  assert.equal(run('C.sanc.aurel.length'),0);
+});
+test('replay 09: Twin Covenant conserves both divine instances across draw',()=>{
+  const {run}=seededFight(654321,['oath'],['king']);
+  run("G.relics=['twin'];G.oaths=['aurel','mora'];C.hand=[];C.disc=[];C.draw=Array.from({length:20},()=>mk('strike'));C.sanc.aurel=[{...mk('invoke'),tier:1,g:'aurel',dturn:-1}];C.sanc.mora=[{...mk('invoke'),tier:1,g:'mora',dturn:-1}];globalThis.divIDs=[C.sanc.aurel[0].u,C.sanc.mora[0].u];startTurn()");
+  assert.equal(run('C.hand.length'),5);
+  assert.equal(run('divIDs.every(u=>[...C.hand,...C.sanc.aurel,...C.sanc.mora].filter(c=>c.u===u).length===1)'),true);
+  assert.ok(run('C.hand.some(c=>divIDs.includes(c.u))'));
+});
+test('replay 10: Temper Salvage pays block, creates Brittle, and Cast Off transfers it',async()=>{
+  const {run}=seededFight(77,['bellfounder'],['king']);
+  run("G.relics=[];C.p.st.temper=0;C.p.st.armorDebt=0;C.p.block=1;bfSalvage(3,2);C.hand=[mk('bf_cast_off')];C.energy=3");
+  assert.equal(run('C.p.block'),0);
+  assert.equal(run('C.p.st.temper'),2);
+  assert.equal(run('C.p.st.armorDebt'),2);
+  await run('play(0,C.foes[0])');
+  assert.equal(run('C.p.st.armorDebt'),0);
+  assert.equal(run('C.foes[0].st.armorDebt'),2);
+  assert.equal(run("C.exh.filter(c=>c.id==='bf_cast_off').length"),1);
+});
+test('replay 11: co-op uses the same base HP roll scaled by starting seats',()=>{
+  const solo=seededFight(111,['aether'],['tick','king']).run;
+  const party=seededFight(111,['aether','aether'],['tick','king']).run;
+  assert.deepEqual(JSON.parse(party('JSON.stringify(C.foes.map(e=>e.max))')),
+    JSON.parse(solo('JSON.stringify(C.foes.map(e=>e.max))')).map(hp=>hp*2));
+});
+test('replay 12: same seed and fight produce the same reward choices',()=>{
+  function reward(seed){
+    const {run}=seededFight(seed,['aether'],['tick']);
+    run('winCombat()');
+    assert.equal(run('screen'),'reward');
+    // Compare rendered rewards rather than guessing an internal reward field.
+    return run("document.querySelector('#app').innerHTML");
+  }
+  const a=reward(1234), b=reward(1234);
+  assert.equal(typeof a,'string');
+  assert.ok(a.length>0);
+  assert.equal(a,b);
+});
+test('replay 13: combat fixture does not overwrite the saved map checkpoint',()=>{
+  const {run,storage}=seededFight(444);
+  assert.ok(storage.size>0,'expected a pre-combat checkpoint');
+  const before=Array.from(storage.entries());
+  run("C.p.block=4; C.energy=1");
+  assert.deepEqual(Array.from(storage.entries()),before);
+  const resumed=launch(null,storage).run;
+  resumed('A.cont()');
+  assert.equal(resumed('screen'),'map');
+});
