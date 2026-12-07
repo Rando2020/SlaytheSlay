@@ -1229,7 +1229,8 @@ async function play(i,e,src){if(!C||C.busy||C.lock)return;const c=C.hand[i];if(!
  runCard(c,e);if(k.t!='pow'){if(k.x)exhaust(c);else{const g=retS(c);if(g)C.sanc[g].push(c);else if(!(await sanctify(c)))C.disc.push(c)}}C.lock=false;render();checkWin()}
 function tapFoe(j){if(!C||C.busy||C.lock||C.sel<0)return;const e=C.foes[j];if(e&&e.hp>0)play(C.sel,e)}
 function checkWin(){if(C&&!C.won&&!alive().length){C.won=true;C.busy=true;render();setTimeout(winCombat,1100)}}
-function hitMe(e,a){let d=a+(e.st.str||0);if(e.st.weak)d*=.75;if(C.p.st.vuln)d*=1.5;d=Math.max(0,Math.floor(d))+(C.p.st.armorDebt||0);const ab=Math.min(C.p.block,d);C.p.block-=ab;C.absorbedByFoe??={};C.absorbedByFoe[e.i]=(C.absorbedByFoe[e.i]||0)+ab;let n=d-ab;
+function incomingAttackDamage(a,enemyStatus,playerStatus){let d=a+(enemyStatus.str||0);if(enemyStatus.weak)d*=.75;if(playerStatus.vuln)d*=1.5;return Math.max(0,Math.floor(d))+(playerStatus.armorDebt||0)}
+function hitMe(e,a){const d=incomingAttackDamage(a,e.st,C.p.st);const ab=Math.min(C.p.block,d);C.p.block-=ab;C.absorbedByFoe??={};C.absorbedByFoe[e.i]=(C.absorbedByFoe[e.i]||0)+ab;let n=d-ab;
  if(n>0&&C.p.st.resolve>0){const r=Math.min(n,3+(has('granite')?1:0));n-=r;C.p.st.resolve--;fx('#hero','Resolve -'+r,'o o-orun');if(C.p.st.fort&&C.lfT!=C.turn){C.lfT=C.turn;blk(C.p.st.fort,1)}}
  if(n)C.hurt=true;
  if(ab&&ACT('orun')&&e.hp>0){
@@ -1607,7 +1608,7 @@ const cardArt=(c,hero)=>{
  return ART[KD(c).t];
 };
 function cardV(c,attrs='',cls=''){const k=KD(c),description=k.d(bfUp(c),c),co=cost(c),g=godOf(c),dorm=g&&G&&G.hero=='oath'&&!ACT(g)&&!c.seal&&!c.tmpS;return `<button class="card t-${k.t} r${k.r}${description.length>90?' wordy verbose':description.length>32?' wordy':''}${c.up?' up':''}${g?' g-'+g:''}${c.tier?' tr'+c.tier:''}${dorm?' dorm':''}${K[c.id].m&&!c.tier?' mal':''} ${cls}" ${attrs}>${co>=0?`<span class="cost">${co}</span>`:''}${c.tier?`<span class="tier" title="${TIERN[c.tier]}">T${c.tier}</span>`:''}<span class="nm">${name(c)}</span><span class="art">${cardArt(c,G?.hero)}</span><span class="ds"><span>${keywordText(description)}</span></span><span class="ty">${TN[k.t]}${k.colorless?' · '+keywordText('Colorless'):''}${g?' · '+GODS[g].n:K[c.id].m?' · '+keywordText('Malleable'):''}${dorm?' · '+keywordText('Dormant'):''}</span></button>`}
-function intV(e){const n=e.int,o=[],d0=EN[e.k];if(n.a){const bl=n.slam&&d0.keep?Math.floor(e.block/2):0;let d=n.a+bl+(e.st.str||0);if(e.st.weak)d*=.75;if(C.p.st.vuln)d*=1.5;o.push(`<span class="it a" title="${G.party?'Attacks all living climbers. Damage shown for the active climber.':'Attack'}">${G.party?'All · ':''}${hudIcon("intent-attack",14)}${Math.floor(d)}${n.x>1?'×'+n.x:''}</span>`)}
+function intV(e){const n=e.int,o=[],d0=EN[e.k];if(n.a){const bl=n.slam&&d0.keep?Math.floor(e.block/2):0;const d=incomingAttackDamage(n.a+bl,e.st,C.p.st);o.push(`<span class="it a" title="${G.party?'Attacks all living climbers. Damage shown for the active climber.':'Attack'}">${G.party?'All · ':''}${hudIcon("intent-attack",14)}${d}${n.x>1?'×'+n.x:''}</span>`)}
  if(n.b)o.push(`<span class="it b" title="Block">${hudIcon("intent-block",14)}${n.b}</span>`);if(n.str)o.push(`<span class="it u" title="Buff">${hudIcon("intent-buff",14)}</span>`);if(n.weak||n.vuln||n.poison)o.push(`<span class="it d" title="Debuff">${hudIcon("intent-debuff",14)}${n.poison||''}</span>`);return (n.n?`<span class="iname">${n.n}</span>`:'')+`<span class="irow">${o.join('')}</span>`}
 const relicArtwork={
  heart:'ember-heart',fang:'iron-fang',lantern:'lantern',anchor:'anchor',
