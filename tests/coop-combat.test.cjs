@@ -442,3 +442,20 @@ test('replay 13: combat fixture does not overwrite the saved map checkpoint',()=
   resumed('A.cont()');
   assert.equal(resumed('screen'),'map');
 });
+
+
+test('intent damage matches actual incoming hit including Weak, Vulnerable and Brittle',()=>{
+  const {run}=seededFight(123,['bellfounder'],['king']);
+  run("G.relics=[]; C.p.block=0; C.p.st.vuln=1; C.p.st.armorDebt=3; C.foes[0].st.str=2; C.foes[0].st.weak=1; C.foes[0].int={a:6,x:2}");
+  assert.equal(run('incomingAttackDamage(6,C.foes[0].st,C.p.st)'),12);
+  assert.equal(run("intV(C.foes[0]).includes(hudIcon('intent-attack',14)+'12×2')"),true);
+  const hp=run('G.hp');
+  run('hitMe(C.foes[0],6)');
+  assert.equal(run('G.hp'),hp-12);
+});
+test('shield slam preview includes retained block and active hero Brittle',()=>{
+  const {run}=seededFight(234,['bellfounder'],['warden']);
+  run("G.relics=[]; C.p.st.armorDebt=2; C.foes[0].block=10; C.foes[0].int={a:6,slam:1}");
+  assert.equal(run("intV(C.foes[0]).includes(hudIcon('intent-attack',14)+'13')"),true);
+  assert.equal(run('incomingAttackDamage(6,{str:-9},{armorDebt:2})'),2);
+});
