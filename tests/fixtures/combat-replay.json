@@ -1,0 +1,708 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "orun-reflection-hp-2",
+      "tape": [],
+      "tapeUsed": 0,
+      "actions": [
+        "endTurn"
+      ],
+      "trace": [
+        {
+          "screen": "combat",
+          "hp": 2,
+          "gold": 0,
+          "combat": {
+            "won": false,
+            "turn": 1,
+            "energy": 3,
+            "player": {
+              "block": 10,
+              "st": {}
+            },
+            "hand": [],
+            "draw": [],
+            "discard": [],
+            "exhausted": [],
+            "sanctums": {
+              "aurel": [],
+              "orun": [],
+              "mora": [],
+              "varran": []
+            },
+            "foes": [
+              {
+                "id": "king",
+                "hp": 2,
+                "block": 0,
+                "statuses": {},
+                "intent": {
+                  "a": 12
+                }
+              }
+            ]
+          }
+        },
+        {
+          "screen": "dead",
+          "hp": 0,
+          "gold": 0,
+          "combat": null
+        }
+      ]
+    },
+    {
+      "id": "orun-reflection-hp-3",
+      "tape": [],
+      "tapeUsed": 0,
+      "actions": [
+        "endTurn"
+      ],
+      "trace": [
+        {
+          "screen": "combat",
+          "hp": 3,
+          "gold": 0,
+          "combat": {
+            "won": false,
+            "turn": 1,
+            "energy": 3,
+            "player": {
+              "block": 10,
+              "st": {}
+            },
+            "hand": [],
+            "draw": [],
+            "discard": [],
+            "exhausted": [],
+            "sanctums": {
+              "aurel": [],
+              "orun": [],
+              "mora": [],
+              "varran": []
+            },
+            "foes": [
+              {
+                "id": "king",
+                "hp": 2,
+                "block": 0,
+                "statuses": {},
+                "intent": {
+                  "a": 12
+                }
+              }
+            ]
+          }
+        },
+        {
+          "screen": "combat",
+          "hp": 1,
+          "gold": 0,
+          "combat": {
+            "won": true,
+            "turn": 1,
+            "energy": 3,
+            "player": {
+              "block": 0,
+              "st": {}
+            },
+            "hand": [],
+            "draw": [],
+            "discard": [],
+            "exhausted": [],
+            "sanctums": {
+              "aurel": [],
+              "orun": [],
+              "mora": [],
+              "varran": []
+            },
+            "foes": [
+              {
+                "id": "king",
+                "hp": 0,
+                "block": 0,
+                "statuses": {},
+                "intent": {
+                  "a": 12
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reshuffle-draw",
+      "tape": [
+        0.1,
+        0.9,
+        0.4
+      ],
+      "tapeUsed": 3,
+      "actions": [
+        "draw(3)"
+      ],
+      "trace": [
+        {
+          "screen": "combat",
+          "hp": 20,
+          "gold": 0,
+          "combat": {
+            "won": false,
+            "turn": 1,
+            "energy": 3,
+            "player": {
+              "block": 0,
+              "st": {}
+            },
+            "hand": [],
+            "draw": [],
+            "discard": [
+              {
+                "id": "strike",
+                "u": 1,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              },
+              {
+                "id": "guard",
+                "u": 2,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              },
+              {
+                "id": "strike",
+                "u": 3,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              },
+              {
+                "id": "guard",
+                "u": 4,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "exhausted": [],
+            "sanctums": {
+              "aurel": [],
+              "orun": [],
+              "mora": [],
+              "varran": []
+            },
+            "foes": [
+              {
+                "id": "king",
+                "hp": 30,
+                "block": 0,
+                "statuses": {},
+                "intent": {
+                  "a": 12
+                }
+              }
+            ]
+          }
+        },
+        {
+          "screen": "combat",
+          "hp": 20,
+          "gold": 0,
+          "combat": {
+            "won": false,
+            "turn": 1,
+            "energy": 3,
+            "player": {
+              "block": 0,
+              "st": {}
+            },
+            "hand": [
+              {
+                "id": "strike",
+                "u": 1,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              },
+              {
+                "id": "strike",
+                "u": 3,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              },
+              {
+                "id": "guard",
+                "u": 4,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "draw": [
+              {
+                "id": "guard",
+                "u": 2,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "discard": [],
+            "exhausted": [],
+            "sanctums": {
+              "aurel": [],
+              "orun": [],
+              "mora": [],
+              "varran": []
+            },
+            "foes": [
+              {
+                "id": "king",
+                "hp": 30,
+                "block": 0,
+                "statuses": {},
+                "intent": {
+                  "a": 12
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mora-penance-1",
+      "tape": [],
+      "tapeUsed": 0,
+      "actions": [
+        "play hand[0], choose strike"
+      ],
+      "trace": [
+        {
+          "screen": "combat",
+          "hp": 20,
+          "gold": 0,
+          "combat": {
+            "won": false,
+            "turn": 1,
+            "energy": 3,
+            "player": {
+              "block": 0,
+              "st": {}
+            },
+            "hand": [
+              {
+                "id": "penance",
+                "u": 1,
+                "up": 0,
+                "tier": 1,
+                "g": "mora"
+              },
+              {
+                "id": "strike",
+                "u": 2,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "draw": [
+              {
+                "id": "guard",
+                "u": 3,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              },
+              {
+                "id": "guard",
+                "u": 4,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "discard": [],
+            "exhausted": [],
+            "sanctums": {
+              "aurel": [],
+              "orun": [],
+              "mora": [],
+              "varran": []
+            },
+            "foes": [
+              {
+                "id": "king",
+                "hp": 30,
+                "block": 0,
+                "statuses": {},
+                "intent": {
+                  "a": 12
+                }
+              }
+            ]
+          }
+        },
+        {
+          "screen": "combat",
+          "hp": 20,
+          "gold": 0,
+          "combat": {
+            "won": false,
+            "turn": 1,
+            "energy": 3,
+            "player": {
+              "block": 0,
+              "st": {}
+            },
+            "hand": [
+              {
+                "id": "guard",
+                "u": 4,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "draw": [
+              {
+                "id": "guard",
+                "u": 3,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "discard": [],
+            "exhausted": [
+              {
+                "id": "strike",
+                "u": 2,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "sanctums": {
+              "aurel": [],
+              "orun": [],
+              "mora": [
+                {
+                  "id": "penance",
+                  "u": 1,
+                  "up": 0,
+                  "tier": 1,
+                  "g": "mora"
+                }
+              ],
+              "varran": []
+            },
+            "foes": [
+              {
+                "id": "king",
+                "hp": 27,
+                "block": 0,
+                "statuses": {},
+                "intent": {
+                  "a": 12
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mora-penance-2",
+      "tape": [],
+      "tapeUsed": 0,
+      "actions": [
+        "play hand[0], choose strike"
+      ],
+      "trace": [
+        {
+          "screen": "combat",
+          "hp": 20,
+          "gold": 0,
+          "combat": {
+            "won": false,
+            "turn": 1,
+            "energy": 3,
+            "player": {
+              "block": 0,
+              "st": {}
+            },
+            "hand": [
+              {
+                "id": "penance",
+                "u": 1,
+                "up": 0,
+                "tier": 2,
+                "g": "mora"
+              },
+              {
+                "id": "strike",
+                "u": 2,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "draw": [
+              {
+                "id": "guard",
+                "u": 3,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              },
+              {
+                "id": "guard",
+                "u": 4,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "discard": [],
+            "exhausted": [],
+            "sanctums": {
+              "aurel": [],
+              "orun": [],
+              "mora": [],
+              "varran": []
+            },
+            "foes": [
+              {
+                "id": "king",
+                "hp": 30,
+                "block": 0,
+                "statuses": {},
+                "intent": {
+                  "a": 12
+                }
+              }
+            ]
+          }
+        },
+        {
+          "screen": "combat",
+          "hp": 20,
+          "gold": 0,
+          "combat": {
+            "won": false,
+            "turn": 1,
+            "energy": 3,
+            "player": {
+              "block": 0,
+              "st": {
+                "soul": 1
+              }
+            },
+            "hand": [
+              {
+                "id": "guard",
+                "u": 4,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "draw": [
+              {
+                "id": "guard",
+                "u": 3,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "discard": [],
+            "exhausted": [
+              {
+                "id": "strike",
+                "u": 2,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "sanctums": {
+              "aurel": [],
+              "orun": [],
+              "mora": [
+                {
+                  "id": "penance",
+                  "u": 1,
+                  "up": 0,
+                  "tier": 2,
+                  "g": "mora"
+                }
+              ],
+              "varran": []
+            },
+            "foes": [
+              {
+                "id": "king",
+                "hp": 27,
+                "block": 0,
+                "statuses": {},
+                "intent": {
+                  "a": 12
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mora-penance-3",
+      "tape": [],
+      "tapeUsed": 0,
+      "actions": [
+        "play hand[0], choose strike"
+      ],
+      "trace": [
+        {
+          "screen": "combat",
+          "hp": 20,
+          "gold": 0,
+          "combat": {
+            "won": false,
+            "turn": 1,
+            "energy": 3,
+            "player": {
+              "block": 0,
+              "st": {}
+            },
+            "hand": [
+              {
+                "id": "penance",
+                "u": 1,
+                "up": 0,
+                "tier": 3,
+                "g": "mora"
+              },
+              {
+                "id": "strike",
+                "u": 2,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "draw": [
+              {
+                "id": "guard",
+                "u": 3,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              },
+              {
+                "id": "guard",
+                "u": 4,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "discard": [],
+            "exhausted": [],
+            "sanctums": {
+              "aurel": [],
+              "orun": [],
+              "mora": [],
+              "varran": []
+            },
+            "foes": [
+              {
+                "id": "king",
+                "hp": 30,
+                "block": 0,
+                "statuses": {},
+                "intent": {
+                  "a": 12
+                }
+              }
+            ]
+          }
+        },
+        {
+          "screen": "combat",
+          "hp": 20,
+          "gold": 0,
+          "combat": {
+            "won": false,
+            "turn": 1,
+            "energy": 3,
+            "player": {
+              "block": 0,
+              "st": {
+                "soul": 1
+              }
+            },
+            "hand": [
+              {
+                "id": "guard",
+                "u": 4,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              },
+              {
+                "id": "guard",
+                "u": 3,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "draw": [],
+            "discard": [],
+            "exhausted": [
+              {
+                "id": "strike",
+                "u": 2,
+                "up": 0,
+                "tier": 0,
+                "g": null
+              }
+            ],
+            "sanctums": {
+              "aurel": [],
+              "orun": [],
+              "mora": [
+                {
+                  "id": "penance",
+                  "u": 1,
+                  "up": 0,
+                  "tier": 3,
+                  "g": "mora"
+                }
+              ],
+              "varran": []
+            },
+            "foes": [
+              {
+                "id": "king",
+                "hp": 27,
+                "block": 0,
+                "statuses": {},
+                "intent": {
+                  "a": 12
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

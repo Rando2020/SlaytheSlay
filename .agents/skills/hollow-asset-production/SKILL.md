@@ -19,3 +19,13 @@ Inspired by [Scenario Skills](https://github.com/scenario-labs/skills). Use the 
 Publish one reusable asset manifest and QA checklist; pilot it on one existing enemy with source art, parts, idle/attack/hurt/death checks, registry mapping and in-game capture. Record pass/fail/not tested for original preservation, orientation, alpha, joints, loop, anticipation, impact, ground, death and combat validation. Require all applicable checks before marking production-ready.
 
 Optional upstream modules: scenario-game-assets, scenario-sprite-animation, scenario-multi-reference, scenario-consistency, scenario-asset-analysis, scenario-quality-gate. Scenario MCP is required for upstream service generation; do not require it for the existing local art workflow or incur costs without approval.
+
+## Reviewed reference and export checks
+
+See [pinned Scenario source/license review](../../../docs/skills-radar-2026-12.md). No Scenario service or paid generation is installed or enabled.
+
+Assign each reference one job: identity, pose, painterly texture, palette, light or composition. Record its source path and digest and state what must not transfer. Review every result for reference leakage (unwanted faces, props, logos or colors) and preserve approved proportions and faction identity.
+
+Inspect cutout alpha against light and dark backgrounds for halos and joint gaps. Preserve the existing screen-blended FX convention: those images intentionally have black backgrounds and must not all be converted to transparent cutouts. Follow each asset class's current dimensions, crop, pivot, scale, facing and registry mapping, instead of imposing one export size across assets.
+
+Validate anticipation, impact, recovery, grounding, draw order and loop seam in the appropriate rig lab at gameplay scale. Record unchecked poses and missing reference evidence. The December 8 local pilot sampled the knight's idle/attack/hit/death states, checked its 20 transparent WebPs, tested rig-edit persistence/reset and captured its live encounter. Frame-accurate combat impact synchronization and a continuous all-frame joint/grounding review remain open. See [validation evidence](../../../docs/validation-2026-12-08.md); do not infer production readiness from sampled images.

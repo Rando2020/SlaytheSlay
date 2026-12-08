@@ -18,3 +18,11 @@ Inspired by [REA Games](https://github.com/erkamyaman/rea-games), adapted for ou
 ## First measurable deliverable
 
 Create a deterministic regression suite with at least 12 named cases: attack/block, enemy intent, status expiry, card pile conservation, energy/draw limits, Oathbound Divine Draw and Sanctum return, dual oath, Temper upgrade/Salvage/Brittle interactions (use actual current IDs/rules), co-op damage and scaling, rewards, and save isolation. Include same-seed replay and different-seed behavior. If a mechanic is absent, mark it blocked instead of fabricating it. Target 100% pass in the executed suite; document coverage gaps. Keep replay fixture format small and versioned. This is an acceptance target, not an existing test result.
+
+## Reviewed replay pilot
+
+See [pinned upstream/license review](../../../docs/skills-radar-2026-12.md) and [replay scope](../../../docs/combat-replay.md). The REA Games runtime is not installed.
+
+Run `node --test tests/replay-contracts.test.cjs tests/combat-replay.test.cjs` for the twelve-area recorded replay suite plus the original six characterization cases and three in-memory defect checks. Fixtures are observed from real game logic and independently checked against rule assertions. Balance-baseline acceptance remains a reviewer decision. Do not regenerate fixtures during test execution or approve a balance change merely because the candidate matches itself.
+
+The twelve-area target now includes dual oaths, upgraded Temper/Salvage/Brittle interactions, co-op phase/scaling, rewards and save isolation/roundtrip. Every new case compares ordered normalized gameplay state and exact RNG consumption with a recorded fixture and replays its recorded tape. Changed seeds must change actual card order; truncated tapes must fail. This is sampled contract coverage, not exhaustive full-run or combinatorial proof. Mutation evidence requires an actual state mismatch after execution, not a crash. Preserve production RNG and player saves. See [validation evidence](../../../docs/validation-2026-12-08.md).
