@@ -1,0 +1,362 @@
+[
+  {
+    "path": "assets\\enemies\\cathedralknight\\attack.webp",
+    "sha256": "9808b00eaec776945a5791424e2c262d56d86704db6a265533e335e326d92573",
+    "dimensions": [
+      1590,
+      1060
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      123,
+      320,
+      1428,
+      965
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\belt.webp",
+    "sha256": "26ef4e609e1acc498a8ae7a2ecf0ed8bf38195ae5dc992ea87772904c2f9cb5a",
+    "dimensions": [
+      168,
+      121
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      168,
+      121
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\cape.webp",
+    "sha256": "b713f18ee28412c0eba52371d7b8555fe7006236e052c395bd532da913ff3df3",
+    "dimensions": [
+      418,
+      628
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      418,
+      628
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\far_boot.webp",
+    "sha256": "4ad8e0388b4dbe4bdb682bca6777153b202c61a96a306300fdac9ff0ccab84e2",
+    "dimensions": [
+      122,
+      265
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      122,
+      265
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\far_grip.webp",
+    "sha256": "5c5fff2d2c458a87fe202e56dea6de73b0dddb87d0da58f282e21f2efcef72ba",
+    "dimensions": [
+      54,
+      44
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      54,
+      44
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\far_lower.webp",
+    "sha256": "1d018201de52c7db3559d33c88dd710a0fc54fb27ee0d2fd49dd2b11462f8515",
+    "dimensions": [
+      113,
+      117
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      1,
+      19,
+      112,
+      116
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\far_thigh.webp",
+    "sha256": "9cc7d8bf86847695216ac983e1a6c75341c278d6027098d66db0f29420e54807",
+    "dimensions": [
+      94,
+      136
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      94,
+      136
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\far_upper.webp",
+    "sha256": "3f80387bb3044cc8a585c929c4d13425735c41e5ed10c469f431ff4b409074a4",
+    "dimensions": [
+      95,
+      142
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      6,
+      3,
+      87,
+      139
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\halo.webp",
+    "sha256": "3f2a6edbea620b5b66808680b77a8047dfac65a509384fdd579aa1066bae23a4",
+    "dimensions": [
+      208,
+      178
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      208,
+      178
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\head.webp",
+    "sha256": "fdd44beabcd7493984fede448fbbae8bea0b72cb5c52ad0b345c6b3ec16f203e",
+    "dimensions": [
+      280,
+      199
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      280,
+      199
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\hurt.webp",
+    "sha256": "bb010cd191dcab069a6597a5fef00518c1817e8ff7eeeecc3e199be880c09b41",
+    "dimensions": [
+      1590,
+      1060
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      551,
+      166,
+      1195,
+      965
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\near_boot.webp",
+    "sha256": "6bb143d5293c27ffca35d99627dedac261b3d4848ba91e8f1f9ebd824598767d",
+    "dimensions": [
+      120,
+      286
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      120,
+      286
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\near_grip.webp",
+    "sha256": "23b76b1de3750cc5145b62250e645097fbc6490c997596c4437f9feab264f669",
+    "dimensions": [
+      50,
+      57
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      50,
+      57
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\near_lower.webp",
+    "sha256": "efbc2d4fa707172e4930ac3ec979b6d5deaca59a0e8dc36e0f7ab1283b2e26aa",
+    "dimensions": [
+      227,
+      218
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      32,
+      53,
+      209,
+      176
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\near_thigh.webp",
+    "sha256": "526051c937d0b09d3ca81feb8f5aa337107337ec2036e278e4d917d34f8ef4e0",
+    "dimensions": [
+      90,
+      163
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      90,
+      163
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\near_upper.webp",
+    "sha256": "1855bcc6981fe2a4f168a1d8d9f3a8e84c5c082a8b20b98e75b65f10735c3521",
+    "dimensions": [
+      145,
+      231
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      11,
+      9,
+      125,
+      224
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\ribbon.webp",
+    "sha256": "0d42414633de2fd574492f2918ca95f62911ab182a51b2a61cd0025845a39650",
+    "dimensions": [
+      62,
+      375
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      62,
+      375
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\spear.webp",
+    "sha256": "6f71399d27b97252f7dbccc623725d6ac108f186352130ca8ea457244c1f01ce",
+    "dimensions": [
+      603,
+      1002
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      93,
+      30,
+      520,
+      958
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\tabard.webp",
+    "sha256": "33b5026444fdbfc9a61d0fc630cd2304f4cbb96a87e28125eb441a2c46277131",
+    "dimensions": [
+      104,
+      448
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      104,
+      448
+    ]
+  },
+  {
+    "path": "assets\\enemies\\cathedralknight\\torso.webp",
+    "sha256": "fd1c4a8cd37c24c867a1c1d4f96bff5faa9f936118a031fe612f48e0c16e3491",
+    "dimensions": [
+      210,
+      234
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "bounds": [
+      0,
+      0,
+      210,
+      234
+    ]
+  }
+]

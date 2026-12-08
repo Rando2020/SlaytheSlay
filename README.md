@@ -137,3 +137,11 @@ text, name or ID. The artwork filter separates loaded illustrations, shared icon
 text placeholders and failed image loads. The gallery also shows each mapped file.
 
 Open [Map Lab](map-lab.html) to inspect the production Act I renderer. See [navigation and encounter saves](docs/map/README.md).
+
+## Agent workflows
+
+Project-scoped instructions live in `.agents/skills/`. Read [Skills Radar adoption](docs/skills-radar-2026-12.md) for reviewed sources, licenses, scope and unvalidated runtime capabilities.
+
+## December 8 validation and usage
+
+See [current validation results and open gates](docs/validation-2026-12-08.md) and [copyable skill prompts](docs/skill-prompts.md). Changes remain in draft PRs; static compatibility and quality results do not establish live agent effectiveness.

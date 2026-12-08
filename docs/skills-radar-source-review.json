@@ -1,0 +1,47 @@
+{
+  "reviewed_at": "2026-12-07",
+  "project_base": "4fc839925019be42262121882f06f8c442a73efd",
+  "upstreams": [
+    {
+      "repository": "erkamyaman/rea-games",
+      "commit": "7b4d10e8194cb805695c0ddebd5c28736614c47e",
+      "inspected_files": [
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "c4b22dbd66a8b647ba01b404ff74310b3d509191"
+        },
+        {
+          "path": "package.json",
+          "git_blob_sha": "d53a76a2579dbee45caf7740b909478755389d5b"
+        },
+        {
+          "path": "skills/rea-games/SKILL.md",
+          "git_blob_sha": "a1d44a0670b1a088870dda6ee3f04dceb1a4df22"
+        }
+      ],
+      "execution": "not executed",
+      "dependency_audit": "not complete"
+    },
+    {
+      "repository": "scenario-labs/skills",
+      "commit": "65cdc363ac004173c644c0758265946c1fcdef22",
+      "inspected_files": [
+        {
+          "path": "LICENSE",
+          "git_blob_sha": "05676553d9d10a0effff673b507b4fcfed652c17"
+        },
+        {
+          "path": "skills/scenario-image-editing/SKILL.md",
+          "git_blob_sha": "99dce87113db14d2b0261c34b8e1251dad67d7c6"
+        },
+        {
+          "path": "skills/scenario-multi-reference/SKILL.md",
+          "git_blob_sha": "e8e2a68230db2facd39b269169dbc46a5ca67a9a"
+        }
+      ],
+      "execution": "not executed",
+      "dependency_audit": "not complete"
+    }
+  ],
+  "original_gameplay_baseline": "2ad024f8d7f51f40aa2a54141577508ecfaa893f"
+}
