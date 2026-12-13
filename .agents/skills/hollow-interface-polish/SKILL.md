@@ -16,3 +16,8 @@ Inspired by [Unslop Anything](https://github.com/Pacheche/unslop-anything). Pres
 ## First measurable deliverable
 
 Before/after audit for class selection, combat and merchant at desktop and phone sizes: at least six matched screen pairs after actual changes, severity-ranked findings, readable card/tooltip states, no unintended clipping or blocked input, and documented keyboard/touch checks. Mark untested states explicitly. Extend to other screens only after the pilot.
+
+
+## Ibelick design and motion-performance overlay (2026-12-13)
+
+Borrow the **audit process**, not competing UI primitives: first create a `DESIGN.md` from actual colors, materials, font sizes, bevels and spacing, then use `improve-ui` and `fixing-motion-performance` principles on the existing screens. Prefer transforms/opacity over per-frame layout updates, avoid expensive full-screen blur on mobile, respect reduced-motion, and measure frame budget using the browser's profiler. Observe card hitboxes, focus, overlays, character rig performance and merchant transitions. Preserve painterly identity. Do not install UI dependencies or claim frame rates without measuring.
