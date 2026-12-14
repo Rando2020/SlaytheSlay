@@ -1,6 +1,6 @@
 import {createPlaytester} from './combat-playtester.mjs';
 
-export function mountLab({heroes, gods, enemies, encounters, start, snapshot, mechanics}) {
+export function mountLab({heroes, gods, enemies, encounters, previewBlessing, start, snapshot, mechanics}) {
   const params = new URLSearchParams(location.search);
   const panel = document.createElement('details');
   panel.id = 'combat-lab';
@@ -9,6 +9,7 @@ export function mountLab({heroes, gods, enemies, encounters, start, snapshot, me
       <input type="hidden" name="dev" value="combat">
       <label>Hero<select name="hero"></select></label>
       <label>Oath<select name="oath"></select></label>
+      <button type="button" id="lab-bless">Preview Sanctification</button>
       <label>Encounter<select name="encounter"></select></label>
       <label>Floor<input name="floor" type="number" min="1" max="13" required></label>
       <button type="submit">Launch fresh encounter</button>
@@ -43,6 +44,12 @@ export function mountLab({heroes, gods, enemies, encounters, start, snapshot, me
   populate(fields.encounter, setups, setups[0][0]);
   const floor = Number(params.get('floor'));
   fields.floor.value = Number.isInteger(floor) && floor >= 1 && floor <= 13 ? floor : 1;
+  const preview = panel.querySelector("#lab-bless");
+  preview.onclick = async () => {
+    preview.disabled = true;
+    try { await previewBlessing(fields.oath.value || "aurel"); }
+    finally { preview.disabled = false; }
+  };
   const syncHero = () => { fields.oath.disabled = fields.hero.value !== 'oath'; };
   fields.hero.addEventListener('change', syncHero);
   syncHero();
