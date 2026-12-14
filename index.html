@@ -72,6 +72,7 @@ h1,h2,h3{font-family:Cinzel,serif;line-height:1.05;margin:0;text-wrap:balance;fo
 .amb.leaf{mix-blend-mode:normal;z-index:2;animation-duration:11s;animation-timing-function:linear;animation-direction:normal;filter:brightness(.85) drop-shadow(0 4px 4px #0006)}
 @keyframes drift{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
 @keyframes drift2{from{transform:translateX(6%) scale(1.05)}to{transform:translateX(-8%)}}
+@keyframes sway{from{transform:translate(-9%,-5%) rotate(-5deg)}to{transform:translate(9%,6%) rotate(5deg)}}
 @keyframes pulse{from{opacity:calc(var(--o)*.5)}to{opacity:var(--o)}}
 @keyframes pulse2{0%,100%{opacity:calc(var(--o)*.6)}50%{opacity:var(--o)}}
 @keyframes float{from{transform:translateY(6px)}to{transform:translateY(-12px) scale(1.04)}}
@@ -589,9 +590,9 @@ const PROPS={
 2:{mid:[['b00',6,36,40],['b05',90,37,28],['b11',73,38,18]],fg:[['b15',4,-6,20],['b24',96,-4,22],['a13',8,'t',38],['a03',93,'t',44]]}};
 const AMB={
 all:[['smoke',24,56,72,'drift',.42,30],['smoke_b',80,60,60,'drift2',.32,38]],
-0:[['rays',4,6,58,'pulse',.8,9],['dapple',48,80,54,'pulse2',.3,14]],
-1:[['rays',96,6,52,'pulse',.6,11,1],['shrooms',9,62,15,'pulse2',.85,6]],
-2:[['rain',50,8,100,'rain',.5,1.4],['pillar',89,24,13,'pulse',.9,2.6],['smoke',52,46,90,'drift2',.35,34]]};
+0:[['rays',4,6,58,'pulse',.8,9],['dapple',48,80,54,'pulse2',.3,14],['motes_gold',13,47,14,'sway',.85,17]],
+1:[['rays',96,6,52,'pulse',.6,11,1],['shrooms',9,62,15,'pulse2',.85,6],['moths',63,34,8,'sway',.7,13],['moths',29,26,6,'sway',.5,16,1]],
+2:[['rain',50,8,100,'rain',.5,1.4],['pillar',89,24,13,'pulse',.9,2.6],['smoke',52,46,90,'drift2',.35,34],['petals',77,22,12,'sway',.8,19],['petals',36,33,8,'sway',.6,23,1]]};
 const ambV=(f,now)=>[...AMB.all,...AMB[biome(f)]].map(([n,x,y,w,a,o,d,flip])=>{const alt=!['rain','pulse2'].includes(a),cyc=alt?d*2:d;return `<img class="amb" src="assets/fx/${n}.webp" alt="" style="left:${x}%;top:${y}%;width:${w}%;--o:${o};opacity:${o};${flip?'scale:-1 1;':''}animation:${a} ${d}s ${a=='rain'?'linear':'ease-in-out'} -${((now/1000)%cyc).toFixed(2)}s infinite ${alt?'alternate':'normal'}">`}).join('')+(biome(f)==2?`<div class="bolt" style="animation-delay:-${((now/1000)%11).toFixed(2)}s"></div>`:'');
 const propV=([n,x,b,h])=>`<img class="prop" src="assets/props/${n}.webp" alt="" style="left:${x}%;${b=='t'?'top:-4%':'bottom:'+b+'%'};height:${h}%">`;
 function scene(f){const P=PROPS[biome(f)];let emb='';for(let i=0;i<14;i++)emb+=`<circle class="emb" cx="${(i*83+20)%400}" cy="${200+(i*29)%50}" r="${1+(i%3)*.6}" fill="${i%3?'#c9a2ff':'#ffd98a'}" style="animation-delay:-${(i*.61).toFixed(2)}s"/>`;
