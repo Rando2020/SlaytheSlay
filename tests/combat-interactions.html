@@ -32,6 +32,11 @@ async function runAether() {
     if (index < 0) throw Error('Expected action missing on ' + state.screen);
     state = await lab.act(state.revision, index);
   };
+  // Some starter cards pause mid-play for an optional choice (for example, discard for bonus damage).
+  // Take the Skip option so the card finishes resolving before the checks run.
+  const settle = async () => {
+    while (state.screen === 'combat' && state.dialog && state.actions.some(a => a.action === 'mclose')) await act(a => a.action === 'mclose');
+  };
   const initial = state.revision;
   await act(a => a.action === 'deck');
   check(state.dialog && state.actions.every(a => a.action === 'mclose'), 'Deck picker restricts available actions');
@@ -48,10 +53,12 @@ async function runAether() {
     const defend = a => a.type === 'play' && state.hand.find(c => c.uid === a.uid)?.id === 'defend';
     if (!blocked && state.actions.some(defend)) {
       await act(defend);
+      await settle();
       check(state.block > before.block && state.energy === before.energy - 1, 'Defend spends energy and gains block');
       blocked = true;
     } else if (state.actions.some(attack)) {
       await act(attack);
+      await settle();
       if (!struck) {
         check(state.enemies[foe].hp + state.enemies[foe].block < before.enemies[foe].hp + before.enemies[foe].block
           && state.enemies[1-foe].hp === before.enemies[1-foe].hp, 'Attack resolves on the chosen enemy');
@@ -59,6 +66,7 @@ async function runAether() {
       }
     } else {
       await act(a => a.type === 'endTurn');
+      await settle();
       if (state.screen === 'combat') check(state.turn === before.turn + 1, 'Enemy turn resolves and advances the turn');
     }
   }
