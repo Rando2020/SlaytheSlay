@@ -24,7 +24,7 @@ function harness(){
     foes:[{i:0,k:'king',hp:30,block:0,st:{},t:0,int:{}}]};
    combatParty=[C];return {G,C};
   };
-  return {setup,endTurn,play,reqMsg,resolveCh,KD,screen:()=>screen,
+  return {setup,sanctify,endTurn,play,reqMsg,resolveCh,KD,screen:()=>screen,
    choose(fn){pickP=fn;},state:()=>C};
  })()`,context);
  return {...api,timers};
@@ -97,4 +97,18 @@ test('Condemnation still applies self-Vulnerable without Anointed',()=>{
  const h=harness(),{C}=h.setup('aurel');const e=C.foes[0];
  h.KD({id:'condemn'}).f(true,e);
  assert.equal(e.st.vuln,3);assert.equal(C.p.st.vuln,1);assert.equal(C.p.block,0);
+});
+
+test('Reduced motion keeps the correct Sanctum and grants only one blessing',async()=>{
+ for(const god of ['aurel','varran','orun','mora']){
+  const api=harness(),{G,C}=api.setup(god);
+  const card={id:'lay',u:9};
+  G.deck=Array.from({length:8},(_,u)=>({id:'guard',u}));
+  G.deck.push({...card});
+  assert.equal(await api.sanctify(card),true);
+  assert.equal(card.g,god);
+  assert.equal(G.deck.at(-1).tier,1);
+  assert.equal(await api.sanctify(card),false);
+  assert.equal(C.sanc[god].length,1);
+ }
 });
