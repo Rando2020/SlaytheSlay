@@ -194,7 +194,7 @@ h1,h2,h3{font-family:Cinzel,serif;line-height:1.05;margin:0;text-wrap:balance;fo
 @keyframes ban{0%{opacity:0;transform:scaleY(.15)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .6s ease-in-out infinite alternate}
 /* cards */
-.card{position:relative;flex:none;container-type:inline-size;width:clamp(124px,36vw,168px);height:auto;aspect-ratio:25/38;border-radius:11px;border:0;padding:0;background:var(--card);color:var(--cardink);box-shadow:0 8px 16px #000a,inset 0 0 0 3px var(--tc);display:flex;flex-direction:column;text-align:center;transition:transform .15s;scroll-snap-align:center}
+.card{position:relative;flex:none;align-self:center;container-type:inline-size;width:clamp(124px,36vw,168px);height:auto;aspect-ratio:25/38;border-radius:11px;border:0;padding:0;background:var(--card);color:var(--cardink);box-shadow:0 8px 16px #000a,inset 0 0 0 3px var(--tc);display:flex;flex-direction:column;text-align:center;transition:transform .15s;scroll-snap-align:center}
 .card.t-atk{--tc:#c4452c}.card.t-skl{--tc:#3c8b7c}.card.t-pow{--tc:#c4962a}.card.t-curse{--tc:#5d4b62;background:#d6cbd6}
 .card .cost{position:absolute;top:-8px;left:-8px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb391,var(--ember) 60%,#9a2810);color:#1a0d09;font:800 16px Cinzel,serif;display:grid;place-items:center;border:2px solid #1a0d09}
 .card .nm{font:800 12.5px/1.1 Cinzel,serif;padding:11px 8px 3px;min-height:34px;display:grid;place-items:center}
@@ -308,14 +308,12 @@ h1,h2,h3{font-family:Cinzel,serif;line-height:1.05;margin:0;text-wrap:balance;fo
 /* Slice the painted frame at its opening so the bronze rim follows the larger art. */
 .card:is(.t-atk,.t-skl,.t-pow,.t-curse){
  background:transparent;border-image-source:var(--face);
- border-image-slice:136 36 312 fill;border-image-width:18% 8.49% calc(82% - var(--art-height,46%));
+ border-image-slice:136 36 312 fill;border-image-width:18% 8.49% 36%;
 }
 .card .nm{height:18%;min-height:0;flex:none;padding:3px 10px 1px;font-size:14px}
 .card .ds{padding:4px 8px;font-size:14px}
 
-.card .art{margin:0 8.49%;height:var(--art-height,46%);flex:none;overflow:hidden}
-.card.wordy{--art-height:30%}
-.card.verbose{--art-height:16%}
+.card .art{margin:0 8.49%;height:46%;grid-template:100% / 100%;flex:none;overflow:hidden}
 .card .art>*{pointer-events:none}
 .card .art img{width:100%;height:100%;object-fit:cover}
 .hud-icon{vertical-align:middle;object-fit:contain}
@@ -330,9 +328,11 @@ h1,h2,h3{font-family:Cinzel,serif;line-height:1.05;margin:0;text-wrap:balance;fo
 .card .cost{width:clamp(24px,20cqw,60px);height:auto;aspect-ratio:1;font-size:clamp(14px,11cqw,32px)}
 .card .tier{font-size:clamp(11px,8cqw,24px);height:auto;min-height:1.7em}
 .card .art>svg{width:28cqw;height:80%;max-height:28cqw}
-.card.wordy .ds{font-size:clamp(11px,8.5cqw,28px)}
-@media(max-width:600px),(max-height:600px){.card.wordy:not(.verbose){--art-height:22%}}
-@container (max-width:126px){.card .ds{padding-block:0}.wordy .ds{padding:1px 4px;line-height:1.08}}
+.card .nm,.card .ds,.card .ty{display:flex;flex-direction:column;align-items:center;min-height:0;overflow-wrap:anywhere}
+.card .nm>span,.card .ds>span,.card .ty>span{margin:auto;flex:none;width:100%}
+.card .ds{line-height:1.1}
+.card .ty{height:9%;flex:none;line-height:1.05;padding-bottom:1cqw}
+@container (max-width:126px){.card .ds{padding:0 4px}}
 /* Deck inspection during combat does not inherit the map and reward screen zoom. */
 body:has(#app>.stage) #modal .card{width:clamp(124px,min(36vw,23dvh),360px)}
 
@@ -1656,7 +1656,26 @@ const cardArt=(c,hero)=>{
  }
  return ART[KD(c).t];
 };
-function cardV(c,attrs='',cls=''){const k=KD(c),description=k.d(bfUp(c),c),co=cost(c),g=godOf(c),dorm=g&&G&&G.hero=='oath'&&!ACT(g)&&!c.seal&&!c.tmpS;return `<button class="card t-${k.t} r${k.r}${description.length>90?' wordy verbose':description.length>32?' wordy':''}${c.up?' up':''}${g?' g-'+g:''}${c.tier?' tr'+c.tier:''}${dorm?' dorm':''}${K[c.id].m&&!c.tier?' mal':''} ${cls}" ${attrs}>${co>=0?`<span class="cost">${co}</span>`:''}${c.tier?`<span class="tier" title="${TIERN[c.tier]}">T${c.tier}</span>`:''}<span class="nm">${name(c)}</span><span class="art">${cardArt(c,G?.hero)}</span><span class="ds"><span>${keywordText(description)}</span></span><span class="ty">${TN[k.t]}${k.colorless?' · '+keywordText('Colorless'):''}${g?' · '+GODS[g].n:K[c.id].m?' · '+keywordText('Malleable'):''}${dorm?' · '+keywordText('Dormant'):''}</span></button>`}
+// Fit the actual wrapped copy, including keyword icons, without resizing the art.
+if(typeof customElements!=='undefined' && typeof ResizeObserver!=='undefined'){
+ const fitCards=entries=>{
+  let boxes=entries.map(e=>e.target).filter(el=>el.isConnected);
+  for(const el of boxes)el.style.removeProperty('font-size');
+  // Batch layout reads across the whole hand before each write.
+  for(let pass=0;pass<6 && boxes.length;pass++){
+   boxes=boxes.filter(el=>el.clientHeight && (el.scrollHeight>el.clientHeight || el.scrollWidth>el.clientWidth));
+   const sizes=boxes.map(el=>parseFloat(getComputedStyle(el).fontSize));
+   boxes.forEach((el,i)=>el.style.fontSize=sizes[i]*.9+'px');
+  }
+ };
+ const observer=new ResizeObserver(fitCards);
+ customElements.define('card-copy',class extends HTMLElement{
+  connectedCallback(){observer.observe(this)}
+  disconnectedCallback(){observer.unobserve(this)}
+ });
+ document.fonts?.addEventListener('loadingdone',()=>fitCards([...document.querySelectorAll('card-copy')].map(target=>({target}))));
+}
+function cardV(c,attrs='',cls=''){const k=KD(c),description=k.d(bfUp(c),c),co=cost(c),g=godOf(c),dorm=g&&G&&G.hero=='oath'&&!ACT(g)&&!c.seal&&!c.tmpS;return `<button class="card t-${k.t} r${k.r}${c.up?' up':''}${g?' g-'+g:''}${c.tier?' tr'+c.tier:''}${dorm?' dorm':''}${K[c.id].m&&!c.tier?' mal':''} ${cls}" ${attrs}>${co>=0?`<span class="cost">${co}</span>`:''}${c.tier?`<span class="tier" title="${TIERN[c.tier]}">T${c.tier}</span>`:''}<card-copy class="nm"><span>${name(c)}</span></card-copy><span class="art">${cardArt(c,G?.hero)}</span><card-copy class="ds"><span>${keywordText(description)}</span></card-copy><card-copy class="ty"><span>${TN[k.t]}${k.colorless?' · '+keywordText('Colorless'):''}${g?' · '+GODS[g].n:K[c.id].m?' · '+keywordText('Malleable'):''}${dorm?' · '+keywordText('Dormant'):''}</span></card-copy></button>`}
 function intV(e){const n=e.int,o=[],d0=EN[e.k];if(n.a){const bl=n.slam&&d0.keep?Math.floor(e.block/2):0;const d=incomingAttackDamage(n.a+bl,e.st,C.p.st);o.push(`<span class="it a" title="${G.party?'Attacks all living climbers. Damage shown for the active climber.':'Attack'}">${G.party?'All · ':''}${hudIcon("intent-attack",14)}${d}${n.x>1?'×'+n.x:''}</span>`)}
  if(n.b)o.push(`<span class="it b" title="Block">${hudIcon("intent-block",14)}${n.b}</span>`);if(n.str)o.push(`<span class="it u" title="Buff">${hudIcon("intent-buff",14)}</span>`);if(n.weak||n.vuln||n.poison)o.push(`<span class="it d" title="Debuff">${hudIcon("intent-debuff",14)}${n.poison||''}</span>`);return (n.n?`<span class="iname">${n.n}</span>`:'')+`<span class="irow">${o.join('')}</span>`}
 const relicArtwork={
