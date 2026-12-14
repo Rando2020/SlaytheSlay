@@ -512,6 +512,25 @@ body:has(#app>.stage){overflow:hidden}
 @keyframes forge-smoke{from{transform:translateX(-3%);opacity:.3}to{transform:translateX(14%);opacity:.65}}
 @keyframes forge-rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.65}80%{opacity:.25}100%{transform:translate(var(--dx),-140px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.foundry-fx i{animation:none}.foundry-fx .forge-ember,.foundry-fx .forge-smoke{display:none}.forge-glow{opacity:.3}}
+/* Lower the resting fan without moving its hit area over the pile controls. */
+@media (hover:hover) and (pointer:fine){
+ #app>.hand:not(:hover):not(:focus-within):not(:has(.sel,.lifted)) .card{
+  translate:0 min(12%,24px);filter:brightness(.8)
+ }
+ #app>.hand .card{transition:transform .18s ease-out,translate .18s ease-out,filter .18s}
+}
+@media (prefers-reduced-motion:reduce){#app>.hand .card{transition:none}}
+.blessing{position:fixed;inset:0;z-index:46;display:grid;place-items:center;pointer-events:none;
+ background:radial-gradient(ellipse at center,#100d19bb,transparent 68%);perspective:1100px}
+.blessing .turn{position:relative;width:min(52vw,33dvh,300px);aspect-ratio:25/38;transform-style:preserve-3d}
+.blessing .turn>*{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;
+ border-radius:12px;box-shadow:0 0 0 2px var(--light),0 0 32px var(--light)}
+.blessing .reverse{transform:rotateY(180deg);background:linear-gradient(transparent,var(--light)),url(assets/ui/cards/oathbound-back.png) center/cover;background-blend-mode:soft-light}
+.blessing .seal{position:absolute;width:min(80vw,60dvh,560px);aspect-ratio:1;border:2px solid var(--light);border-radius:50%;
+ background:repeating-conic-gradient(var(--light) 0deg 1deg,transparent 1deg 15deg);
+ mask-image:radial-gradient(circle,transparent 35%,black 67%);box-shadow:0 0 44px var(--light)}
+.blessing .caption{position:absolute;top:79%;color:var(--light);font:bold clamp(16px,2.5dvh,30px) Georgia,serif;
+ letter-spacing:.1em;text-shadow:0 2px 6px #000,0 0 12px #000}
 </style><link rel="stylesheet" href="src/act-map.css">
 <link rel="stylesheet" href="assets/scenes/ember/landing.css">
 </head><body>
@@ -986,10 +1005,39 @@ function meDebuff(e,k,n){if(C.p.st.anoint>0){C.p.st.anoint--;fx('#hero','Anointe
 function reqMsg(c){const k=KD(c);if(k.once&&C.once.includes(c.u))return 'Already used this combat.';return k.req?k.req(c.up,c):null}
 const playable=c=>{const co=cost(c);return co>=0&&co<=C.energy&&!reqMsg(c)};
 function runCard(c,e){const k=KD(c);if(k.t=='atk'&&C.p.st.blust>0){C.bl=blB();C.bsT=C.turn;C.p.st.blust--}if(k.t==='atk')C.attackHits=[]; C.resolvingType=k.t;try{k.f(bfUp(c),e,c)}finally{if(k.t==='atk'){C.previousAttack=C.attackHits;delete C.attackHits}C.bl=0;delete C.resolvingType}if(k.once)C.once.push(c.u);neutralAfterCard(c)}
+async function revealBlessing(c){
+ if(SIM||RM||!document.body?.animate)return;
+ const layer=document.createElement('div'),god=GODS[c.g],duration=1050;
+ try{
+  layer.className='blessing';
+  layer.inert=true;
+  layer.style.setProperty('--light',god.hex);
+  layer.innerHTML=`<div class="seal"></div><div class="turn">${cardV({...c,tier:0,g:null})}<div class="reverse"></div>${cardV(c)}</div><div class="caption">Sanctified · ${god.n}</div>`;
+  document.body.appendChild(layer);
+  const turn=layer.querySelector('.turn'),[before,,after]=turn.children;
+  // Change the face while the Oathbound back is toward the player.
+  before.animate([{opacity:1},{opacity:0}],{duration:duration/2,easing:'steps(1,end)',fill:'forwards'});
+  after.animate([{opacity:0},{opacity:1}],{duration:duration/2,easing:'steps(1,end)',fill:'both'});
+  layer.querySelector('.seal').animate([{transform:'scale(.35)',opacity:0},{transform:'scale(1) rotate(24deg)',opacity:.9,offset:.56},{transform:'scale(1.15) rotate(38deg)',opacity:0}],duration);
+  layer.querySelector('.caption').animate([{opacity:0,offset:.45},{opacity:1,offset:.62}],duration);
+  layer.animate([{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.84},{opacity:0}],{duration,fill:'forwards'});
+  const pile=$('[data-a="pile"][data-v="sanctums"]')?.getBoundingClientRect();
+  const dx=pile?pile.left+pile.width/2-innerWidth/2:0,dy=pile?pile.top+pile.height/2-innerHeight/2:innerHeight*.4;
+  await turn.animate([
+   {transform:'translateY(18vh) rotateY(0deg) scale(.46)'},
+   {transform:'translateY(0) rotateY(0deg) scale(.9)',offset:.18},
+   {transform:'translateY(0) rotateY(180deg) scale(1.08)',offset:.44},
+   {transform:'translateY(0) rotateY(360deg) scale(1)',offset:.68},
+   {transform:'translateY(0) rotateY(360deg) scale(1)',offset:.84},
+   {transform:`translate(${dx}px,${dy}px) rotateY(360deg) scale(.12)`}
+  ],{duration,fill:'forwards'}).finished;
+ }catch(error){console.warn('Blessing animation skipped',error)}
+ finally{layer.remove()}
+}
 async function sanctify(c){if(G.hero!='oath'||!K[c.id].m||c.tier||!SWN())return false;const dc=G.deck.find(d=>d.u==c.u);if(!dc)return false;
  if(ordinaryCount(G.oaths,G.deck.filter(d=>d!==dc))<8){if(!C.thin){C.thin=1;toast('Your deck is too thin to Sanctify (keep 8 ordinary cards).')}return false}
  let g=G.oaths[0];if(G.oaths.length>1)g=G.oaths[await chooseP('Sanctify '+K[c.id].n,'Which god claims this card?',G.oaths.map(x=>GODS[x].n))||0];
- dc.tier=c.tier=1;dc.g=c.g=g;c.dturn=C.turn;C.sanc[g].push(c);fx('#hero','Sanctified: '+KD(c).n,'o o-'+g);fx('#hero .spr','','','vfx:rune');if(!SIM){RIG.surge=1}return true}
+ dc.tier=c.tier=1;dc.g=c.g=g;c.dturn=C.turn;C.sanc[g].push(c);fx('#hero','Sanctified: '+KD(c).n,'o o-'+g);fx('#hero .spr','','','vfx:rune');if(!SIM){RIG.surge=1;await revealBlessing(c)}return true}
 const ascList=from=>G.deck.filter(c=>c.tier==from&&FK[c.id]);
 function ascend(c){c.tier++;toast(KD(c).n+' rises to T'+c.tier+', '+TIERN[c.tier]+'.')}
 /* player choices are made before a card resolves, so previews and the card itself stay synchronous */
@@ -2300,6 +2348,7 @@ if (combatLab && screen !== "gallery") {
     ];
     mountLab({
       heroes:HEROES, gods:GODS, enemies:EN, encounters,
+      previewBlessing:g=>revealBlessing({id:"lay",g,tier:1}),
       start(hero, oath, floor, encounter) {
         newRun(hero);
         delete G.threshold;
