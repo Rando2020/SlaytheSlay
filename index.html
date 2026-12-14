@@ -1558,7 +1558,8 @@ const statusArt={str:'strength',vuln:'vulnerable',weak:'weak',poison:'poison'};
 const oathArt={aurel:'radiance',varran:'conquest',orun:'protection',mora:'twilight'};
 const stV=st=>Object.keys(st).filter(k=>st[k]&&STN[k]).map(k=>`<span class="chip ${STN[k][1]}" title="${STN[k][2]}">${statusArt[k]?hudIcon("status-"+statusArt[k],16):""}${STN[k][0]} ${st[k]}</span>`).join('');
 const COLORLESS_CARD_ART=Object.freeze({
- feint:'feint',brace:'brace',preparation:'preparation',exploit_opening:'exploit_opening',patience:'patience',recover:'recover'
+ feint:'feint',brace:'brace',preparation:'preparation',exploit_opening:'exploit_opening',patience:'patience',recover:'recover',
+ second_wind:'second_wind', read_the_room:'read_the_room', salvage:'salvage', unfinished_business:'unfinished_business', broken_pattern:'broken_pattern', the_long_game:'the_long_game'
 });
 // Oathbound artwork: keys identify the original card and, where applicable, god and evolution tier.
 const OATHBOUND_CARD_ART=Object.freeze({
