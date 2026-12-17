@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B003",
-  "base_commit": "ea5285dd076f47ff5c66389ffb1f022da46441e3",
-  "artwork_count": 43,
+  "scope": "Oathbound artwork through Hollow Ascent B004",
+  "base_commit": "96ba2300ea357c396d99c06f29a387840109a8c1",
+  "artwork_count": 46,
   "assets": [
     {
       "key": "guard",
@@ -303,6 +303,27 @@
       "source": "Hollow_Ascent_B003.zip/masters/zealotry.png",
       "bytes": 171716,
       "git_blob_sha": "ce5dbec3938179ff21d666a46de789066bdd12a6"
+    },
+    {
+      "key": "conqwill",
+      "path": "assets/ui/cards/oath-conqwill.webp",
+      "source": "Hollow_Ascent_B004.zip/masters/conqwill.png",
+      "bytes": 206034,
+      "git_blob_sha": "5c03c2c46ea1112ee71722f2fcce2b9167fb3732"
+    },
+    {
+      "key": "sacredground",
+      "path": "assets/ui/cards/oath-sacredground.webp",
+      "source": "Hollow_Ascent_B004.zip/masters/sacredground.png",
+      "bytes": 214606,
+      "git_blob_sha": "22de44d1470e36709c47fe23e8fdcddf3830e637"
+    },
+    {
+      "key": "monument",
+      "path": "assets/ui/cards/oath-monument.webp",
+      "source": "Hollow_Ascent_B004.zip/masters/monument.png",
+      "bytes": 199548,
+      "git_blob_sha": "496441d644fa9c20b6699e8076e132310f202033"
     }
   ],
   "existing": {
