@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B001",
-  "base_commit": "e5ff8be5547e962437c3fc8d9d24ac540acc6e46",
-  "artwork_count": 37,
+  "scope": "Oathbound artwork through Hollow Ascent B002",
+  "base_commit": "6d0cf049da25c070b70c8e85a25b21b31fe8cf3c",
+  "artwork_count": 40,
   "assets": [
     {
       "key": "guard",
@@ -261,6 +261,27 @@
       "source": "Hollow_Ascent_B001.zip/masters/sacredward.png",
       "bytes": 202440,
       "git_blob_sha": "5be53e0fc094215c788bf03a7be3c21e28eb46d4"
+    },
+    {
+      "key": "divauth",
+      "path": "assets/ui/cards/oath-divauth.webp",
+      "source": "Hollow_Ascent_B002.zip/masters/divauth.png",
+      "bytes": 209538,
+      "git_blob_sha": "d25397073f606b95a0585a648dfc947ce71ed341"
+    },
+    {
+      "key": "benediction",
+      "path": "assets/ui/cards/oath-benediction.webp",
+      "source": "Hollow_Ascent_B002.zip/masters/benediction.png",
+      "bytes": 217514,
+      "git_blob_sha": "d9b20069557f673ef9f068943b9f2d78d263012b"
+    },
+    {
+      "key": "crownlight",
+      "path": "assets/ui/cards/oath-crownlight.webp",
+      "source": "Hollow_Ascent_B002.zip/masters/crownlight.png",
+      "bytes": 164078,
+      "git_blob_sha": "b0aa584f8e04c9f1a4916c10d6e0559d854e7750"
     }
   ],
   "existing": {
