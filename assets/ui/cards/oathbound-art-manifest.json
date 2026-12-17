@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork batch 01",
-  "base_commit": "9b40f95dedfd2a062209c56c4b60d8f4af1305b7",
-  "artwork_count": 34,
+  "scope": "Oathbound artwork through Hollow Ascent B001",
+  "base_commit": "e5ff8be5547e962437c3fc8d9d24ac540acc6e46",
+  "artwork_count": 37,
   "assets": [
     {
       "key": "guard",
@@ -240,14 +240,32 @@
       "source": "a_cinematic_painterly_fantasy_illustration_in_a_d.png",
       "bytes": 136214,
       "git_blob_sha": "994c7d12f22af08491e15549066a1c5080d87048"
+    },
+    {
+      "key": "standfirm",
+      "path": "assets/ui/cards/oath-standfirm.webp",
+      "source": "Hollow_Ascent_B001.zip/masters/standfirm.png",
+      "bytes": 280152,
+      "git_blob_sha": "495bf921ddd1805d9ae183294c3140443fc07026"
+    },
+    {
+      "key": "lay/mora/T3",
+      "path": "assets/ui/cards/oath-lay-mora-t3.webp",
+      "source": "Hollow_Ascent_B001.zip/masters/lay/mora/T3.png",
+      "bytes": 154924,
+      "git_blob_sha": "11f7a1aad1a3e81c5f63fc7a45b3f47b28ff0d98"
+    },
+    {
+      "key": "sacredward",
+      "path": "assets/ui/cards/oath-sacredward.webp",
+      "source": "Hollow_Ascent_B001.zip/masters/sacredward.png",
+      "bytes": 202440,
+      "git_blob_sha": "5be53e0fc094215c788bf03a7be3c21e28eb46d4"
     }
   ],
   "existing": {
     "strike": "assets/ui/cards/dawn-strike.png"
   },
-  "held": [
-    "standfirm: baked-in text",
-    "lay/mora/T3: no standalone art"
-  ],
+  "held": [],
   "notes": "Primary 768x768 WebP artwork only; no alternates, collages or gameplay changes."
 }
