@@ -88,7 +88,6 @@ if(chrome)test('Oathbound gallery and combat art decode at desktop and phone siz
     fs.createReadStream(file).on('error',()=>{res.writeHead(404);res.end()}).pipe(res);
   });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-  t.after(()=>server.close());
   const timer=setTimeout(()=>reject(Error('Card art browser timeout')),90000);
   const profile=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'card-art-'));
   const child=spawn(chrome,['--headless','--disable-gpu','--user-data-dir='+profile,
@@ -102,7 +101,9 @@ if(chrome)test('Oathbound gallery and combat art decode at desktop and phone siz
       child.kill();
       await closed;
     }
-    fs.rmSync(profile,{recursive:true,force:true,maxRetries:3});
+    server.close();
+    server.closeAllConnections();
+    await fs.promises.rm(profile,{recursive:true,force:true,maxRetries:12,retryDelay:150});
   });
   assert.equal(await promise,'PASS '+assets.length);
 });
