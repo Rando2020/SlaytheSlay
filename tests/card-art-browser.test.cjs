@@ -5,8 +5,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
-const {promisify}=require('node:util');
-const execFile=promisify(require('node:child_process').execFile);
+const {spawn}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const chrome=process.env.CHROME_BIN || (process.env.GITHUB_ACTIONS && 'google-chrome');
 
@@ -59,6 +58,7 @@ async function checkCards(assets){
     }
     output.textContent='PASS '+assets.length;
   }catch(e){output.textContent+=' '+e.message}
+  await fetch('/result',{method:'POST',body:output.textContent});
 }
 
 if(chrome)test('Oathbound gallery and combat art decode at desktop and phone sizes',async t=>{
@@ -70,8 +70,15 @@ if(chrome)test('Oathbound gallery and combat art decode at desktop and phone siz
       document.querySelector('.hand').innerHTML=handV();
     };setZoom();let rz;`);
   const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
+  const {promise,resolve,reject}=Promise.withResolvers();
   const server=http.createServer((req,res)=>{
     const url=new URL(req.url,'http://localhost').pathname;
+    if(url==='/result' && req.method==='POST'){
+      let message='';
+      req.on('data',chunk=>message+=chunk);
+      req.on('end',()=>{res.end();resolve(message)});
+      return;
+    }
     const type=types[path.extname(url)];
     const file=path.resolve(root,'.'+url);
     if(!type||!file.startsWith(root+path.sep)){res.writeHead(404);return res.end()}
@@ -82,7 +89,20 @@ if(chrome)test('Oathbound gallery and combat art decode at desktop and phone siz
   });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   t.after(()=>server.close());
-  const {stdout}=await execFile(chrome,['--headless','--disable-gpu','--dump-dom','--virtual-time-budget=45000',
-    'http://127.0.0.1:'+server.address().port+'/fixture.html'],{timeout:90000,maxBuffer:4*1024*1024});
-  assert.equal(stdout.match(/<output>(.*?)<\/output>/)?.[1],'PASS '+assets.length);
+  const timer=setTimeout(()=>reject(Error('Card art browser timeout')),90000);
+  const profile=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'card-art-'));
+  const child=spawn(chrome,['--headless','--disable-gpu','--user-data-dir='+profile,
+    'http://127.0.0.1:'+server.address().port+'/fixture.html'],{stdio:'ignore'});
+  child.on('error',reject);
+  child.on('exit',code=>reject(Error('Chrome exited '+code)));
+  t.after(async()=>{
+    clearTimeout(timer);
+    if(child.exitCode===null && child.pid){
+      const closed=require('node:events').once(child,'close');
+      child.kill();
+      await closed;
+    }
+    fs.rmSync(profile,{recursive:true,force:true,maxRetries:3});
+  });
+  assert.equal(await promise,'PASS '+assets.length);
 });
