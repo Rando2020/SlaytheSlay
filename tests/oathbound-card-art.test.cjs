@@ -29,7 +29,7 @@ assert(cardArt({id:'feint'},'oath').includes('colorless/feint.png'));
 assert(cardArt({id:'feint'},'aether').includes('colorless/feint.png'));
 assert.equal(cardArt({id:'judgment',g:'mora',tier:3},'oath'),'generic skill');
 for(const key of ['standfirm','lay/mora/T3','sacredward']) assert(manifest.assets.some(a=>a.key===key),key);
-for(const [g,ids] of Object.entries({aurel:['divauth','benediction','crownlight'],varran:['warmonger','blooddebt','zealotry','conqwill'],orun:['sacredground','monument']}))for(const id of ids){
+for(const [g,ids] of Object.entries({aurel:['divauth','benediction','crownlight'],varran:['warmonger','blooddebt','zealotry','conqwill'],orun:['sacredground','monument','stoneshatter','livingfort'],mora:['lastrites']}))for(const id of ids){
  const asset=manifest.assets.find(a=>a.key===id);
  assert.equal(asset?.path,'assets/ui/cards/oath-'+id+'.webp');
  assert.equal(cardArt({id,g,up:1},'oath'),cardArt({id},'oath'));

@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B004",
-  "base_commit": "96ba2300ea357c396d99c06f29a387840109a8c1",
-  "artwork_count": 46,
+  "scope": "Oathbound artwork through Hollow Ascent B005",
+  "base_commit": "76cbf697bcc770d3e2f0e7f2b9bf907d37ba6806",
+  "artwork_count": 49,
   "assets": [
     {
       "key": "guard",
@@ -324,6 +324,27 @@
       "source": "Hollow_Ascent_B004.zip/masters/monument.png",
       "bytes": 199548,
       "git_blob_sha": "496441d644fa9c20b6699e8076e132310f202033"
+    },
+    {
+      "key": "stoneshatter",
+      "path": "assets/ui/cards/oath-stoneshatter.webp",
+      "source": "Hollow_Ascent_B005.zip/masters/stoneshatter.png",
+      "bytes": 248798,
+      "git_blob_sha": "aace0388b203b8632dc27d4071cbe760082308b1"
+    },
+    {
+      "key": "livingfort",
+      "path": "assets/ui/cards/oath-livingfort.webp",
+      "source": "Hollow_Ascent_B005.zip/masters/livingfort.png",
+      "bytes": 219416,
+      "git_blob_sha": "04cdc54896b3ccb2d01b285a74bbf46e7c15e305"
+    },
+    {
+      "key": "lastrites",
+      "path": "assets/ui/cards/oath-lastrites.webp",
+      "source": "Hollow_Ascent_B005.zip/masters/lastrites.png",
+      "bytes": 191078,
+      "git_blob_sha": "ab163bad885d74878c6f64d1624202d5ab14224a"
     }
   ],
   "existing": {
