@@ -19,3 +19,8 @@ Inspired by [Scenario Skills](https://github.com/scenario-labs/skills). Use the 
 Publish one reusable asset manifest and QA checklist; pilot it on one existing enemy with source art, parts, idle/attack/hurt/death checks, registry mapping and in-game capture. Record pass/fail/not tested for original preservation, orientation, alpha, joints, loop, anticipation, impact, ground, death and combat validation. Require all applicable checks before marking production-ready.
 
 Optional upstream modules: scenario-game-assets, scenario-sprite-animation, scenario-multi-reference, scenario-consistency, scenario-asset-analysis, scenario-quality-gate. Scenario MCP is required for upstream service generation; do not require it for the existing local art workflow or incur costs without approval.
+
+
+## Live2D-methods pilot: original-art only (2026-12-13)
+
+Inspired by LangCore's *ideas* of layered deformation, secondary-motion lag, draw-order control and pose checks. **Do not import LangCore source code (AGPL-3.0) or artwork (CC BY-NC-ND), clone its UI, call Nano Banana, or introduce a Live2D runtime.** Keep existing original art and `BellfounderRig` renderer. For Temper's Bellfounder attack, compare torso/head/hammer kinematics, coat/hair secondary keyframe lag and rest-to-rest closure. Preserve the authored hammer timing and every original source sprite. Evaluate at t=0,.30,.38,.56,.70,.88,1 and take matching browser captures before declaring the rig visually improved. The proposed follow-through edit lives in `assets/rigs/bellfounder.js`; mathematical pose sampling is not visual approval.
