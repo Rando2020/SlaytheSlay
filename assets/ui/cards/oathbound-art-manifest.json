@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B002",
-  "base_commit": "6d0cf049da25c070b70c8e85a25b21b31fe8cf3c",
-  "artwork_count": 40,
+  "scope": "Oathbound artwork through Hollow Ascent B003",
+  "base_commit": "ea5285dd076f47ff5c66389ffb1f022da46441e3",
+  "artwork_count": 43,
   "assets": [
     {
       "key": "guard",
@@ -282,6 +282,27 @@
       "source": "Hollow_Ascent_B002.zip/masters/crownlight.png",
       "bytes": 164078,
       "git_blob_sha": "b0aa584f8e04c9f1a4916c10d6e0559d854e7750"
+    },
+    {
+      "key": "warmonger",
+      "path": "assets/ui/cards/oath-warmonger.webp",
+      "source": "Hollow_Ascent_B003.zip/masters/warmonger.png",
+      "bytes": 200572,
+      "git_blob_sha": "d562105d5b0f62587a312ba562d933e5bbc342eb"
+    },
+    {
+      "key": "blooddebt",
+      "path": "assets/ui/cards/oath-blooddebt.webp",
+      "source": "Hollow_Ascent_B003.zip/masters/blooddebt.png",
+      "bytes": 150282,
+      "git_blob_sha": "832fdff7c0d8dfd861523eb93bf7bbef6c9ec1c6"
+    },
+    {
+      "key": "zealotry",
+      "path": "assets/ui/cards/oath-zealotry.webp",
+      "source": "Hollow_Ascent_B003.zip/masters/zealotry.png",
+      "bytes": 171716,
+      "git_blob_sha": "ce5dbec3938179ff21d666a46de789066bdd12a6"
     }
   ],
   "existing": {
