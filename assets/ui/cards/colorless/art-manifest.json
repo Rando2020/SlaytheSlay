@@ -1,6 +1,6 @@
 {
-  "scope": "Colorless additions from B007 through B008",
-  "base_commit": "251dea2bea757ee0e4cea6ed3640752176604154",
+  "scope": "Colorless additions from B007 through B009",
+  "base_commit": "3d403c788f349cd0360fec498f6c6a6b4d5a5dba",
   "assets": [
     {
       "key": "counterweight",
@@ -43,6 +43,27 @@
       "source": "Hollow_Ascent_B008.zip/masters/improvised_defense.png",
       "bytes": 1206405,
       "git_blob_sha": "353bce1ab835108080c22d79d59b727a9506fd51"
+    },
+    {
+      "key": "hesitation",
+      "path": "assets/ui/cards/colorless/hesitation.png",
+      "source": "Hollow_Ascent_B009.zip/masters/hesitation.png",
+      "bytes": 826738,
+      "git_blob_sha": "c8af9ca675bce83178db73b77979d4cbb181e06e"
+    },
+    {
+      "key": "calculated_risk",
+      "path": "assets/ui/cards/colorless/calculated_risk.png",
+      "source": "Hollow_Ascent_B009.zip/masters/calculated_risk.png",
+      "bytes": 931694,
+      "git_blob_sha": "8c5cecabc9be27309ca41f8486c208fdae8826c7"
+    },
+    {
+      "key": "last_resort",
+      "path": "assets/ui/cards/colorless/last_resort.png",
+      "source": "Hollow_Ascent_B009.zip/masters/last_resort.png",
+      "bytes": 992946,
+      "git_blob_sha": "e18a7edb3292a1b3f79be18eb42d13435a3612d6"
     }
   ]
 }
