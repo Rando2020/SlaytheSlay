@@ -1,6 +1,6 @@
 {
-  "scope": "Colorless additions from B007",
-  "base_commit": "e71a1a7e438e12f387938eb140e6400364432859",
+  "scope": "Colorless additions from B007 through B008",
+  "base_commit": "251dea2bea757ee0e4cea6ed3640752176604154",
   "assets": [
     {
       "key": "counterweight",
@@ -22,6 +22,27 @@
       "source": "Hollow_Ascent_B007.zip/masters/reconsider.png",
       "bytes": 1030536,
       "git_blob_sha": "e396b876be9c6ec7aba32fa82c780cd6aaa00c92"
+    },
+    {
+      "key": "diversion",
+      "path": "assets/ui/cards/colorless/diversion.png",
+      "source": "Hollow_Ascent_B008.zip/masters/diversion.png",
+      "bytes": 933356,
+      "git_blob_sha": "a4a577219dc5213566ba9c4f1756d04396460893"
+    },
+    {
+      "key": "follow_through",
+      "path": "assets/ui/cards/colorless/follow_through.png",
+      "source": "Hollow_Ascent_B008.zip/masters/follow_through.png",
+      "bytes": 932136,
+      "git_blob_sha": "d84e23529e3eabe925e1db39c194515d0750a367"
+    },
+    {
+      "key": "improvised_defense",
+      "path": "assets/ui/cards/colorless/improvised_defense.png",
+      "source": "Hollow_Ascent_B008.zip/masters/improvised_defense.png",
+      "bytes": 1206405,
+      "git_blob_sha": "353bce1ab835108080c22d79d59b727a9506fd51"
     }
   ]
 }
