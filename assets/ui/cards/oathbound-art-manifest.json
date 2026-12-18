@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B005",
-  "base_commit": "76cbf697bcc770d3e2f0e7f2b9bf907d37ba6806",
-  "artwork_count": 49,
+  "scope": "Oathbound artwork through Hollow Ascent B006",
+  "base_commit": "95092b47aceeb38adeb114957242f0d47c907d57",
+  "artwork_count": 52,
   "assets": [
     {
       "key": "guard",
@@ -345,6 +345,27 @@
       "source": "Hollow_Ascent_B005.zip/masters/lastrites.png",
       "bytes": 191078,
       "git_blob_sha": "ab163bad885d74878c6f64d1624202d5ab14224a"
+    },
+    {
+      "key": "requiem",
+      "path": "assets/ui/cards/oath-requiem.webp",
+      "source": "Hollow_Ascent_B006.zip/masters/requiem.png",
+      "bytes": 206102,
+      "git_blob_sha": "e2eb9fe7236d2910f1e0a531b6b3a46f940b9758"
+    },
+    {
+      "key": "echo",
+      "path": "assets/ui/cards/oath-echo.webp",
+      "source": "Hollow_Ascent_B006.zip/masters/echo.png",
+      "bytes": 190526,
+      "git_blob_sha": "71e4ffe4f25883962c457b072cdbc68e945b31bb"
+    },
+    {
+      "key": "queen",
+      "path": "assets/ui/cards/oath-queen.webp",
+      "source": "Hollow_Ascent_B006.zip/masters/queen.png",
+      "bytes": 189710,
+      "git_blob_sha": "a7530f6e35ab5bdb2e62f24d825f281e40ac6ecf"
     }
   ],
   "existing": {
