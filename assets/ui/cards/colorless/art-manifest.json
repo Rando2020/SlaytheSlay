@@ -1,0 +1,27 @@
+{
+  "scope": "Colorless additions from B007",
+  "base_commit": "e71a1a7e438e12f387938eb140e6400364432859",
+  "assets": [
+    {
+      "key": "counterweight",
+      "path": "assets/ui/cards/colorless/counterweight.png",
+      "source": "Hollow_Ascent_B007.zip/masters/counterweight.png",
+      "bytes": 925758,
+      "git_blob_sha": "7fb140a6e321c3ce692127d2d044cc48e8b65649"
+    },
+    {
+      "key": "cheap_shot",
+      "path": "assets/ui/cards/colorless/cheap_shot.png",
+      "source": "Hollow_Ascent_B007.zip/masters/cheap_shot.png",
+      "bytes": 865987,
+      "git_blob_sha": "c2f3abd148ee777748db65ea14fe7cf482850cbf"
+    },
+    {
+      "key": "reconsider",
+      "path": "assets/ui/cards/colorless/reconsider.png",
+      "source": "Hollow_Ascent_B007.zip/masters/reconsider.png",
+      "bytes": 1030536,
+      "git_blob_sha": "e396b876be9c6ec7aba32fa82c780cd6aaa00c92"
+    }
+  ]
+}

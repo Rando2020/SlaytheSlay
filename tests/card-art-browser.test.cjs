@@ -61,8 +61,11 @@ async function checkCards(assets){
   await fetch('/result',{method:'POST',body:output.textContent});
 }
 
-if(chrome)test('Oathbound gallery and combat art decode at desktop and phone sizes',async t=>{
-  const assets=require('../assets/ui/cards/oathbound-art-manifest.json').assets;
+if(chrome)test('Oathbound and Colorless gallery and combat art decode at desktop and phone sizes',async t=>{
+  const assets=[
+    ...require('../assets/ui/cards/oathbound-art-manifest.json').assets,
+    ...require('../assets/ui/cards/colorless/art-manifest.json').assets
+  ];
   const fixture='<output>start</output><iframe></iframe><script>('+checkCards+')('+JSON.stringify(assets)+')</script>';
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace(/<link[^>]+https:[^>]+>/g,'')
     .replace('setZoom();let rz;',`window.dealArtTestCard=(id,g,tier,up)=>{
