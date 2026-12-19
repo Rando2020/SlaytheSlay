@@ -1,6 +1,6 @@
 {
-  "scope": "Colorless additions from B007 through B009",
-  "base_commit": "3d403c788f349cd0360fec498f6c6a6b4d5a5dba",
+  "scope": "Colorless additions from B007 through B010",
+  "base_commit": "a5a5d16aad8ff28ad8982f201a81cde52d6e6acd",
   "assets": [
     {
       "key": "counterweight",
@@ -64,6 +64,27 @@
       "source": "Hollow_Ascent_B009.zip/masters/last_resort.png",
       "bytes": 992946,
       "git_blob_sha": "e18a7edb3292a1b3f79be18eb42d13435a3612d6"
+    },
+    {
+      "key": "break_formation",
+      "path": "assets/ui/cards/colorless/break_formation.png",
+      "source": "Hollow_Ascent_B010.zip/masters/break_formation.png",
+      "bytes": 1100799,
+      "git_blob_sha": "7f0fb8ed09651c2eaf5839cab06196dc279d1701"
+    },
+    {
+      "key": "delayed_gratification",
+      "path": "assets/ui/cards/colorless/delayed_gratification.png",
+      "source": "Hollow_Ascent_B010.zip/masters/delayed_gratification.png",
+      "bytes": 980629,
+      "git_blob_sha": "8659475e20b3f2562a3d2e64f49de0b1cf64c090"
+    },
+    {
+      "key": "second_opinion",
+      "path": "assets/ui/cards/colorless/second_opinion.png",
+      "source": "Hollow_Ascent_B010.zip/masters/second_opinion.png",
+      "bytes": 953915,
+      "git_blob_sha": "936733246f6bd637228b8e3337d7209169d303fc"
     }
   ]
 }
