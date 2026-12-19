@@ -1,6 +1,6 @@
 {
-  "scope": "Colorless additions from B007 through B010",
-  "base_commit": "a5a5d16aad8ff28ad8982f201a81cde52d6e6acd",
+  "scope": "Colorless additions from B007 through B011",
+  "base_commit": "1c58e53aa48399071e7387164962ae68926512ca",
   "assets": [
     {
       "key": "counterweight",
@@ -85,6 +85,27 @@
       "source": "Hollow_Ascent_B010.zip/masters/second_opinion.png",
       "bytes": 953915,
       "git_blob_sha": "936733246f6bd637228b8e3337d7209169d303fc"
+    },
+    {
+      "key": "battle_rhythm",
+      "path": "assets/ui/cards/colorless/battle_rhythm.png",
+      "source": "Hollow_Ascent_B011.zip/masters/battle_rhythm.png",
+      "bytes": 1080273,
+      "git_blob_sha": "5490f81efc4ab7b0e0d2aea06c8de48f7d07a801"
+    },
+    {
+      "key": "holdfast",
+      "path": "assets/ui/cards/colorless/holdfast.png",
+      "source": "Hollow_Ascent_B011.zip/masters/holdfast.png",
+      "bytes": 1040511,
+      "git_blob_sha": "d2276a252535c6cda57d63ad92a29361489a5104"
+    },
+    {
+      "key": "dead_weight",
+      "path": "assets/ui/cards/colorless/dead_weight.png",
+      "source": "Hollow_Ascent_B011.zip/masters/dead_weight.png",
+      "bytes": 953085,
+      "git_blob_sha": "589d1461a09d89f4cb47f5ebad3f7bec9e51221f"
     }
   ]
 }
