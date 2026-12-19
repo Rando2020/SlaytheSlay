@@ -1,6 +1,6 @@
 {
-  "scope": "Colorless additions from B007 through B012",
-  "base_commit": "a2d4de57025632a6689d41251aaa2e45a02b6ca2",
+  "scope": "Colorless additions from B007 through B013",
+  "base_commit": "6b7b8ce5a01dcb0fde20a06548800fc3eb0ad010",
   "assets": [
     {
       "key": "counterweight",
@@ -127,6 +127,27 @@
       "source": "Hollow_Ascent_B012.zip/masters/contingency.png",
       "bytes": 972088,
       "git_blob_sha": "7f5740a1f52e595d2dd2dac517ebc08c5f0c4401"
+    },
+    {
+      "key": "burn_the_bridge",
+      "path": "assets/ui/cards/colorless/burn_the_bridge.png",
+      "source": "Hollow_Ascent_B013.zip/masters/burn_the_bridge.png",
+      "bytes": 1030938,
+      "git_blob_sha": "71a1b69c3b76204355718d35e139564df217408b"
+    },
+    {
+      "key": "reinvention",
+      "path": "assets/ui/cards/colorless/reinvention.png",
+      "source": "Hollow_Ascent_B013.zip/masters/reinvention.png",
+      "bytes": 1038135,
+      "git_blob_sha": "7921607d8d5771368ced6edf918371221c97f955"
+    },
+    {
+      "key": "final_word",
+      "path": "assets/ui/cards/colorless/final_word.png",
+      "source": "Hollow_Ascent_B013.zip/masters/final_word.png",
+      "bytes": 1097349,
+      "git_blob_sha": "0bd8e986918704a751d2549cfcfd28bb0177b77e"
     }
   ]
 }
