@@ -1,6 +1,6 @@
 {
-  "scope": "Colorless additions from B007 through B011",
-  "base_commit": "1c58e53aa48399071e7387164962ae68926512ca",
+  "scope": "Colorless additions from B007 through B012",
+  "base_commit": "a2d4de57025632a6689d41251aaa2e45a02b6ca2",
   "assets": [
     {
       "key": "counterweight",
@@ -106,6 +106,27 @@
       "source": "Hollow_Ascent_B011.zip/masters/dead_weight.png",
       "bytes": 953085,
       "git_blob_sha": "589d1461a09d89f4cb47f5ebad3f7bec9e51221f"
+    },
+    {
+      "key": "borrowed_tomorrow",
+      "path": "assets/ui/cards/colorless/borrowed_tomorrow.png",
+      "source": "Hollow_Ascent_B012.zip/masters/borrowed_tomorrow.png",
+      "bytes": 1016915,
+      "git_blob_sha": "c9fac4452737f05ee3356caa06eb61ade94a89cd"
+    },
+    {
+      "key": "against_all_odds",
+      "path": "assets/ui/cards/colorless/against_all_odds.png",
+      "source": "Hollow_Ascent_B012.zip/masters/against_all_odds.png",
+      "bytes": 952734,
+      "git_blob_sha": "2ac933e31a1f9dd84848a693c29613fc4ef745ad"
+    },
+    {
+      "key": "contingency",
+      "path": "assets/ui/cards/colorless/contingency.png",
+      "source": "Hollow_Ascent_B012.zip/masters/contingency.png",
+      "bytes": 972088,
+      "git_blob_sha": "7f5740a1f52e595d2dd2dac517ebc08c5f0c4401"
     }
   ]
 }
