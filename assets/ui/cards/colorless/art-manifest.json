@@ -1,6 +1,6 @@
 {
-  "scope": "Colorless additions from B007 through B015",
-  "base_commit": "a722182d981aa19dd23ac4c2f1c5a382d069aa2e",
+  "scope": "Colorless additions from B007 through B016",
+  "base_commit": "e36a7a2aab4b7a75d30fd1786d7ff8a3c424a1b4",
   "assets": [
     {
       "key": "counterweight",
@@ -190,6 +190,13 @@
       "source": "Hollow_Ascent_B015.zip/masters/supply_cache.png",
       "bytes": 1079066,
       "git_blob_sha": "1a5e1b6685c7ab8aae1d5cb7a163c6b11695955f"
+    },
+    {
+      "key": "reinforcements",
+      "path": "assets/ui/cards/colorless/reinforcements.png",
+      "source": "Hollow_Ascent_B016.zip/masters/reinforcements.png",
+      "bytes": 1068588,
+      "git_blob_sha": "e53a2d82d065e3bf7e82689e6c22c36b97151d70"
     }
   ]
 }

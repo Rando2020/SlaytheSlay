@@ -1,0 +1,20 @@
+{
+  "scope": "Bellfounder additions from B016",
+  "base_commit": "e36a7a2aab4b7a75d30fd1786d7ff8a3c424a1b4",
+  "assets": [
+    {
+      "key": "bf_cast_off",
+      "path": "assets/ui/cards/bellfounder/bf_cast_off.png",
+      "source": "Hollow_Ascent_B016.zip/masters/bf_cast_off.png",
+      "bytes": 840923,
+      "git_blob_sha": "a019ea68d5d82c62e1ada9361bfb730faf5f5d43"
+    },
+    {
+      "key": "bf_hammer",
+      "path": "assets/ui/cards/bellfounder/bf_hammer.png",
+      "source": "Hollow_Ascent_B016.zip/masters/bf_hammer.png",
+      "bytes": 909409,
+      "git_blob_sha": "2c010a667ccf9f8c7b74abe454b33715f2df1f5c"
+    }
+  ]
+}
