@@ -1558,6 +1558,7 @@ const statusArt={str:'strength',vuln:'vulnerable',weak:'weak',poison:'poison'};
 const oathArt={aurel:'radiance',varran:'conquest',orun:'protection',mora:'twilight'};
 const stV=st=>Object.keys(st).filter(k=>st[k]&&STN[k]).map(k=>`<span class="chip ${STN[k][1]}" title="${STN[k][2]}">${statusArt[k]?hudIcon("status-"+statusArt[k],16):""}${STN[k][0]} ${st[k]}</span>`).join('');
 const COLORLESS_CARD_ART=Object.freeze({
+ reinforcements:'reinforcements',
  intercept:'intercept',mark_for_death:'mark_for_death',supply_cache:'supply_cache',
  accept_the_cost:'accept_the_cost',cover:'cover',rally:'rally',
  burn_the_bridge:'burn_the_bridge',reinvention:'reinvention',final_word:'final_word',
@@ -1625,7 +1626,11 @@ const OATHBOUND_CARD_ART=Object.freeze({
   "lay/mora/T1": "assets/ui/cards/oath-lay-mora-t1.webp",
   "lay/mora/T2": "assets/ui/cards/oath-lay-mora-t2.webp"
 });
+const BELLFOUNDER_CARD_ART=Object.freeze({
+ bf_cast_off:'bf_cast_off',bf_hammer:'bf_hammer'
+});
 const cardArt=(c,hero)=>{
+ if(BELLFOUNDER_CARD_ART[c.id])return `<img draggable="false" alt="" src="assets/ui/cards/bellfounder/${BELLFOUNDER_CARD_ART[c.id]}.png">`;
  if(COLORLESS_CARD_ART[c.id])return `<img draggable="false" alt="" src="assets/ui/cards/colorless/${COLORLESS_CARD_ART[c.id]}.png">`;
  if(c.id==="strike")return `<img draggable="false" alt="" src="assets/ui/cards/${hero==="oath"?"dawn":"aetherwright"}-strike.png">`;
  if(hero==="oath"||K[c.id]?.h==="oath"){
