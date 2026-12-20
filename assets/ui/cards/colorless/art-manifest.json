@@ -1,6 +1,6 @@
 {
-  "scope": "Colorless additions from B007 through B013",
-  "base_commit": "6b7b8ce5a01dcb0fde20a06548800fc3eb0ad010",
+  "scope": "Colorless additions from B007 through B014",
+  "base_commit": "ceed577adf1bb8a12f684f6043e3c1dc719a6951",
   "assets": [
     {
       "key": "counterweight",
@@ -148,6 +148,27 @@
       "source": "Hollow_Ascent_B013.zip/masters/final_word.png",
       "bytes": 1097349,
       "git_blob_sha": "0bd8e986918704a751d2549cfcfd28bb0177b77e"
+    },
+    {
+      "key": "accept_the_cost",
+      "path": "assets/ui/cards/colorless/accept_the_cost.png",
+      "source": "Hollow_Ascent_B014.zip/masters/accept_the_cost.png",
+      "bytes": 1028786,
+      "git_blob_sha": "4d52f84020de79a72c406b13621891e9f4a6ae50"
+    },
+    {
+      "key": "cover",
+      "path": "assets/ui/cards/colorless/cover.png",
+      "source": "Hollow_Ascent_B014.zip/masters/cover.png",
+      "bytes": 1026082,
+      "git_blob_sha": "f7d47e49b327df41521eb19604c5d5cd46777757"
+    },
+    {
+      "key": "rally",
+      "path": "assets/ui/cards/colorless/rally.png",
+      "source": "Hollow_Ascent_B014.zip/masters/rally.png",
+      "bytes": 900977,
+      "git_blob_sha": "6a22af239dc9595f9ab15d3ea2255b67d0c8b808"
     }
   ]
 }

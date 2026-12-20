@@ -1558,6 +1558,7 @@ const statusArt={str:'strength',vuln:'vulnerable',weak:'weak',poison:'poison'};
 const oathArt={aurel:'radiance',varran:'conquest',orun:'protection',mora:'twilight'};
 const stV=st=>Object.keys(st).filter(k=>st[k]&&STN[k]).map(k=>`<span class="chip ${STN[k][1]}" title="${STN[k][2]}">${statusArt[k]?hudIcon("status-"+statusArt[k],16):""}${STN[k][0]} ${st[k]}</span>`).join('');
 const COLORLESS_CARD_ART=Object.freeze({
+ accept_the_cost:'accept_the_cost',cover:'cover',rally:'rally',
  burn_the_bridge:'burn_the_bridge',reinvention:'reinvention',final_word:'final_word',
  borrowed_tomorrow:'borrowed_tomorrow',against_all_odds:'against_all_odds',contingency:'contingency',
  battle_rhythm:'battle_rhythm',holdfast:'holdfast',dead_weight:'dead_weight',
