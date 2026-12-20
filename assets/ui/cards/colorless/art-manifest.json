@@ -1,6 +1,6 @@
 {
-  "scope": "Colorless additions from B007 through B014",
-  "base_commit": "ceed577adf1bb8a12f684f6043e3c1dc719a6951",
+  "scope": "Colorless additions from B007 through B015",
+  "base_commit": "a722182d981aa19dd23ac4c2f1c5a382d069aa2e",
   "assets": [
     {
       "key": "counterweight",
@@ -169,6 +169,27 @@
       "source": "Hollow_Ascent_B014.zip/masters/rally.png",
       "bytes": 900977,
       "git_blob_sha": "6a22af239dc9595f9ab15d3ea2255b67d0c8b808"
+    },
+    {
+      "key": "intercept",
+      "path": "assets/ui/cards/colorless/intercept.png",
+      "source": "Hollow_Ascent_B015.zip/masters/intercept.png",
+      "bytes": 1049190,
+      "git_blob_sha": "1220a9b939684f659c8ec65f9b76e33d058be3fd"
+    },
+    {
+      "key": "mark_for_death",
+      "path": "assets/ui/cards/colorless/mark_for_death.png",
+      "source": "Hollow_Ascent_B015.zip/masters/mark_for_death.png",
+      "bytes": 997618,
+      "git_blob_sha": "afee03a1cd47513ec0b2e882383942cdb2f3ce9e"
+    },
+    {
+      "key": "supply_cache",
+      "path": "assets/ui/cards/colorless/supply_cache.png",
+      "source": "Hollow_Ascent_B015.zip/masters/supply_cache.png",
+      "bytes": 1079066,
+      "git_blob_sha": "1a5e1b6685c7ab8aae1d5cb7a163c6b11695955f"
     }
   ]
 }
