@@ -1,6 +1,6 @@
 {
-  "scope": "Bellfounder additions from B016",
-  "base_commit": "e36a7a2aab4b7a75d30fd1786d7ff8a3c424a1b4",
+  "scope": "Bellfounder additions from B016 through B017",
+  "base_commit": "38cbaed4e30aff6bb74acf8772a9f0e29f49a881",
   "assets": [
     {
       "key": "bf_cast_off",
@@ -15,6 +15,27 @@
       "source": "Hollow_Ascent_B016.zip/masters/bf_hammer.png",
       "bytes": 909409,
       "git_blob_sha": "2c010a667ccf9f8c7b74abe454b33715f2df1f5c"
+    },
+    {
+      "key": "bf_ward",
+      "path": "assets/ui/cards/bellfounder/bf_ward.png",
+      "source": "Hollow_Ascent_B017.zip/masters/bf_ward.png",
+      "bytes": 949159,
+      "git_blob_sha": "c1d2783c4ac6b4748d7154bf7acd05cc3205600c"
+    },
+    {
+      "key": "bf_stoke",
+      "path": "assets/ui/cards/bellfounder/bf_stoke.png",
+      "source": "Hollow_Ascent_B017.zip/masters/bf_stoke.png",
+      "bytes": 904672,
+      "git_blob_sha": "458331647fec4e5a198fe8e86673e5a63f1675a2"
+    },
+    {
+      "key": "bf_strip",
+      "path": "assets/ui/cards/bellfounder/bf_strip.png",
+      "source": "Hollow_Ascent_B017.zip/masters/bf_strip.png",
+      "bytes": 951679,
+      "git_blob_sha": "78ba01cf202ccc6f2ac5cf76e8df8475685d3cbd"
     }
   ]
 }
