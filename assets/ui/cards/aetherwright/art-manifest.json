@@ -1,0 +1,13 @@
+{
+  "assets": [
+    {
+      "key": "defend",
+      "path": "assets/ui/cards/aetherwright/defend.png",
+      "source": "Hollow_Ascent_B021.zip/masters/defend.png",
+      "bytes": 1018778,
+      "git_blob_sha": "6485236a4cafeb5ac276318ec9eda95b03b87ec3"
+    }
+  ],
+  "scope": "Aetherwright additions from B021",
+  "base_commit": "77c704c8eaae2cc922b721bf7ee27a1f7f94ab18"
+}

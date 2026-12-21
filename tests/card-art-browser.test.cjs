@@ -35,7 +35,7 @@ async function checkCards(assets){
       const tile=gallery.querySelector('article[data-id="'+id+'"][data-art=dedicated]');
       await check(tile?.querySelector('img'),asset);
     }
-    for(const hero of ['oath','bellfounder'])for(const [width,height] of [[1440,900],[390,844]]){
+    for(const hero of ['oath','bellfounder','aether'])for(const [width,height] of [[1440,900],[390,844]]){
       output.textContent='combat '+width;
       frame.width=width;
       frame.height=height;
@@ -45,7 +45,8 @@ async function checkCards(assets){
       });
       await until(()=>frame.contentWindow.hollowLab && frame.contentDocument.querySelector('.hand .card'));
       for(const asset of assets){
-        if(asset.key.startsWith('bf_')!==(hero==='bellfounder'))continue;
+        const owner=asset.path.includes('/bellfounder/')?'bellfounder':asset.path.includes('/aetherwright/')?'aether':'oath';
+        if(hero!==owner)continue;
         const [id,g,t]=asset.key.split('/');
         for(const up of t?[0]:[0,1]){
           output.textContent=width+' '+asset.key+' '+up;
@@ -62,11 +63,12 @@ async function checkCards(assets){
   await fetch('/result',{method:'POST',body:output.textContent});
 }
 
-if(chrome)test('Oathbound, Bellfounder and Colorless gallery and combat art decode at desktop and phone sizes',async t=>{
+if(chrome)test('Oathbound, Bellfounder, Aetherwright and Colorless gallery and combat art decode at desktop and phone sizes',async t=>{
   const assets=[
     ...require('../assets/ui/cards/oathbound-art-manifest.json').assets,
     ...require('../assets/ui/cards/colorless/art-manifest.json').assets,
-    ...require('../assets/ui/cards/bellfounder/art-manifest.json').assets
+    ...require('../assets/ui/cards/bellfounder/art-manifest.json').assets,
+    ...require('../assets/ui/cards/aetherwright/art-manifest.json').assets
   ];
   const fixture='<output>start</output><iframe></iframe><script>('+checkCards+')('+JSON.stringify(assets)+')</script>';
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace(/<link[^>]+https:[^>]+>/g,'')
