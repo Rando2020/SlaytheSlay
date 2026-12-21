@@ -1,6 +1,6 @@
 {
-  "scope": "Bellfounder additions from B016 through B017",
-  "base_commit": "38cbaed4e30aff6bb74acf8772a9f0e29f49a881",
+  "scope": "Bellfounder additions from B016 through B018",
+  "base_commit": "624e9bc719f363b488a95d42a28406953d0e1dd5",
   "assets": [
     {
       "key": "bf_cast_off",
@@ -36,6 +36,27 @@
       "source": "Hollow_Ascent_B017.zip/masters/bf_strip.png",
       "bytes": 951679,
       "git_blob_sha": "78ba01cf202ccc6f2ac5cf76e8df8475685d3cbd"
+    },
+    {
+      "key": "bf_ring",
+      "path": "assets/ui/cards/bellfounder/bf_ring.png",
+      "source": "Hollow_Ascent_B018.zip/masters/bf_ring.png",
+      "bytes": 954252,
+      "git_blob_sha": "3fd1cd449f75f671552aef75c23d771fbe61ee2e"
+    },
+    {
+      "key": "bf_rivet",
+      "path": "assets/ui/cards/bellfounder/bf_rivet.png",
+      "source": "Hollow_Ascent_B018.zip/masters/bf_rivet.png",
+      "bytes": 977082,
+      "git_blob_sha": "541edb3d7cfddc00ab496460c97a74754bcd15d1"
+    },
+    {
+      "key": "bf_patch",
+      "path": "assets/ui/cards/bellfounder/bf_patch.png",
+      "source": "Hollow_Ascent_B018.zip/masters/bf_patch.png",
+      "bytes": 997687,
+      "git_blob_sha": "58b49ece85690204271669ebb4abfd50a6ba784c"
     }
   ]
 }
