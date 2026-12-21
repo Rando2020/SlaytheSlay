@@ -1,6 +1,6 @@
 {
-  "scope": "Bellfounder additions from B016 through B018",
-  "base_commit": "624e9bc719f363b488a95d42a28406953d0e1dd5",
+  "scope": "Bellfounder additions from B016 through B019",
+  "base_commit": "9aa04db130c0a208a3f8368ded787993b48818ea",
   "assets": [
     {
       "key": "bf_cast_off",
@@ -57,6 +57,27 @@
       "source": "Hollow_Ascent_B018.zip/masters/bf_patch.png",
       "bytes": 997687,
       "git_blob_sha": "58b49ece85690204271669ebb4abfd50a6ba784c"
+    },
+    {
+      "key": "bf_bellows",
+      "path": "assets/ui/cards/bellfounder/bf_bellows.png",
+      "source": "Hollow_Ascent_B019.zip/masters/bf_bellows.png",
+      "bytes": 797981,
+      "git_blob_sha": "4f6683fed1796154d96228ab68f3536913a791d3"
+    },
+    {
+      "key": "bf_toll",
+      "path": "assets/ui/cards/bellfounder/bf_toll.png",
+      "source": "Hollow_Ascent_B019.zip/masters/bf_toll.png",
+      "bytes": 1062865,
+      "git_blob_sha": "340a91fc7c8197df1ee1c038beba0c261dc87c03"
+    },
+    {
+      "key": "bf_steel",
+      "path": "assets/ui/cards/bellfounder/bf_steel.png",
+      "source": "Hollow_Ascent_B019.zip/masters/bf_steel.png",
+      "bytes": 994623,
+      "git_blob_sha": "84a724e50533ea0710280172f53f0818e40fde87"
     }
   ]
 }
