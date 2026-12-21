@@ -1,6 +1,6 @@
 {
-  "scope": "Bellfounder additions from B016 through B020",
-  "base_commit": "1497578536e3bb641fe8fe6479e67a2fa45da738",
+  "scope": "Bellfounder additions from B016 through B021",
+  "base_commit": "77c704c8eaae2cc922b721bf7ee27a1f7f94ab18",
   "assets": [
     {
       "key": "bf_cast_off",
@@ -99,6 +99,20 @@
       "source": "Hollow_Ascent_B020.zip/masters/bf_masterwork.png",
       "bytes": 912456,
       "git_blob_sha": "05ac87a7d44497650d60e229a9a6892c99a395d3"
+    },
+    {
+      "key": "bf_reverb",
+      "path": "assets/ui/cards/bellfounder/bf_reverb.png",
+      "source": "Hollow_Ascent_B021.zip/masters/bf_reverb.png",
+      "bytes": 915929,
+      "git_blob_sha": "0338c9f6cb8e88d165ce885f1799c1b594632006"
+    },
+    {
+      "key": "bf_breakdown",
+      "path": "assets/ui/cards/bellfounder/bf_breakdown.png",
+      "source": "Hollow_Ascent_B021.zip/masters/bf_breakdown.png",
+      "bytes": 990586,
+      "git_blob_sha": "3efb8fa99b8646e1879d105d69c3d8f04e163faf"
     }
   ]
 }
