@@ -27,8 +27,29 @@
       "source": "Hollow_Ascent_B022.zip/masters/iron.png",
       "bytes": 960460,
       "git_blob_sha": "a91f17a9aa001a275757dd87eecc91ec5a650350"
+    },
+    {
+      "key": "pommel",
+      "path": "assets/ui/cards/aetherwright/pommel.png",
+      "source": "Hollow_Ascent_B023.zip/masters/pommel.png",
+      "bytes": 923626,
+      "git_blob_sha": "252ff07eee0a4327a105f58252c55549264fefa4"
+    },
+    {
+      "key": "shrug",
+      "path": "assets/ui/cards/aetherwright/shrug.png",
+      "source": "Hollow_Ascent_B023.zip/masters/shrug.png",
+      "bytes": 1001763,
+      "git_blob_sha": "105d60676e7620709d503fd4755b6b0d137431d3"
+    },
+    {
+      "key": "twin",
+      "path": "assets/ui/cards/aetherwright/twin.png",
+      "source": "Hollow_Ascent_B023.zip/masters/twin.png",
+      "bytes": 871613,
+      "git_blob_sha": "9bf25e2f7ffcec65bff31fc8c016bb08c060c7da"
     }
   ],
-  "scope": "Aetherwright additions from B021 through B022",
-  "base_commit": "6e533cb044258233ee4966d6748d3a497a2ed9b4"
+  "scope": "Aetherwright additions from B021 through B023",
+  "base_commit": "e4a5c92f0262337a414619091c7cd9889ce94431"
 }
