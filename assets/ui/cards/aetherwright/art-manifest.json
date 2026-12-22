@@ -48,8 +48,29 @@
       "source": "Hollow_Ascent_B023.zip/masters/twin.png",
       "bytes": 871613,
       "git_blob_sha": "9bf25e2f7ffcec65bff31fc8c016bb08c060c7da"
+    },
+    {
+      "key": "stab",
+      "path": "assets/ui/cards/aetherwright/stab.png",
+      "source": "Hollow_Ascent_B024.zip/masters/stab.png",
+      "bytes": 1075106,
+      "git_blob_sha": "6bc65c1d053c68618e4e39549dbcc256245f4e6e"
+    },
+    {
+      "key": "toxin",
+      "path": "assets/ui/cards/aetherwright/toxin.png",
+      "source": "Hollow_Ascent_B024.zip/masters/toxin.png",
+      "bytes": 822129,
+      "git_blob_sha": "4f1943c35dd07803ddf3c53e60ebaa5180f235e1"
+    },
+    {
+      "key": "thunder",
+      "path": "assets/ui/cards/aetherwright/thunder.png",
+      "source": "Hollow_Ascent_B024.zip/masters/thunder.png",
+      "bytes": 1066882,
+      "git_blob_sha": "27976c8b846959719a37aa93cdd2dfa4a45ccf06"
     }
   ],
-  "scope": "Aetherwright additions from B021 through B023",
-  "base_commit": "e4a5c92f0262337a414619091c7cd9889ce94431"
+  "scope": "Aetherwright additions from B021 through B024",
+  "base_commit": "cbab761e35efe31142ac0ae19998f2d2de22a0f4"
 }
