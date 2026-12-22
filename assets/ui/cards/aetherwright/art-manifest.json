@@ -6,8 +6,29 @@
       "source": "Hollow_Ascent_B021.zip/masters/defend.png",
       "bytes": 1018778,
       "git_blob_sha": "6485236a4cafeb5ac276318ec9eda95b03b87ec3"
+    },
+    {
+      "key": "bash",
+      "path": "assets/ui/cards/aetherwright/bash.png",
+      "source": "Hollow_Ascent_B022.zip/masters/bash.png",
+      "bytes": 879501,
+      "git_blob_sha": "f9207b8f60039b0cf8326063f680b402a031e642"
+    },
+    {
+      "key": "cleave",
+      "path": "assets/ui/cards/aetherwright/cleave.png",
+      "source": "Hollow_Ascent_B022.zip/masters/cleave.png",
+      "bytes": 1008872,
+      "git_blob_sha": "27c47037307032fa0cb7316315ed48f967d46481"
+    },
+    {
+      "key": "iron",
+      "path": "assets/ui/cards/aetherwright/iron.png",
+      "source": "Hollow_Ascent_B022.zip/masters/iron.png",
+      "bytes": 960460,
+      "git_blob_sha": "a91f17a9aa001a275757dd87eecc91ec5a650350"
     }
   ],
-  "scope": "Aetherwright additions from B021",
-  "base_commit": "77c704c8eaae2cc922b721bf7ee27a1f7f94ab18"
+  "scope": "Aetherwright additions from B021 through B022",
+  "base_commit": "6e533cb044258233ee4966d6748d3a497a2ed9b4"
 }
