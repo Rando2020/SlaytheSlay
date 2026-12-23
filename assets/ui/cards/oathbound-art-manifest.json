@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B006",
-  "base_commit": "95092b47aceeb38adeb114957242f0d47c907d57",
-  "artwork_count": 52,
+  "scope": "Oathbound artwork through Hollow Ascent B029",
+  "base_commit": "c2ce3b771dfd5535c7f74a53d095ee3fe47cbe89",
+  "artwork_count": 54,
   "assets": [
     {
       "key": "guard",
@@ -366,6 +366,20 @@
       "source": "Hollow_Ascent_B006.zip/masters/queen.png",
       "bytes": 189710,
       "git_blob_sha": "a7530f6e35ab5bdb2e62f24d825f281e40ac6ecf"
+    },
+    {
+      "key": "judgment/aurel/T1",
+      "path": "assets/ui/cards/oath-judgment-aurel-t1.webp",
+      "source": "Hollow_Ascent_B029.zip/masters/judgment/aurel/T1.png",
+      "bytes": 167098,
+      "git_blob_sha": "88f2e138424b345a889b01bbc5f900bd5597b658"
+    },
+    {
+      "key": "judgment/aurel/T2",
+      "path": "assets/ui/cards/oath-judgment-aurel-t2.webp",
+      "source": "Hollow_Ascent_B029.zip/masters/judgment/aurel/T2.png",
+      "bytes": 155004,
+      "git_blob_sha": "4a9e263493d305d39a638e9061af89a6b782a28f"
     }
   ],
   "existing": {

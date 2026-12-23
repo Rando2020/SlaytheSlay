@@ -153,8 +153,15 @@
       "source": "Hollow_Ascent_B028.zip/masters/bludgeon.png",
       "bytes": 1005282,
       "git_blob_sha": "7037503810ae3e3566e19eeb13566398108e627d"
+    },
+    {
+      "key": "adren",
+      "path": "assets/ui/cards/aetherwright/adren.png",
+      "source": "Hollow_Ascent_B029.zip/masters/adren.png",
+      "bytes": 927700,
+      "git_blob_sha": "039b0d4950cc83b3c12d7a1e6e0282c098bc4436"
     }
   ],
-  "scope": "Aetherwright additions from B021 through B028",
-  "base_commit": "afc3944acd41db9caa037af8ef6b35e367521897"
+  "scope": "Aetherwright additions from B021 through B029",
+  "base_commit": "c2ce3b771dfd5535c7f74a53d095ee3fe47cbe89"
 }
