@@ -132,8 +132,29 @@
       "source": "Hollow_Ascent_B027.zip/masters/cloud.png",
       "bytes": 962915,
       "git_blob_sha": "db54bc1aef513388c4265a856df3a71ebb6794c8"
+    },
+    {
+      "key": "imperv",
+      "path": "assets/ui/cards/aetherwright/imperv.png",
+      "source": "Hollow_Ascent_B028.zip/masters/imperv.png",
+      "bytes": 979438,
+      "git_blob_sha": "5914ffef4365c5f95dbcc67ad9f44b9151f944d4"
+    },
+    {
+      "key": "demon",
+      "path": "assets/ui/cards/aetherwright/demon.png",
+      "source": "Hollow_Ascent_B028.zip/masters/demon.png",
+      "bytes": 1108155,
+      "git_blob_sha": "783427824d406f4418d36fe6bb4f4e123397429b"
+    },
+    {
+      "key": "bludgeon",
+      "path": "assets/ui/cards/aetherwright/bludgeon.png",
+      "source": "Hollow_Ascent_B028.zip/masters/bludgeon.png",
+      "bytes": 1005282,
+      "git_blob_sha": "7037503810ae3e3566e19eeb13566398108e627d"
     }
   ],
-  "scope": "Aetherwright additions from B021 through B027",
-  "base_commit": "0d099c6fc321e0284f11a5f7887e0f2b88cec2bd"
+  "scope": "Aetherwright additions from B021 through B028",
+  "base_commit": "afc3944acd41db9caa037af8ef6b35e367521897"
 }
