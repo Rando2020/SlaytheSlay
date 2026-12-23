@@ -111,8 +111,29 @@
       "source": "Hollow_Ascent_B026.zip/masters/blood.png",
       "bytes": 908920,
       "git_blob_sha": "218c4848bbd7733875e3c58738561c462ba61a8a"
+    },
+    {
+      "key": "trance",
+      "path": "assets/ui/cards/aetherwright/trance.png",
+      "source": "Hollow_Ascent_B027.zip/masters/trance.png",
+      "bytes": 914213,
+      "git_blob_sha": "558f00a752fa0210d7032e55317c4a5537d85538"
+    },
+    {
+      "key": "metal",
+      "path": "assets/ui/cards/aetherwright/metal.png",
+      "source": "Hollow_Ascent_B027.zip/masters/metal.png",
+      "bytes": 1078557,
+      "git_blob_sha": "6c6e388ed19aa778c971399f80d32f21866fd0b6"
+    },
+    {
+      "key": "cloud",
+      "path": "assets/ui/cards/aetherwright/cloud.png",
+      "source": "Hollow_Ascent_B027.zip/masters/cloud.png",
+      "bytes": 962915,
+      "git_blob_sha": "db54bc1aef513388c4265a856df3a71ebb6794c8"
     }
   ],
-  "scope": "Aetherwright additions from B021 through B026",
-  "base_commit": "2d1c78d4ed5e8828a1511384ae3ada1b8771ecc0"
+  "scope": "Aetherwright additions from B021 through B027",
+  "base_commit": "0d099c6fc321e0284f11a5f7887e0f2b88cec2bd"
 }
