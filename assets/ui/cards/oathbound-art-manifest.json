@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B030",
-  "base_commit": "6786ccbaf9b0b7a3d06d49fc7ba9989f78bd638e",
-  "artwork_count": 57,
+  "scope": "Oathbound artwork through Hollow Ascent B031",
+  "base_commit": "d14f5484e908195901b6d212d0c2d78aa20a096e",
+  "artwork_count": 60,
   "assets": [
     {
       "key": "guard",
@@ -401,6 +401,27 @@
       "source": "Hollow_Ascent_B030.zip/masters/judgment/varran/T2.png",
       "bytes": 149634,
       "git_blob_sha": "7c1a8da6b746cf3843068879ba7b307532d1aa9d"
+    },
+    {
+      "key": "judgment/varran/T3",
+      "path": "assets/ui/cards/oath-judgment-varran-t3.webp",
+      "source": "Hollow_Ascent_B031.zip/masters/judgment/varran/T3.png",
+      "bytes": 161054,
+      "git_blob_sha": "955586b84baaad9e9277529abe331aeaaa4d4c1a"
+    },
+    {
+      "key": "judgment/orun/T1",
+      "path": "assets/ui/cards/oath-judgment-orun-t1.webp",
+      "source": "Hollow_Ascent_B031.zip/masters/judgment/orun/T1.png",
+      "bytes": 150530,
+      "git_blob_sha": "74eb83c9f8c271670761592d85fba3576d4dc883"
+    },
+    {
+      "key": "judgment/orun/T2",
+      "path": "assets/ui/cards/oath-judgment-orun-t2.webp",
+      "source": "Hollow_Ascent_B031.zip/masters/judgment/orun/T2.png",
+      "bytes": 207368,
+      "git_blob_sha": "2588715c6b7de96c8be245a1e54f6b8c08b3fd07"
     }
   ],
   "existing": {
