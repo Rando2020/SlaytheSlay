@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B032",
-  "base_commit": "50ca907ec489ce90c90dd7c56e9d541232e71f8e",
-  "artwork_count": 63,
+  "scope": "Oathbound artwork through Hollow Ascent B033",
+  "base_commit": "d62701dc047fa144878362f9a0f9a58e14d5a946",
+  "artwork_count": 66,
   "assets": [
     {
       "key": "guard",
@@ -443,6 +443,27 @@
       "source": "Hollow_Ascent_B032.zip/masters/judgment/mora/T2.png",
       "bytes": 145648,
       "git_blob_sha": "43b1124f1488983fb786340029ee6ca5ecac5525"
+    },
+    {
+      "key": "judgment/mora/T3",
+      "path": "assets/ui/cards/oath-judgment-mora-t3.webp",
+      "source": "Hollow_Ascent_B033.zip/masters/judgment/mora/T3.png",
+      "bytes": 154976,
+      "git_blob_sha": "a3762827aa1f59a0d12631f8f5e75369488a261c"
+    },
+    {
+      "key": "penance/aurel/T1",
+      "path": "assets/ui/cards/oath-penance-aurel-t1.webp",
+      "source": "Hollow_Ascent_B033.zip/masters/penance/aurel/T1.png",
+      "bytes": 125134,
+      "git_blob_sha": "86fc7fe18f72519f8128962d6a142c6ea7304131"
+    },
+    {
+      "key": "penance/aurel/T2",
+      "path": "assets/ui/cards/oath-penance-aurel-t2.webp",
+      "source": "Hollow_Ascent_B033.zip/masters/penance/aurel/T2.png",
+      "bytes": 117220,
+      "git_blob_sha": "291a92b5ffd7f28d2f85ebbe7e5a96d344380338"
     }
   ],
   "existing": {
