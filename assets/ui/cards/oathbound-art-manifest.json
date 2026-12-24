@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B031",
-  "base_commit": "d14f5484e908195901b6d212d0c2d78aa20a096e",
-  "artwork_count": 60,
+  "scope": "Oathbound artwork through Hollow Ascent B032",
+  "base_commit": "50ca907ec489ce90c90dd7c56e9d541232e71f8e",
+  "artwork_count": 63,
   "assets": [
     {
       "key": "guard",
@@ -422,6 +422,27 @@
       "source": "Hollow_Ascent_B031.zip/masters/judgment/orun/T2.png",
       "bytes": 207368,
       "git_blob_sha": "2588715c6b7de96c8be245a1e54f6b8c08b3fd07"
+    },
+    {
+      "key": "judgment/orun/T3",
+      "path": "assets/ui/cards/oath-judgment-orun-t3.webp",
+      "source": "Hollow_Ascent_B032.zip/masters/judgment/orun/T3.png",
+      "bytes": 220066,
+      "git_blob_sha": "cac44a2466c4d2838a91a38297f1d1795e043b5c"
+    },
+    {
+      "key": "judgment/mora/T1",
+      "path": "assets/ui/cards/oath-judgment-mora-t1.webp",
+      "source": "Hollow_Ascent_B032.zip/masters/judgment/mora/T1.png",
+      "bytes": 130382,
+      "git_blob_sha": "e7fa97a847e1aea2ad5b3397542e44248e2e3a94"
+    },
+    {
+      "key": "judgment/mora/T2",
+      "path": "assets/ui/cards/oath-judgment-mora-t2.webp",
+      "source": "Hollow_Ascent_B032.zip/masters/judgment/mora/T2.png",
+      "bytes": 145648,
+      "git_blob_sha": "43b1124f1488983fb786340029ee6ca5ecac5525"
     }
   ],
   "existing": {
