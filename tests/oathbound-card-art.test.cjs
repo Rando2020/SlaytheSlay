@@ -33,7 +33,10 @@ for(const [key,file] of Object.entries({
  'penance/aurel/T2':'oath-penance-aurel-t2.webp',
  'penance/aurel/T3':'oath-penance-aurel-t3.webp',
  'penance/varran/T1':'oath-penance-varran-t1.webp',
- 'penance/varran/T2':'oath-penance-varran-t2.webp'
+ 'penance/varran/T2':'oath-penance-varran-t2.webp',
+ 'penance/orun/T3':'oath-penance-orun-t3.webp',
+ 'penance/mora/T1':'oath-penance-mora-t1.webp',
+ 'penance/mora/T2':'oath-penance-mora-t2.webp'
 })){
  const [id,g,t]=key.split('/');
  const c={id,g,tier:Number(t.slice(1))};
@@ -42,6 +45,7 @@ for(const [key,file] of Object.entries({
  assert.equal(cardArt({...c,up:1},'oath'),cardArt(c,'oath'));
 }
 assert.equal(cardArt({id:'offering',g:'mora',tier:3},'oath'),'generic skill');
+assert.equal(cardArt({id:'penance',g:'mora',tier:3},'oath'),'generic skill');
 for(const key of ['standfirm','lay/mora/T3','sacredward']) assert(manifest.assets.some(a=>a.key===key),key);
 for(const [g,ids] of Object.entries({aurel:['divauth','benediction','crownlight'],varran:['warmonger','blooddebt','zealotry','conqwill'],orun:['sacredground','monument','stoneshatter','livingfort'],mora:['lastrites','requiem','echo','queen']}))for(const id of ids){
  const asset=manifest.assets.find(a=>a.key===id);
