@@ -10,7 +10,7 @@ const end=src.indexOf('function cardV(',start);
 assert(start>=0&&end>start,'locate card renderer');
 const K=Object.fromEntries(manifest.assets.map(a=>[a.key.split('/')[0],{h:'oath',t:'skl'}]));
 const ART={skl:'generic skill',atk:'generic attack'};
-const KD=c=>({t:c.id==='strike'?'atk':'skl'});
+const KD=c=>({t:['strike','reprisal'].includes(c.id)?'atk':'skl'});
 const cardArt=new Function('K','ART','KD',src.slice(start,end)+'\nreturn cardArt;')(K,ART,KD);
 for(const a of manifest.assets){
  const [id,g,t]=a.key.split('/');
@@ -36,7 +36,10 @@ for(const [key,file] of Object.entries({
  'penance/varran/T2':'oath-penance-varran-t2.webp',
  'penance/orun/T3':'oath-penance-orun-t3.webp',
  'penance/mora/T1':'oath-penance-mora-t1.webp',
- 'penance/mora/T2':'oath-penance-mora-t2.webp'
+ 'penance/mora/T2':'oath-penance-mora-t2.webp',
+ 'penance/mora/T3':'oath-penance-mora-t3.webp',
+ 'reprisal/aurel/T1':'oath-reprisal-aurel-t1.webp',
+ 'reprisal/aurel/T2':'oath-reprisal-aurel-t2.webp'
 })){
  const [id,g,t]=key.split('/');
  const c={id,g,tier:Number(t.slice(1))};
@@ -45,7 +48,7 @@ for(const [key,file] of Object.entries({
  assert.equal(cardArt({...c,up:1},'oath'),cardArt(c,'oath'));
 }
 assert.equal(cardArt({id:'offering',g:'mora',tier:3},'oath'),'generic skill');
-assert.equal(cardArt({id:'penance',g:'mora',tier:3},'oath'),'generic skill');
+assert.equal(cardArt({id:'reprisal',g:'aurel',tier:3},'oath'),'generic attack');
 for(const key of ['standfirm','lay/mora/T3','sacredward']) assert(manifest.assets.some(a=>a.key===key),key);
 for(const [g,ids] of Object.entries({aurel:['divauth','benediction','crownlight'],varran:['warmonger','blooddebt','zealotry','conqwill'],orun:['sacredground','monument','stoneshatter','livingfort'],mora:['lastrites','requiem','echo','queen']}))for(const id of ids){
  const asset=manifest.assets.find(a=>a.key===id);

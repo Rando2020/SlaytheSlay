@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B036",
-  "base_commit": "fe8e0d8c2a229f7800ad20a8a966c172403ea0f1",
-  "artwork_count": 75,
+  "scope": "Oathbound artwork through Hollow Ascent B037",
+  "base_commit": "860a834018754b69af0a28cbf467d66629ec6ea5",
+  "artwork_count": 78,
   "assets": [
     {
       "key": "guard",
@@ -527,6 +527,27 @@
       "source": "Hollow_Ascent_B036.zip/masters/penance/mora/T2.png",
       "bytes": 128886,
       "git_blob_sha": "a528dd4b4ae32e1cbe2903314df281c2460af29a"
+    },
+    {
+      "key": "penance/mora/T3",
+      "path": "assets/ui/cards/oath-penance-mora-t3.webp",
+      "source": "Hollow_Ascent_B037.zip/masters/penance/mora/T3.png",
+      "bytes": 132420,
+      "git_blob_sha": "95852518e400ece89f3228cd7dc3d9366a7bdb1b"
+    },
+    {
+      "key": "reprisal/aurel/T1",
+      "path": "assets/ui/cards/oath-reprisal-aurel-t1.webp",
+      "source": "Hollow_Ascent_B037.zip/masters/reprisal/aurel/T1.png",
+      "bytes": 143280,
+      "git_blob_sha": "17d9a8babc42af718fbffb17ad8e67bce0c24610"
+    },
+    {
+      "key": "reprisal/aurel/T2",
+      "path": "assets/ui/cards/oath-reprisal-aurel-t2.webp",
+      "source": "Hollow_Ascent_B037.zip/masters/reprisal/aurel/T2.png",
+      "bytes": 138810,
+      "git_blob_sha": "b2dddb4cc2a2c8a2703d00a7adb005c85bef4a2b"
     }
   ],
   "existing": {
