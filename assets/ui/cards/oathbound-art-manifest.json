@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B038",
-  "base_commit": "3d94c65ed24a73e6791e81c7a9e1ba56beebaf70",
-  "artwork_count": 81,
+  "scope": "Oathbound artwork through Hollow Ascent B039",
+  "base_commit": "7fd6f59bb9f8e5b9df713e57ca80ae48259d0d0b",
+  "artwork_count": 84,
   "assets": [
     {
       "key": "guard",
@@ -569,6 +569,27 @@
       "source": "Hollow_Ascent_B038.zip/masters/reprisal/varran/T2.png",
       "bytes": 140916,
       "git_blob_sha": "776f5552a4800b458bf884c0c72fc338645dc4e8"
+    },
+    {
+      "key": "reprisal/varran/T3",
+      "path": "assets/ui/cards/oath-reprisal-varran-t3.webp",
+      "source": "Hollow_Ascent_B039.zip/masters/reprisal/varran/T3.png",
+      "bytes": 161884,
+      "git_blob_sha": "15307c518434e593c5c0be45f6bcfad249af8a5f"
+    },
+    {
+      "key": "reprisal/orun/T1",
+      "path": "assets/ui/cards/oath-reprisal-orun-t1.webp",
+      "source": "Hollow_Ascent_B039.zip/masters/reprisal/orun/T1.png",
+      "bytes": 120128,
+      "git_blob_sha": "7d4071c821d1bd0ad4030b51cb823a9fe803d4b3"
+    },
+    {
+      "key": "reprisal/orun/T2",
+      "path": "assets/ui/cards/oath-reprisal-orun-t2.webp",
+      "source": "Hollow_Ascent_B039.zip/masters/reprisal/orun/T2.png",
+      "bytes": 172232,
+      "git_blob_sha": "efdc5b94971ec9ddcf5006b0a04212b9b9eb7619"
     }
   ],
   "existing": {
