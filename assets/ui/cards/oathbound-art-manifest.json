@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B039",
-  "base_commit": "7fd6f59bb9f8e5b9df713e57ca80ae48259d0d0b",
-  "artwork_count": 84,
+  "scope": "Oathbound artwork through Hollow Ascent B040",
+  "base_commit": "0ee8898f2ef08aab240c25978cdcd49de68d99c4",
+  "artwork_count": 87,
   "assets": [
     {
       "key": "guard",
@@ -590,6 +590,27 @@
       "source": "Hollow_Ascent_B039.zip/masters/reprisal/orun/T2.png",
       "bytes": 172232,
       "git_blob_sha": "efdc5b94971ec9ddcf5006b0a04212b9b9eb7619"
+    },
+    {
+      "key": "reprisal/orun/T3",
+      "path": "assets/ui/cards/oath-reprisal-orun-t3.webp",
+      "source": "Hollow_Ascent_B040.zip/masters/reprisal/orun/T3.png",
+      "bytes": 187970,
+      "git_blob_sha": "7b0f66156f6d98b858e7fa4e3aaeb1e0f51044fc"
+    },
+    {
+      "key": "reprisal/mora/T1",
+      "path": "assets/ui/cards/oath-reprisal-mora-t1.webp",
+      "source": "Hollow_Ascent_B040.zip/masters/reprisal/mora/T1.png",
+      "bytes": 113930,
+      "git_blob_sha": "925fa998a71801153f68a5c70181c9df2bff72b6"
+    },
+    {
+      "key": "reprisal/mora/T2",
+      "path": "assets/ui/cards/oath-reprisal-mora-t2.webp",
+      "source": "Hollow_Ascent_B040.zip/masters/reprisal/mora/T2.png",
+      "bytes": 121954,
+      "git_blob_sha": "0d31081a96891c0fcdd3bb68c8e736d948837d09"
     }
   ],
   "existing": {
