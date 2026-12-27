@@ -57,7 +57,10 @@ for(const [key,file] of Object.entries({
  'prayer/varran/T2':'oath-prayer-varran-t2.webp',
  'prayer/varran/T3':'oath-prayer-varran-t3.webp',
  'prayer/orun/T1':'oath-prayer-orun-t1.webp',
- 'prayer/orun/T2':'oath-prayer-orun-t2.webp'
+ 'prayer/orun/T2':'oath-prayer-orun-t2.webp',
+ 'prayer/orun/T3':'oath-prayer-orun-t3.webp',
+ 'prayer/mora/T1':'oath-prayer-mora-t1.webp',
+ 'prayer/mora/T2':'oath-prayer-mora-t2.webp'
 })){
  const [id,g,t]=key.split('/');
  const c={id,g,tier:Number(t.slice(1))};
@@ -66,7 +69,7 @@ for(const [key,file] of Object.entries({
  assert.equal(cardArt({...c,up:1},'oath'),cardArt(c,'oath'));
 }
 assert.equal(cardArt({id:'offering',g:'mora',tier:3},'oath'),'generic skill');
-assert.equal(cardArt({id:'prayer',g:'orun',tier:3},'oath'),'generic skill');
+assert.equal(cardArt({id:'prayer',g:'mora',tier:3},'oath'),'generic skill');
 for(const key of ['standfirm','lay/mora/T3','sacredward']) assert(manifest.assets.some(a=>a.key===key),key);
 for(const [g,ids] of Object.entries({aurel:['divauth','benediction','crownlight'],varran:['warmonger','blooddebt','zealotry','conqwill'],orun:['sacredground','monument','stoneshatter','livingfort'],mora:['lastrites','requiem','echo','queen']}))for(const id of ids){
  const asset=manifest.assets.find(a=>a.key===id);
