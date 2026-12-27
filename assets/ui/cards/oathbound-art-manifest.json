@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B041",
-  "base_commit": "f9d81697a7875200d94dfe90bedafa16405ec75d",
-  "artwork_count": 90,
+  "scope": "Oathbound artwork through Hollow Ascent B042",
+  "base_commit": "2313fa52b1e731b7da680336019f58b2996e9d4b",
+  "artwork_count": 93,
   "assets": [
     {
       "key": "guard",
@@ -632,6 +632,27 @@
       "source": "Hollow_Ascent_B041.zip/masters/prayer/aurel/T2.png",
       "bytes": 114670,
       "git_blob_sha": "2388378bf9d8e3049a49fbc260e7d6fa2af8e5cf"
+    },
+    {
+      "key": "prayer/aurel/T3",
+      "path": "assets/ui/cards/oath-prayer-aurel-t3.webp",
+      "source": "Hollow_Ascent_B042.zip/masters/prayer/aurel/T3.png",
+      "bytes": 130226,
+      "git_blob_sha": "2e6e09dbb80e3d0dacea1bc43b60a8a528c63a7b"
+    },
+    {
+      "key": "prayer/varran/T1",
+      "path": "assets/ui/cards/oath-prayer-varran-t1.webp",
+      "source": "Hollow_Ascent_B042.zip/masters/prayer/varran/T1.png",
+      "bytes": 140666,
+      "git_blob_sha": "2043e63e7a1616a9fcc5cfa9a911af16a0f653d0"
+    },
+    {
+      "key": "prayer/varran/T2",
+      "path": "assets/ui/cards/oath-prayer-varran-t2.webp",
+      "source": "Hollow_Ascent_B042.zip/masters/prayer/varran/T2.png",
+      "bytes": 136238,
+      "git_blob_sha": "19a12f5fffd464136b912433763d89c70348ddb6"
     }
   ],
   "existing": {
