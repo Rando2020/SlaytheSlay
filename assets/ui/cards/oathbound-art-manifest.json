@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B043",
-  "base_commit": "ea609eb6c1c7254abcb25c7fbe4148a9c22e85fd",
-  "artwork_count": 96,
+  "scope": "Oathbound artwork through Hollow Ascent B044",
+  "base_commit": "74cbcfe9b69863696e0dadf3d8fbbc37022a88a2",
+  "artwork_count": 99,
   "assets": [
     {
       "key": "guard",
@@ -674,6 +674,27 @@
       "source": "Hollow_Ascent_B043.zip/masters/prayer/orun/T2.png",
       "bytes": 173008,
       "git_blob_sha": "f4e35575d318d85c3696d3dec891816bccd3ddc8"
+    },
+    {
+      "key": "prayer/orun/T3",
+      "path": "assets/ui/cards/oath-prayer-orun-t3.webp",
+      "source": "Hollow_Ascent_B044.zip/masters/prayer/orun/T3.png",
+      "bytes": 152498,
+      "git_blob_sha": "827e097c75efcc7bf3231d1e7c6a5594183921ac"
+    },
+    {
+      "key": "prayer/mora/T1",
+      "path": "assets/ui/cards/oath-prayer-mora-t1.webp",
+      "source": "Hollow_Ascent_B044.zip/masters/prayer/mora/T1.png",
+      "bytes": 114618,
+      "git_blob_sha": "ad97614362a48a224ccc5046f815e3608b6fa2de"
+    },
+    {
+      "key": "prayer/mora/T2",
+      "path": "assets/ui/cards/oath-prayer-mora-t2.webp",
+      "source": "Hollow_Ascent_B044.zip/masters/prayer/mora/T2.png",
+      "bytes": 125720,
+      "git_blob_sha": "3d4c3b144aaa01e1828e0ee6358ac69da86ace75"
     }
   ],
   "existing": {
