@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B044",
-  "base_commit": "74cbcfe9b69863696e0dadf3d8fbbc37022a88a2",
-  "artwork_count": 99,
+  "scope": "Oathbound artwork through Hollow Ascent B045",
+  "base_commit": "dd773de58cfa69a4b39316513be102f34fe1086d",
+  "artwork_count": 102,
   "assets": [
     {
       "key": "guard",
@@ -695,6 +695,27 @@
       "source": "Hollow_Ascent_B044.zip/masters/prayer/mora/T2.png",
       "bytes": 125720,
       "git_blob_sha": "3d4c3b144aaa01e1828e0ee6358ac69da86ace75"
+    },
+    {
+      "key": "prayer/mora/T3",
+      "path": "assets/ui/cards/oath-prayer-mora-t3.webp",
+      "source": "Hollow_Ascent_B045.zip/masters/prayer/mora/T3.png",
+      "bytes": 99640,
+      "git_blob_sha": "5e297a84f174a65aab9ce1b832fa35dc8a080a48"
+    },
+    {
+      "key": "offering/aurel/T1",
+      "path": "assets/ui/cards/oath-offering-aurel-t1.webp",
+      "source": "Hollow_Ascent_B045.zip/masters/offering/aurel/T1.png",
+      "bytes": 112610,
+      "git_blob_sha": "3f7abeef6a2a10c1129826ff005057dcedff9e6f"
+    },
+    {
+      "key": "offering/aurel/T2",
+      "path": "assets/ui/cards/oath-offering-aurel-t2.webp",
+      "source": "Hollow_Ascent_B045.zip/masters/offering/aurel/T2.png",
+      "bytes": 170558,
+      "git_blob_sha": "b83cdd2f56290bfca72933aca458a9907f8ebba7"
     }
   ],
   "existing": {
