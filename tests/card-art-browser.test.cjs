@@ -46,9 +46,10 @@ async function checkCards(assets){
       await until(()=>frame.contentWindow.hollowLab && frame.contentDocument.querySelector('.hand .card'));
       for(const asset of assets){
         const owner=asset.path.includes('/bellfounder/')?'bellfounder':asset.path.includes('/aetherwright/')?'aether':'oath';
-        if(hero!==owner)continue;
+        const universal=['burden','doubt'].includes(asset.key);
+        if(hero!==owner&&!universal)continue;
         const [id,g,t]=asset.key.split('/');
-        for(const up of t?[0]:[0,1]){
+        for(const up of t||universal?[0]:[0,1]){
           output.textContent=width+' '+asset.key+' '+up;
           frame.contentWindow.dealArtTestCard(id,g,t?Number(t.slice(1)):0,up);
           const img=frame.contentDocument.querySelector('.hand .card .art img');

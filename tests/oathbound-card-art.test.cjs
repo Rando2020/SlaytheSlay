@@ -72,7 +72,8 @@ for(const [key,file] of Object.entries({
  'offering/orun/T2':'oath-offering-orun-t2.webp',
  'offering/orun/T3':'oath-offering-orun-t3.webp',
  'offering/mora/T1':'oath-offering-mora-t1.webp',
- 'offering/mora/T2':'oath-offering-mora-t2.webp'
+ 'offering/mora/T2':'oath-offering-mora-t2.webp',
+ 'offering/mora/T3':'oath-offering-mora-t3.webp'
 })){
  const [id,g,t]=key.split('/');
  const c={id,g,tier:Number(t.slice(1))};
@@ -80,8 +81,16 @@ for(const [key,file] of Object.entries({
  assert(cardArt(c,'oath').includes('src="assets/ui/cards/'+file+'"'),key);
  assert.equal(cardArt({...c,up:1},'oath'),cardArt(c,'oath'));
 }
-assert.equal(cardArt({id:'offering',g:'mora',tier:3},'oath'),'generic skill');
-assert.equal(cardArt({id:'burden'},'oath'),'generic skill');
+const doubt=require('../assets/ui/cards/aetherwright/art-manifest.json').assets.find(a=>a.key==='doubt');
+assert.equal(doubt?.path,'assets/ui/cards/aetherwright/doubt.png');
+const doubtBytes=fs.readFileSync(path.join(root,doubt.path));
+assert.equal(doubtBytes.length,doubt.bytes);
+assert.equal(doubtBytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+assert.equal(require('node:crypto').createHash('sha1').update('blob '+doubtBytes.length+String.fromCharCode(0)).update(doubtBytes).digest('hex'),doubt.git_blob_sha);
+for(const hero of ['oath','aether','bellfounder']){
+ assert(cardArt({id:'burden'},hero).includes('src="assets/ui/cards/oath-burden.webp"'));
+ assert(cardArt({id:'doubt'},hero).includes('src="'+doubt.path+'"'));
+}
 for(const key of ['standfirm','lay/mora/T3','sacredward']) assert(manifest.assets.some(a=>a.key===key),key);
 for(const [g,ids] of Object.entries({aurel:['divauth','benediction','crownlight'],varran:['warmonger','blooddebt','zealotry','conqwill'],orun:['sacredground','monument','stoneshatter','livingfort'],mora:['lastrites','requiem','echo','queen']}))for(const id of ids){
  const asset=manifest.assets.find(a=>a.key===id);
