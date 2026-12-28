@@ -1,7 +1,7 @@
 {
-  "scope": "Oathbound artwork through Hollow Ascent B046",
-  "base_commit": "9082f0c124f96d802d998ec499bc07e241381f31",
-  "artwork_count": 105,
+  "scope": "Oathbound artwork through Hollow Ascent B047",
+  "base_commit": "66e8a351f5b446229f25558dfd7ea180b53cf480",
+  "artwork_count": 108,
   "assets": [
     {
       "key": "guard",
@@ -737,6 +737,27 @@
       "source": "Hollow_Ascent_B046.zip/masters/offering/varran/T2.png",
       "bytes": 123850,
       "git_blob_sha": "08829500b2b2a7ca2fcdc83f5ed41681b4a3864a"
+    },
+    {
+      "key": "offering/varran/T3",
+      "path": "assets/ui/cards/oath-offering-varran-t3.webp",
+      "source": "Hollow_Ascent_B047.zip/masters/offering/varran/T3.png",
+      "bytes": 156634,
+      "git_blob_sha": "fdc5101716666e2dfde9cf493f897df71dbb31dd"
+    },
+    {
+      "key": "offering/orun/T1",
+      "path": "assets/ui/cards/oath-offering-orun-t1.webp",
+      "source": "Hollow_Ascent_B047.zip/masters/offering/orun/T1.png",
+      "bytes": 151906,
+      "git_blob_sha": "3c1152295a20725b54da72895fe01711ff5c7414"
+    },
+    {
+      "key": "offering/orun/T2",
+      "path": "assets/ui/cards/oath-offering-orun-t2.webp",
+      "source": "Hollow_Ascent_B047.zip/masters/offering/orun/T2.png",
+      "bytes": 178914,
+      "git_blob_sha": "65a4ce4d92bdbda70db75311686260d9c6e48557"
     }
   ],
   "existing": {
